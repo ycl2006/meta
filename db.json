@@ -305,6 +305,18 @@
       "name": "优质资源",
       "api": "https://yzzy.tv/api.php/provide/vod",
       "active": true
+    },
+    {
+      "key": "snzy",
+      "name": "索尼资源",
+      "api": "https://suoniapi.com/api.php/provide/vod",
+      "active": true
+    },
+    {
+      "key": "jyzy",
+      "name": "鲸鱼资源",
+      "api": "https://jyzyapi.com/provide/vod",
+      "active": true
     }
   ]
 }
