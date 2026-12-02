@@ -792,7 +792,6 @@ payload:
   - DOMAIN-SUFFIX,zuidapic.com
   - DOMAIN-SUFFIX,zuidazym3u8.com
   - DOMAIN-KEYWORD,360zy
-  - DOMAIN-KEYWORD,b8bf
   - DOMAIN-KEYWORD,baofeng12
   - DOMAIN-KEYWORD,baofeng9
   - DOMAIN-KEYWORD,bdzybf11
@@ -800,7 +799,6 @@ payload:
   - DOMAIN-KEYWORD,bfeng10
   - DOMAIN-KEYWORD,bfeng11
   - DOMAIN-KEYWORD,bfikuncdn
-  - DOMAIN-KEYWORD,bfllvip
   - DOMAIN-KEYWORD,bfvvs
   - DOMAIN-KEYWORD,bfzy
   - DOMAIN-KEYWORD,bvvvvvvv7f
@@ -825,7 +823,6 @@ payload:
   - DOMAIN-KEYWORD,dyttzyv
   - DOMAIN-KEYWORD,feifei-kan
   - DOMAIN-KEYWORD,feifei-play
-  - DOMAIN-KEYWORD,fengbao12
   - DOMAIN-KEYWORD,fengbao13
   - DOMAIN-KEYWORD,fengbao14
   - DOMAIN-KEYWORD,fengbao8
@@ -843,12 +840,10 @@ payload:
   - DOMAIN-KEYWORD,gsuus
   - DOMAIN-KEYWORD,hhuus
   - DOMAIN-KEYWORD,high20-playback
-  - DOMAIN-KEYWORD,high21-playback
   - DOMAIN-KEYWORD,high24-playback
   - DOMAIN-KEYWORD,high25-playback
   - DOMAIN-KEYWORD,high26-playback
   - DOMAIN-KEYWORD,huyall
-  - DOMAIN-KEYWORD,ijycnd
   - DOMAIN-KEYWORD,jisuzyv
   - DOMAIN-KEYWORD,jszy
   - DOMAIN-KEYWORD,kuaichezym3u8
@@ -868,7 +863,6 @@ payload:
   - DOMAIN-KEYWORD,lzcdnv35
   - DOMAIN-KEYWORD,lzv22
   - DOMAIN-KEYWORD,lzv40
-  - DOMAIN-KEYWORD,lzv41
   - DOMAIN-KEYWORD,lzzy
   - DOMAIN-KEYWORD,m3u8
   - DOMAIN-KEYWORD,maowushi
@@ -896,8 +890,6 @@ payload:
   - DOMAIN-KEYWORD,playback-speed
   - DOMAIN-KEYWORD,ppqrrs
   - DOMAIN-KEYWORD,qqqrst
-  - DOMAIN-KEYWORD,rrcdnbf2
-  - DOMAIN-KEYWORD,rrcdnbf4
   - DOMAIN-KEYWORD,rrcdnbf5
   - DOMAIN-KEYWORD,rrcdnbf6
   - DOMAIN-KEYWORD,rstu6
@@ -918,7 +910,6 @@ payload:
   - DOMAIN-KEYWORD,tyyszywvod1
   - DOMAIN-KEYWORD,tyyszywvod2
   - DOMAIN-KEYWORD,v155p
-  - DOMAIN-KEYWORD,vvvip-plays33
   - DOMAIN-KEYWORD,xluuss
   - DOMAIN-KEYWORD,yaaabc
   - DOMAIN-KEYWORD,yyzy-play
@@ -932,7 +923,6 @@ payload:
   - DOMAIN-KEYWORD,yzzy37-play
   - DOMAIN-KEYWORD,yzzy5-play
   - DOMAIN-KEYWORD,yzzyhd-play
-  - DOMAIN-KEYWORD,yzzyssvip-36
   - DOMAIN-KEYWORD,yzzyvip-29
   - DOMAIN-KEYWORD,yzzyvip-35
   - DOMAIN-KEYWORD,zuidazym3u8
