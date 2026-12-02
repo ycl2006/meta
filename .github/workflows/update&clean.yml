@@ -44,6 +44,10 @@ jobs:
               MSG="🤖chore: 规则重构更新(${COUNT}条) $TIME"
               git commit -m "$MSG"
               git push
+              
+              # 🚀【新增】：推送成功后立即强制刷新 jsDelivr 缓存
+              echo "正在刷新 jsDelivr CDN 缓存..."
+              curl -i "https://purge.jsdelivr.net/gh/${{ github.repository }}@main/MyVideo.yml"
             fi
           fi
 
