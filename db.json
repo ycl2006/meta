@@ -239,6 +239,72 @@
       "name": "乐子HTTP",
       "api": "http://cj.lziapi.com/api.php/provide/vod",
       "active": true
+    },
+    {
+      "key": "kuaikan",
+      "name": "快看资源",
+      "api": "https://kuaikanzy.net/api.php/provide/vod",
+      "active": true
+    },
+    {
+      "key": "liangzi",
+      "name": "量子资源",
+      "api": "https://cj.lziapi.com/api.php/provide/vod/",
+      "active": true
+    },
+    {
+      "key": "dbzy",
+      "name": "豆瓣资源",
+      "api": "https://dbzy.tv/api.php/provide/vod",
+      "active": true
+    },
+    {
+      "key": "heimuer",
+      "name": "黑木耳资源",
+      "api": "https://www.heimuer.tv/api.php/provide/vod",
+      "active": true
+    },
+    {
+      "key": "haiwaikan",
+      "name": "海外看资源",
+      "api": "https://haiwaikan.com/api.php/provide/vod",
+      "active": true
+    },
+    {
+      "key": "modu_caiji",
+      "name": "魔都采集",
+      "api": "https://caiji.moduapi.cc/api.php/provide/vod/",
+      "active": true
+    },
+    {
+      "key": "tiankong",
+      "name": "天空资源",
+      "api": "https://m3u8.tiankongapi.com/api.php/provide/vod",
+      "active": true
+    },
+    {
+      "key": "shanhai",
+      "name": "山海资源",
+      "api": "https://zy.sh0o.cn/api.php/provide/vod",
+      "active": true
+    },
+    {
+      "key": "suapi",
+      "name": "速爱资源",
+      "api": "https://suapi.cc/api.php/provide/vod",
+      "active": true
+    },
+    {
+      "key": "subao",
+      "name": "速爆资源",
+      "api": "https://subaozy.net/api.php/provide/vod",
+      "active": true
+    },
+    {
+      "key": "yjzy",
+      "name": "优质资源",
+      "api": "https://yzzy.tv/api.php/provide/vod",
+      "active": true
     }
   ]
 }
