@@ -157,12 +157,6 @@
       "active": true
     },
     {
-      "key": "heimuer",
-      "name": "黑木耳资源",
-      "api": "https://www.heimuer.tv/api.php/provide/vod",
-      "active": true
-    },
-    {
       "key": "haiwaikan",
       "name": "海外看资源",
       "api": "https://haiwaikan.com/api.php/provide/vod",
