@@ -797,8 +797,8 @@ payload:
   - DOMAIN-KEYWORD,bdzybf11
   - DOMAIN-KEYWORD,bdzybf22
   - DOMAIN-KEYWORD,bfeng10
-  - DOMAIN-KEYWORD,bfeng11
   - DOMAIN-KEYWORD,bfikuncdn
+  - DOMAIN-KEYWORD,bfllvip
   - DOMAIN-KEYWORD,bfvvs
   - DOMAIN-KEYWORD,bfzy
   - DOMAIN-KEYWORD,bvvvvvvv7f
@@ -823,16 +823,17 @@ payload:
   - DOMAIN-KEYWORD,dyttzyv
   - DOMAIN-KEYWORD,feifei-kan
   - DOMAIN-KEYWORD,feifei-play
+  - DOMAIN-KEYWORD,fengbao12
   - DOMAIN-KEYWORD,fengbao13
   - DOMAIN-KEYWORD,fengbao14
   - DOMAIN-KEYWORD,fengbao8
   - DOMAIN-KEYWORD,ffzy
   - DOMAIN-KEYWORD,ffzy-bofang
+  - DOMAIN-KEYWORD,ffzy-online1
   - DOMAIN-KEYWORD,ffzy-online3
   - DOMAIN-KEYWORD,ffzy-online5
   - DOMAIN-KEYWORD,ffzy-online6
   - DOMAIN-KEYWORD,ffzy-play5
-  - DOMAIN-KEYWORD,ffzy-play8
   - DOMAIN-KEYWORD,ffzy-play9
   - DOMAIN-KEYWORD,ffzy-plays
   - DOMAIN-KEYWORD,ffzy-plays50
@@ -840,15 +841,18 @@ payload:
   - DOMAIN-KEYWORD,gsuus
   - DOMAIN-KEYWORD,hhuus
   - DOMAIN-KEYWORD,high20-playback
+  - DOMAIN-KEYWORD,high21-playback
+  - DOMAIN-KEYWORD,high23-playback
   - DOMAIN-KEYWORD,high24-playback
   - DOMAIN-KEYWORD,high25-playback
   - DOMAIN-KEYWORD,high26-playback
+  - DOMAIN-KEYWORD,huosucdn
   - DOMAIN-KEYWORD,huyall
+  - DOMAIN-KEYWORD,ijycnd
   - DOMAIN-KEYWORD,jisuzyv
   - DOMAIN-KEYWORD,jszy
   - DOMAIN-KEYWORD,kuaichezym3u8
   - DOMAIN-KEYWORD,kuktxu
-  - DOMAIN-KEYWORD,lbpl26
   - DOMAIN-KEYWORD,lbsl2026
   - DOMAIN-KEYWORD,lfthirtytwo
   - DOMAIN-KEYWORD,lsbbf12
@@ -861,8 +865,8 @@ payload:
   - DOMAIN-KEYWORD,lzcdn27
   - DOMAIN-KEYWORD,lzcdn31
   - DOMAIN-KEYWORD,lzcdnv35
-  - DOMAIN-KEYWORD,lzv22
   - DOMAIN-KEYWORD,lzv40
+  - DOMAIN-KEYWORD,lzv41
   - DOMAIN-KEYWORD,lzzy
   - DOMAIN-KEYWORD,m3u8
   - DOMAIN-KEYWORD,maowushi
@@ -874,6 +878,7 @@ payload:
   - DOMAIN-KEYWORD,modujx16
   - DOMAIN-KEYWORD,modujx17
   - DOMAIN-KEYWORD,play-cdn10
+  - DOMAIN-KEYWORD,play-cdn11
   - DOMAIN-KEYWORD,play-cdn12
   - DOMAIN-KEYWORD,play-cdn13
   - DOMAIN-KEYWORD,play-cdn14
@@ -883,11 +888,11 @@ payload:
   - DOMAIN-KEYWORD,play-cdn18
   - DOMAIN-KEYWORD,play-cdn19
   - DOMAIN-KEYWORD,play-cdn2
-  - DOMAIN-KEYWORD,play-cdn4
   - DOMAIN-KEYWORD,play-cdn6
   - DOMAIN-KEYWORD,play-cdn7
-  - DOMAIN-KEYWORD,play-cdn8
+  - DOMAIN-KEYWORD,play-cdn9
   - DOMAIN-KEYWORD,playback-speed
+  - DOMAIN-KEYWORD,power34play
   - DOMAIN-KEYWORD,ppqrrs
   - DOMAIN-KEYWORD,qqqrst
   - DOMAIN-KEYWORD,rrcdnbf5
@@ -902,8 +907,6 @@ payload:
   - DOMAIN-KEYWORD,ryplay14
   - DOMAIN-KEYWORD,ryplay16
   - DOMAIN-KEYWORD,ryplay17
-  - DOMAIN-KEYWORD,ryplay4
-  - DOMAIN-KEYWORD,ryplay7
   - DOMAIN-KEYWORD,senlin2026
   - DOMAIN-KEYWORD,sysl2026
   - DOMAIN-KEYWORD,tyyszywvod
@@ -921,7 +924,6 @@ payload:
   - DOMAIN-KEYWORD,yzzy32-play
   - DOMAIN-KEYWORD,yzzy33-play
   - DOMAIN-KEYWORD,yzzy37-play
-  - DOMAIN-KEYWORD,yzzy5-play
   - DOMAIN-KEYWORD,yzzyhd-play
   - DOMAIN-KEYWORD,yzzyvip-29
   - DOMAIN-KEYWORD,yzzyvip-35
