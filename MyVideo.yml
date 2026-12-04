@@ -792,8 +792,9 @@ payload:
   - DOMAIN-SUFFIX,zuidapic.com
   - DOMAIN-SUFFIX,zuidazym3u8.com
   - DOMAIN-KEYWORD,360zy
-  - DOMAIN-KEYWORD,baofeng12
   - DOMAIN-KEYWORD,baofeng9
+  - DOMAIN-KEYWORD,bdzybf11
+  - DOMAIN-KEYWORD,bdzybf22
   - DOMAIN-KEYWORD,bfeng10
   - DOMAIN-KEYWORD,bfeng11
   - DOMAIN-KEYWORD,bfikuncdn
@@ -803,14 +804,10 @@ payload:
   - DOMAIN-KEYWORD,bvvvvvvv7f
   - DOMAIN-KEYWORD,bvvvvvvvvv1f
   - DOMAIN-KEYWORD,cdnlz
-  - DOMAIN-KEYWORD,cdnlz13
   - DOMAIN-KEYWORD,cdnlz14
-  - DOMAIN-KEYWORD,cdnlz18
   - DOMAIN-KEYWORD,cdnlz21
   - DOMAIN-KEYWORD,cdnlz28
   - DOMAIN-KEYWORD,cdnlz3
-  - DOMAIN-KEYWORD,cdnlz4
-  - DOMAIN-KEYWORD,cdnlz7
   - DOMAIN-KEYWORD,cdnlz9
   - DOMAIN-KEYWORD,ddbbffcdn
   - DOMAIN-KEYWORD,dytt-cine
@@ -819,21 +816,22 @@ payload:
   - DOMAIN-KEYWORD,dytt-kan
   - DOMAIN-KEYWORD,dytt-luck
   - DOMAIN-KEYWORD,dytt-network
-  - DOMAIN-KEYWORD,dytt-play
   - DOMAIN-KEYWORD,dytt-see
   - DOMAIN-KEYWORD,dyttplay1
   - DOMAIN-KEYWORD,dyttzyv
   - DOMAIN-KEYWORD,feifei-kan
   - DOMAIN-KEYWORD,feifei-play
-  - DOMAIN-KEYWORD,fengbao12
   - DOMAIN-KEYWORD,fengbao13
   - DOMAIN-KEYWORD,fengbao14
   - DOMAIN-KEYWORD,fengbao8
   - DOMAIN-KEYWORD,ffzy
   - DOMAIN-KEYWORD,ffzy-bofang
+  - DOMAIN-KEYWORD,ffzy-online1
   - DOMAIN-KEYWORD,ffzy-online3
   - DOMAIN-KEYWORD,ffzy-online5
   - DOMAIN-KEYWORD,ffzy-online6
+  - DOMAIN-KEYWORD,ffzy-play10
+  - DOMAIN-KEYWORD,ffzy-play2
   - DOMAIN-KEYWORD,ffzy-play5
   - DOMAIN-KEYWORD,ffzy-play9
   - DOMAIN-KEYWORD,ffzy-plays
@@ -848,26 +846,22 @@ payload:
   - DOMAIN-KEYWORD,high25-playback
   - DOMAIN-KEYWORD,high26-playback
   - DOMAIN-KEYWORD,huyall
-  - DOMAIN-KEYWORD,ijycnd
   - DOMAIN-KEYWORD,jisuzyv
   - DOMAIN-KEYWORD,jszy
   - DOMAIN-KEYWORD,kuaichezym3u8
   - DOMAIN-KEYWORD,kuktxu
+  - DOMAIN-KEYWORD,lbpl26
   - DOMAIN-KEYWORD,lbsl2026
   - DOMAIN-KEYWORD,lfthirtytwo
   - DOMAIN-KEYWORD,lsbbf12
-  - DOMAIN-KEYWORD,lz-cdn11
-  - DOMAIN-KEYWORD,lz-cdn12
-  - DOMAIN-KEYWORD,lz-cdn13
   - DOMAIN-KEYWORD,lz-cdn14
-  - DOMAIN-KEYWORD,lz-cdn5
-  - DOMAIN-KEYWORD,lzcdn23
-  - DOMAIN-KEYWORD,lzcdn26
   - DOMAIN-KEYWORD,lzcdn27
   - DOMAIN-KEYWORD,lzcdn31
   - DOMAIN-KEYWORD,lzcdnv35
   - DOMAIN-KEYWORD,lzv22
+  - DOMAIN-KEYWORD,lzv34
   - DOMAIN-KEYWORD,lzv40
+  - DOMAIN-KEYWORD,lzv41
   - DOMAIN-KEYWORD,lzzy
   - DOMAIN-KEYWORD,m3u8
   - DOMAIN-KEYWORD,maowushi
@@ -886,20 +880,14 @@ payload:
   - DOMAIN-KEYWORD,power34play
   - DOMAIN-KEYWORD,ppqrrs
   - DOMAIN-KEYWORD,qqqrst
-  - DOMAIN-KEYWORD,rrcdnbf2
-  - DOMAIN-KEYWORD,rrcdnbf4
   - DOMAIN-KEYWORD,rrcdnbf5
   - DOMAIN-KEYWORD,rrcdnbf6
   - DOMAIN-KEYWORD,rstu6
   - DOMAIN-KEYWORD,ryiplay18
   - DOMAIN-KEYWORD,ryiplay20
-  - DOMAIN-KEYWORD,ryiplay21
-  - DOMAIN-KEYWORD,ryplay10
-  - DOMAIN-KEYWORD,ryplay11
   - DOMAIN-KEYWORD,ryplay12
   - DOMAIN-KEYWORD,ryplay14
   - DOMAIN-KEYWORD,ryplay16
-  - DOMAIN-KEYWORD,ryplay17
   - DOMAIN-KEYWORD,senlin2026
   - DOMAIN-KEYWORD,sysl2026
   - DOMAIN-KEYWORD,tyyszywvod
