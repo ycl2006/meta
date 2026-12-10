@@ -45,7 +45,7 @@ jobs:
           pip install -r requirements.txt
 
       # 4. 执行采集程序
-      - name: Run MyVideo v2.0
+      - name: Run MyVideo v2.1
         env:
           PYTHONUNBUFFERED: "1"
         run: |
