@@ -1,5 +1,4 @@
 payload:
-  - DOMAIN,cdn2.shayubf.com
   - DOMAIN,1080p.huyall.com
   - DOMAIN,13.lzdow1314.top
   - DOMAIN,14.lzdow1314.top
@@ -56,6 +55,7 @@ payload:
   - DOMAIN,cdn1.ryplay1.com
   - DOMAIN,cdn1.yzzyhd-play.com
   - DOMAIN,cdn2.ryplay2.com
+  - DOMAIN,cdn2.shayubf.com
   - DOMAIN,cdn4.ryplay4.com
   - DOMAIN,cdn5.ryplay5.com
   - DOMAIN,cdn7.ryplay7.com
@@ -799,11 +799,9 @@ payload:
   - DOMAIN-SUFFIX,zuidapi.com
   - DOMAIN-SUFFIX,zuidapic.com
   - DOMAIN-SUFFIX,zuidazym3u8.com
-  - DOMAIN-KEYWORD,1080tg
   - DOMAIN-KEYWORD,360zy
   - DOMAIN-KEYWORD,bdzybf11
   - DOMAIN-KEYWORD,bdzybf22
-  - DOMAIN-KEYWORD,bfeng11
   - DOMAIN-KEYWORD,bfikuncdn
   - DOMAIN-KEYWORD,bfllvip
   - DOMAIN-KEYWORD,bfvvs
@@ -818,7 +816,6 @@ payload:
   - DOMAIN-KEYWORD,cdnlz28
   - DOMAIN-KEYWORD,cdnlz4
   - DOMAIN-KEYWORD,cdnlz7
-  - DOMAIN-KEYWORD,ddbbffcdn
   - DOMAIN-KEYWORD,dytt-cine
   - DOMAIN-KEYWORD,dytt-cinema
   - DOMAIN-KEYWORD,dytt-hot
@@ -831,15 +828,15 @@ payload:
   - DOMAIN-KEYWORD,dyttzyv
   - DOMAIN-KEYWORD,feifei-kan
   - DOMAIN-KEYWORD,feifei-play
-  - DOMAIN-KEYWORD,fengbao13
   - DOMAIN-KEYWORD,fengbao14
   - DOMAIN-KEYWORD,fengbao15
-  - DOMAIN-KEYWORD,fengbao8
   - DOMAIN-KEYWORD,ffzy
   - DOMAIN-KEYWORD,ffzy-bofang
+  - DOMAIN-KEYWORD,ffzy-online1
   - DOMAIN-KEYWORD,ffzy-online3
   - DOMAIN-KEYWORD,ffzy-online5
   - DOMAIN-KEYWORD,ffzy-online6
+  - DOMAIN-KEYWORD,ffzy-play2
   - DOMAIN-KEYWORD,ffzy-play5
   - DOMAIN-KEYWORD,ffzy-play9
   - DOMAIN-KEYWORD,ffzy-plays
@@ -854,6 +851,7 @@ payload:
   - DOMAIN-KEYWORD,high25-playback
   - DOMAIN-KEYWORD,high26-playback
   - DOMAIN-KEYWORD,huyall
+  - DOMAIN-KEYWORD,ijycnd
   - DOMAIN-KEYWORD,jisuzyv
   - DOMAIN-KEYWORD,jszy
   - DOMAIN-KEYWORD,kuaichezym3u8
@@ -865,6 +863,7 @@ payload:
   - DOMAIN-KEYWORD,lz-cdn12
   - DOMAIN-KEYWORD,lz-cdn13
   - DOMAIN-KEYWORD,lz-cdn5
+  - DOMAIN-KEYWORD,lz15uu
   - DOMAIN-KEYWORD,lzcdn10
   - DOMAIN-KEYWORD,lzcdn23
   - DOMAIN-KEYWORD,lzcdn27
@@ -872,7 +871,6 @@ payload:
   - DOMAIN-KEYWORD,lzv22
   - DOMAIN-KEYWORD,lzv34
   - DOMAIN-KEYWORD,lzv40
-  - DOMAIN-KEYWORD,lzv41
   - DOMAIN-KEYWORD,lzzy
   - DOMAIN-KEYWORD,m3u8
   - DOMAIN-KEYWORD,maowushi
@@ -903,8 +901,6 @@ payload:
   - DOMAIN-KEYWORD,power34play
   - DOMAIN-KEYWORD,ppqrrs
   - DOMAIN-KEYWORD,qqqrst
-  - DOMAIN-KEYWORD,rrcdnbf5
-  - DOMAIN-KEYWORD,rrcdnbf6
   - DOMAIN-KEYWORD,rstu6
   - DOMAIN-KEYWORD,ryiplay18
   - DOMAIN-KEYWORD,ryiplay20
@@ -936,6 +932,7 @@ payload:
   - DOMAIN-KEYWORD,yzzy37-play
   - DOMAIN-KEYWORD,yzzy5-play
   - DOMAIN-KEYWORD,yzzyhd-play
+  - DOMAIN-KEYWORD,yzzyssvip-36
   - DOMAIN-KEYWORD,yzzyvip-29
   - DOMAIN-KEYWORD,yzzyvip-35
   - DOMAIN-KEYWORD,zuidazym3u8
