@@ -615,6 +615,7 @@ def generate_yaml(rules):
     return "\n".join(lines) + "\n"
 
 
+
 # ==========================================================
 # 11. 原子写入
 # ==========================================================
@@ -624,6 +625,25 @@ def atomic_write(path, content):
     temp_path = None
 
     try:
+
+        # 根据目标文件类型分别校验
+        filename = os.path.basename(str(path))
+
+        if filename == "MyVideo.yml":
+
+            if not (
+                content.startswith("payload:\n")
+                or content.startswith("# MyVideo Rule Set v2.0\n")
+            ):
+                raise ValueError("YAML 文件格式异常")
+
+        elif filename == "MyVideo_report.json":
+
+            import json
+            json.loads(content)
+
+        if "\x00" in content:
+            raise ValueError("发现非法字符")
 
         with tempfile.NamedTemporaryFile(
             mode="w",
@@ -640,22 +660,6 @@ def atomic_write(path, content):
             f.write(content)
             f.flush()
             os.fsync(f.fileno())
-
-        with open(
-            temp_path,
-            "r",
-            encoding="utf-8"
-        ) as f:
-
-            check = f.read()
-
-        if not check.startswith("payload:\n") and not check.startswith(
-            "# MyVideo Rule Set v2.0\n"
-        ):
-            raise ValueError("YAML 文件格式异常")
-
-        if "\x00" in check:
-            raise ValueError("发现非法字符")
 
         os.replace(temp_path, path)
 
