@@ -1,174 +1,893 @@
-import json
-import re
+
 import os
-import requests
+import re
+import json
 import time
 import random
-from urllib.parse import urlparse
+import ipaddress
+import tempfile
+import requests
+import tldextract
 
-# =============================
-# 📁 生产环境配置
-# =============================
+from collections import Counter
+from urllib.parse import urlsplit, urlunsplit, parse_qsl, urlencode
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
+
+
+# ==========================================================
+# MyVideo v2.0 - GitHub Actions Edition
+# ==========================================================
+
 BASE_PATH = os.path.dirname(os.path.abspath(__file__))
-JSON_DB = os.path.join(BASE_PATH, 'db.json')
-OUTPUT_FILE = os.path.join(BASE_PATH, 'MyVideo.yml')
 
-HEADERS = {
-    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/115.0.0.0 Safari/537.36',
-    'Accept': 'application/json'
+JSON_DB = os.path.join(BASE_PATH, "db.json")
+OUTPUT_FILE = os.path.join(BASE_PATH, "MyVideo.yml")
+REPORT_FILE = os.path.join(BASE_PATH, "MyVideo_report.json")
+
+MAX_PAGES = 20
+REQUEST_TIMEOUT = (5, 15)
+MAX_RESPONSE_SIZE = 8 * 1024 * 1024
+
+PAGE_DELAY = (0.3, 0.8)
+SITE_DELAY = (0.5, 1.2)
+
+MIN_KEYWORD_COUNT = 2
+MIN_KEYWORD_LENGTH = 5
+MAX_KEYWORD_LENGTH = 40
+
+BLACKLIST = {
+    "static", "api", "player", "image", "images",
+    "img", "ts", "index", "script", "css", "js",
+    "font", "fonts", "upload", "uploads", "admin",
+    "localhost", "cdn", "www", "wap", "video",
+    "play", "vod", "test", "demo", "null",
+    "undefined", "cloudfront", "akamai"
 }
 
+HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 Chrome/120.0.0.0 Safari/537.36"
+    ),
+    "Accept": "application/json,text/plain,*/*"
+}
+
+RULE_TYPES = {
+    "DOMAIN",
+    "DOMAIN-SUFFIX",
+    "DOMAIN-KEYWORD"
+}
+
+
+# ==========================================================
+# 1. 公共后缀数据库
+# 使用 tldextract 自带 PSL，禁止运行时联网下载
+# ==========================================================
+
+EXTRACTOR = tldextract.TLDExtract(
+    suffix_list_urls=(),
+    include_psl_private_domains=True
+)
+
+
+# ==========================================================
+# 2. HTTP 会话
+# ==========================================================
+
+def create_session():
+
+    session = requests.Session()
+
+    retry = Retry(
+        total=3,
+        connect=3,
+        read=2,
+        backoff_factor=0.8,
+        status_forcelist=[429, 500, 502, 503, 504],
+        allowed_methods=["GET"],
+        raise_on_status=False
+    )
+
+    adapter = HTTPAdapter(
+        max_retries=retry,
+        pool_connections=10,
+        pool_maxsize=10
+    )
+
+    session.mount("http://", adapter)
+    session.mount("https://", adapter)
+    session.headers.update(HEADERS)
+
+    return session
+
+
+SESSION = create_session()
+
+
+# ==========================================================
+# 3. 域名标准化
+# ==========================================================
+
+def normalize_host(host):
+
+    if not host:
+        return ""
+
+    host = str(host).strip().lower().rstrip(".")
+
+    try:
+        host = host.encode("idna").decode("ascii")
+    except Exception:
+        return ""
+
+    return host
+
+
+def valid_domain(domain):
+
+    if not domain or len(domain) > 253:
+        return False
+
+    try:
+        ipaddress.ip_address(domain)
+        return False
+    except ValueError:
+        pass
+
+    if "." not in domain:
+        return False
+
+    labels = domain.split(".")
+
+    for label in labels:
+
+        if len(label) > 63:
+            return False
+
+        if not re.fullmatch(
+            r"[a-z0-9](?:[a-z0-9-]*[a-z0-9])?",
+            label
+        ):
+            return False
+
+    return True
+
+
 def get_root_domain(domain):
-    """提取根域名，例如 v1.api.m3u8.com -> m3u8.com"""
-    if not domain or "." not in domain: return domain
-    parts = domain.split('.')
-    return ".".join(parts[-2:]) if len(parts) >= 2 else domain
+
+    domain = normalize_host(domain)
+
+    if not valid_domain(domain):
+        return None
+
+    try:
+
+        result = EXTRACTOR(domain)
+
+        if not result.domain or not result.suffix:
+            return None
+
+        root = result.domain + "." + result.suffix
+
+        if valid_domain(root):
+            return root
+
+    except Exception:
+        pass
+
+    return None
+
+
+# ==========================================================
+# 4. URL 提取
+# ==========================================================
+
+URL_PATTERN = re.compile(
+    r"https?://[^\s\"'<>|,$#\\]+",
+    re.IGNORECASE
+)
+
 
 def extract_urls(text):
-    """从文本中嗅探 URL"""
-    if not text: return set()
-    return set(re.findall(r'https?://[^\$,\s\x22\x27]+', text))
 
-def fetch_domains(api_url, domain_counter):
-    """从影视站 API 采集域名（多页连续抓取以获取更多地址）"""
-    found_domains, found_keywords = set(), set()
-    success_pages = 0
-    
-    # 【核心改动】：不再只随机抓1页，而是主动抓取多页（例如连续抓取 1 到 5 页）
-    # 你也可以根据需要把范围改成 range(1, 10) 甚至更多
-    target_pages = list(range(1, 6))
-    random.shuffle(target_pages) # 打乱顺序，避免给对方服务器造成瞬时规律请求
-    
-    for page in target_pages:
-        fetched_in_page = False
-        for attempt in range(1, 3): # 每页给 2 次重试机会
+    if not text:
+        return set()
+
+    text = str(text).replace(r"\/", "/")
+
+    urls = set()
+
+    for match in URL_PATTERN.findall(text):
+
+        url = match.strip().rstrip(".,;)]}")
+
+        try:
+
+            parsed = urlsplit(url)
+
+            if parsed.scheme.lower() not in ("http", "https"):
+                continue
+
+            if not parsed.hostname:
+                continue
+
+            if parsed.username or parsed.password:
+                continue
+
+            urls.add(url)
+
+        except Exception:
+            continue
+
+    return urls
+
+
+def extract_domains_from_vod(vod):
+
+    raw = vod.get("vod_play_url", "")
+
+    domains = set()
+
+    for url in extract_urls(raw):
+
+        try:
+
+            host = normalize_host(
+                urlsplit(url).hostname
+            )
+
+            if valid_domain(host):
+                domains.add(host)
+
+        except Exception:
+            continue
+
+    return domains
+
+
+# ==========================================================
+# 5. API 地址及分页
+# ==========================================================
+
+def validate_api_url(api):
+
+    try:
+
+        parsed = urlsplit(api)
+
+        if parsed.scheme.lower() not in ("http", "https"):
+            return False
+
+        if not parsed.hostname:
+            return False
+
+        if parsed.username or parsed.password:
+            return False
+
+        if parsed.port and not (1 <= parsed.port <= 65535):
+            return False
+
+        return True
+
+    except Exception:
+        return False
+
+
+def build_page_url(api, page):
+
+    parsed = urlsplit(api)
+
+    params = parse_qsl(
+        parsed.query,
+        keep_blank_values=True
+    )
+
+    # 保留原有参数，替换 ac 和 pg
+    params = [
+        (k, v) for k, v in params
+        if k.lower() not in ("ac", "pg")
+    ]
+
+    params.extend([
+        ("ac", "detail"),
+        ("pg", str(page))
+    ])
+
+    return urlunsplit((
+        parsed.scheme,
+        parsed.netloc,
+        parsed.path,
+        urlencode(params),
+        ""
+    ))
+
+
+def fetch_json(url):
+
+    resp = None
+
+    try:
+
+        resp = SESSION.get(
+            url,
+            timeout=REQUEST_TIMEOUT,
+            allow_redirects=True,
+            stream=True
+        )
+
+        if resp.status_code != 200:
+            return None
+
+        length = resp.headers.get("Content-Length")
+
+        if length:
+
             try:
-                target_url = f"{api_url}?ac=detail&pg={page}"
-                resp = requests.get(target_url, headers=HEADERS, timeout=10)
-                
-                if resp.status_code != 200:
-                    break # 状态码不对直接跳过这一页
-                    
-                data = resp.json()
-                vod_list = data.get('list', [])
-                if not vod_list:
-                    # 如果这一页没有数据（说明可能超出总页数），直接跳出当前页循环
-                    break 
-                    
-                for vod in vod_list:
-                    urls = extract_urls(f"{vod.get('vod_play_url','')}|{vod.get('vod_play_from','')}")
-                    for u in urls:
-                        domain = urlparse(u).netloc.split(':')[0].lower()
-                        if not domain or "." not in domain: continue
-                        root = get_root_domain(domain)
-                        
-                        # 采集到的新域名权重累加
-                        domain_counter[domain] = domain_counter.get(domain, 0) + 1
-                        domain_counter[root] = domain_counter.get(root, 0) + 1
-                        found_domains.update([domain, root])
-                        
-                        kw = root.split('.')[0]
-                        if len(kw) > 3: found_keywords.add(kw)
-                        
-                success_pages += 1
-                fetched_in_page = True
-                time.sleep(random.uniform(0.3, 0.8)) # 稍微停顿，防止请求过快被封
-                break
-                
-            except requests.exceptions.Timeout:
-                if attempt == 2: print(f" [P{page}超时]", end="")
-            except Exception:
-                break
-                
-        if success_pages >= 3: 
-            # 只要成功抓取了 3 页以上的数据，就差不多了，不必把 5 页全搜完以节省时间
+                if int(length) > MAX_RESPONSE_SIZE:
+                    return None
+            except ValueError:
+                pass
+
+        chunks = []
+        total = 0
+
+        for chunk in resp.iter_content(65536):
+
+            if not chunk:
+                continue
+
+            total += len(chunk)
+
+            if total > MAX_RESPONSE_SIZE:
+                return None
+
+            chunks.append(chunk)
+
+        return json.loads(
+            b"".join(chunks).decode(
+                resp.encoding or "utf-8",
+                errors="replace"
+            )
+        )
+
+    except Exception:
+        return None
+
+    finally:
+
+        if resp is not None:
+            resp.close()
+
+
+# ==========================================================
+# 6. 动态关键词
+# ==========================================================
+
+def extract_keyword(root):
+
+    if not root:
+        return None
+
+    label = root.split(".")[0].lower()
+
+    if len(label) < MIN_KEYWORD_LENGTH:
+        return None
+
+    if len(label) > MAX_KEYWORD_LENGTH:
+        return None
+
+    if label in BLACKLIST:
+        return None
+
+    if not re.fullmatch(r"[a-z0-9-]+", label):
+        return None
+
+    if not any(c.isalpha() for c in label):
+        return None
+
+    return label
+
+
+def valid_keyword(keyword):
+
+    return (
+        bool(keyword)
+        and len(keyword) <= MAX_KEYWORD_LENGTH
+        and bool(re.fullmatch(r"[a-z0-9._-]+", keyword))
+    )
+
+
+# ==========================================================
+# 7. 多页深度采集
+# ==========================================================
+
+def fetch_domains(api, domain_counter, keyword_counter):
+
+    found_domains = set()
+
+    success_pages = 0
+    total_vod = 0
+
+    if not validate_api_url(api):
+        return False, found_domains, 0, 0
+
+    for page in range(1, MAX_PAGES + 1):
+
+        data = fetch_json(build_page_url(api, page))
+
+        if not isinstance(data, dict):
+            print(f" [P{page}失败]", end="")
             break
 
-    if success_pages > 0:
-        return True, found_domains, found_keywords
-    else:
-        return False, set(), set()
+        vod_list = data.get("list", [])
 
-# =============================
-# 🚀 主程序
-# =============================
-def generate():
-    print("--- [PROD] 规则更新任务启动 (多页深度采集模式) ---")
-    if not os.path.exists(JSON_DB):
-        print("❌ 错误: db.json 不存在"); return
+        if not isinstance(vod_list, list):
+            print(f" [P{page}格式异常]", end="")
+            break
 
-    all_domains, domain_counter = set(), {}
-    all_keywords = {"m3u8", "cdnlz", "yzzy", "bfzy", "jszy", "360zy", "ffzy", "lzzy"}
-    
-    count_old, count_new = 0, 0
+        if not vod_list:
+            break
 
-    # 1. 加载存量规则
-    if os.path.exists(OUTPUT_FILE):
-        print("📥 正在加载存量规则并锁定权重...")
-        try:
-            with open(OUTPUT_FILE, 'r', encoding='utf-8') as f:
-                content = f.read()
-                existing = re.findall(r'DOMAIN(?:-SUFFIX|-KEYWORD)?,\s*([^,\s\n]+)', content)
-                for d in existing:
-                    d = d.lower().strip()
-                    if d not in all_domains:
-                        all_domains.add(d)
-                        count_old += 1
-                    domain_counter[d] = 10 
-        except Exception as e:
-            print(f"⚠️ 读取旧文件失败: {e}")
+        success_pages += 1
 
-    # 2. 采集新数据
-    with open(JSON_DB, 'r', encoding='utf-8') as f:
-        sites = json.load(f).get('sites', [])
+        for vod in vod_list:
 
-    print(f"📡 正在深度扫描 {len(sites)} 个影视接口...")
-    for i, site in enumerate(sites, 1):
-        api = site.get('api', '')
-        site_name = site.get('name', '未命名')
-        print(f"[{i:02d}] 正在处理: {site_name:<10}", end="")
-        
-        if api.startswith("http"):
-            ok, ds, ks = fetch_domains(api, domain_counter)
-            if ok:
-                new_finds = ds - all_domains
-                count_new += len(new_finds)
-                all_domains.update(ds)
-                all_keywords.update(ks)
-                print(f" ✅ 成功扩展 +{len(new_finds)} 域名")
-            else:
-                print(" ❌ 无法连接或无数据")
+            if not isinstance(vod, dict):
+                continue
+
+            total_vod += 1
+
+            current_domains = extract_domains_from_vod(vod)
+            current_roots = set()
+
+            for domain in current_domains:
+
+                found_domains.add(domain)
+                domain_counter[domain] += 1
+
+                root = get_root_domain(domain)
+
+                if root:
+                    found_domains.add(root)
+                    current_roots.add(root)
+
+            # 同一条影视记录中，同一注册域名只计一次
+            for root in current_roots:
+
+                domain_counter[root] += 1
+
+                keyword = extract_keyword(root)
+
+                if keyword:
+                    keyword_counter[keyword] += 1
+
+        time.sleep(random.uniform(*PAGE_DELAY))
+
+    return (
+        success_pages > 0,
+        found_domains,
+        total_vod,
+        success_pages
+    )
+
+
+# ==========================================================
+# 8. 历史规则读取
+# 保留原始规则类型和附加参数
+# ==========================================================
+
+def load_existing_rules():
+
+    rules = set()
+
+    if not os.path.exists(OUTPUT_FILE):
+        return rules
+
+    print("📥 读取历史规则...")
+
+    with open(
+        OUTPUT_FILE,
+        "r",
+        encoding="utf-8-sig"
+    ) as f:
+
+        for line in f:
+
+            line = line.split("#", 1)[0].strip()
+
+            if not line.startswith("-"):
+                continue
+
+            parts = [
+                item.strip()
+                for item in line[1:].split(",")
+            ]
+
+            if len(parts) < 2:
+                continue
+
+            rule_type = parts[0].upper()
+            value = parts[1].lower()
+
+            if rule_type not in RULE_TYPES:
+                continue
+
+            if rule_type in ("DOMAIN", "DOMAIN-SUFFIX"):
+
+                value = normalize_host(value)
+
+                if not valid_domain(value):
+                    continue
+
+            elif rule_type == "DOMAIN-KEYWORD":
+
+                if not valid_keyword(value):
+                    continue
+
+            extras = tuple(parts[2:])
+
+            rules.add((rule_type, value, extras))
+
+    print(f"   历史规则: {len(rules)}")
+
+    return rules
+
+
+# ==========================================================
+# 9. 新规则生成
+# ==========================================================
+
+def generate_new_rules(domains, keyword_counter):
+
+    new_rules = set()
+
+    for domain in domains:
+
+        domain = normalize_host(domain)
+
+        if not valid_domain(domain):
+            continue
+
+        root = get_root_domain(domain)
+
+        if root:
+            new_rules.add(
+                ("DOMAIN-SUFFIX", root, ())
+            )
         else:
-            print(" ⏩ 链接无效(Skip)")
+            new_rules.add(
+                ("DOMAIN", domain, ())
+            )
 
-    # 3. 智能过滤（适当放宽门槛，让更多有价值的新域名被收录）
-    final_domains = set()
-    for d in all_domains:
-        # 只要出现过 2 次以上，或者属于根域名，就保留
-        if d.count('.') == 1 or domain_counter.get(d, 0) >= 2:
-            final_domains.add(d)
+    # 动态关键词，至少出现两条独立影视记录
+    for keyword, count in keyword_counter.items():
 
-    blacklist = {"static", "api", "player", "image", "ts", "index", "script", "css", "js"}
-    final_keywords = {k for k in all_keywords if k not in blacklist and len(k) > 3}
+        if count < MIN_KEYWORD_COUNT:
+            continue
 
-    # 4. 写入 YAML
-    print(f"📝 写入更新至 {OUTPUT_FILE}...")
+        if not valid_keyword(keyword):
+            continue
+
+        new_rules.add(
+            ("DOMAIN-KEYWORD", keyword, ())
+        )
+
+    return new_rules
+
+
+# ==========================================================
+# 10. YAML 生成
+# ==========================================================
+
+def generate_yaml(rules):
+
+    lines = [
+        "# MyVideo Rule Set v2.0",
+        "# Generated by GitHub Actions",
+        "payload:"
+    ]
+
+    order = {
+        "DOMAIN": 1,
+        "DOMAIN-SUFFIX": 2,
+        "DOMAIN-KEYWORD": 3
+    }
+
+    sorted_rules = sorted(
+        rules,
+        key=lambda x: (
+            order.get(x[0], 99),
+            x[1],
+            x[2]
+        )
+    )
+
+    for rule_type, value, extras in sorted_rules:
+
+        line = f"  - {rule_type},{value}"
+
+        if extras:
+            line += "," + ",".join(extras)
+
+        lines.append(line)
+
+    return "\n".join(lines) + "\n"
+
+
+# ==========================================================
+# 11. 原子写入
+# ==========================================================
+
+def atomic_write(path, content):
+
+    temp_path = None
+
     try:
-        with open(OUTPUT_FILE, 'w', encoding='utf-8') as f:
-            f.write("payload:\n")
-            sorted_ds = sorted(list(final_domains))
-            
-            for d in sorted_ds:
-                if d.count('.') >= 2: f.write(f"  - DOMAIN,{d}\n")
-            for d in sorted_ds:
-                if d.count('.') == 1: f.write(f"  - DOMAIN-SUFFIX,{d}\n")
-            for k in sorted(final_keywords):
-                f.write(f"  - DOMAIN-KEYWORD,{k}\n")
-    except Exception as e:
-        print(f"❌ 写入失败: {e}")
 
-    print(f"\n[STATS] 继承:{count_old} | 新获:{count_new} | 最终总数:{len(final_domains)}")
-    print("--- 任务圆满完成 ---")
+        with tempfile.NamedTemporaryFile(
+            mode="w",
+            encoding="utf-8",
+            newline="\n",
+            dir=BASE_PATH,
+            prefix=".MyVideo_",
+            suffix=".tmp",
+            delete=False
+        ) as f:
+
+            temp_path = f.name
+
+            f.write(content)
+            f.flush()
+            os.fsync(f.fileno())
+
+        with open(
+            temp_path,
+            "r",
+            encoding="utf-8"
+        ) as f:
+
+            check = f.read()
+
+        if not check.startswith("payload:\n") and not check.startswith(
+            "# MyVideo Rule Set v2.0\n"
+        ):
+            raise ValueError("YAML 文件格式异常")
+
+        if "\x00" in check:
+            raise ValueError("发现非法字符")
+
+        os.replace(temp_path, path)
+
+    except Exception:
+
+        if temp_path and os.path.exists(temp_path):
+            os.remove(temp_path)
+
+        raise
+
+
+# ==========================================================
+# 12. 采集报告
+# ==========================================================
+
+def write_report(report):
+
+    content = json.dumps(
+        report,
+        ensure_ascii=False,
+        indent=2
+    )
+
+    atomic_write(REPORT_FILE, content)
+
+
+# ==========================================================
+# 13. 主程序
+# ==========================================================
+
+def generate():
+
+    print("=" * 58)
+    print("       MyVideo v2.0 GitHub Edition")
+    print("       深度采集 / 动态关键词 / 历史保护")
+    print("=" * 58)
+
+    if not os.path.exists(JSON_DB):
+        raise RuntimeError("db.json 不存在")
+
+    # 读取历史规则
+    old_rules = load_existing_rules()
+
+    # 读取 API 数据库
+    with open(
+        JSON_DB,
+        "r",
+        encoding="utf-8-sig"
+    ) as f:
+
+        db = json.load(f)
+
+    sites = db.get("sites", [])
+
+    if not isinstance(sites, list) or not sites:
+        raise RuntimeError("db.json 中没有有效 sites 列表")
+
+    domain_counter = Counter()
+    keyword_counter = Counter()
+
+    all_new_domains = set()
+
+    total_success = 0
+    total_pages = 0
+    total_vod = 0
+
+    failed_sites = []
+    site_results = []
+
+    print(f"\n接口数量: {len(sites)}")
+    print(f"最大分页: {MAX_PAGES}\n")
+
+    # ------------------------------------------------------
+    # API 采集
+    # ------------------------------------------------------
+
+    for index, site in enumerate(sites, 1):
+
+        if not isinstance(site, dict):
+            continue
+
+        api = str(site.get("api", "")).strip()
+        name = str(site.get("name", "未命名"))[:30]
+
+        print(
+            f"[{index:03d}/{len(sites):03d}] "
+            f"{name:<18}",
+            end=""
+        )
+
+        if not validate_api_url(api):
+
+            print(" ⏩ 无效接口")
+            failed_sites.append(name)
+            continue
+
+        ok, domains, vod_count, pages = fetch_domains(
+            api,
+            domain_counter,
+            keyword_counter
+        )
+
+        if ok:
+
+            total_success += 1
+            total_pages += pages
+            total_vod += vod_count
+
+            all_new_domains.update(domains)
+
+            print(
+                f" ✅ {pages}页"
+                f" | {vod_count}条记录"
+                f" | {len(domains)}个域名"
+            )
+
+            site_results.append({
+                "name": name,
+                "pages": pages,
+                "vod_records": vod_count,
+                "domains": len(domains),
+                "status": "success"
+            })
+
+        else:
+
+            print(" ❌ 采集失败")
+            failed_sites.append(name)
+
+            site_results.append({
+                "name": name,
+                "status": "failed"
+            })
+
+        time.sleep(random.uniform(*SITE_DELAY))
+
+    # ------------------------------------------------------
+    # 采集结果检查
+    # ------------------------------------------------------
+
+    print("\n" + "-" * 58)
+
+    print(f"成功接口: {total_success}/{len(sites)}")
+    print(f"成功页数: {total_pages}")
+    print(f"影视记录: {total_vod}")
+    print(f"发现域名: {len(all_new_domains)}")
+    print(f"动态关键词: {len(keyword_counter)}")
+
+    # 全部失败时不覆盖历史规则
+    if total_success == 0:
+
+        raise RuntimeError(
+            "全部 API 采集失败，已保护原有规则文件"
+        )
+
+    # ------------------------------------------------------
+    # 新旧规则合并
+    # ------------------------------------------------------
+
+    new_rules = generate_new_rules(
+        all_new_domains,
+        keyword_counter
+    )
+
+    final_rules = old_rules | new_rules
+
+    content = generate_yaml(final_rules)
+
+    # ------------------------------------------------------
+    # 先生成临时文件，再安全替换
+    # ------------------------------------------------------
+
+    atomic_write(OUTPUT_FILE, content)
+
+    # ------------------------------------------------------
+    # 报告
+    # ------------------------------------------------------
+
+    rule_stats = Counter(
+        rule[0] for rule in new_rules
+    )
+
+    report = {
+        "version": "2.0",
+        "generated_at": time.strftime(
+            "%Y-%m-%d %H:%M:%S UTC",
+            time.gmtime()
+        ),
+        "statistics": {
+            "total_sites": len(sites),
+            "successful_sites": total_success,
+            "failed_sites": len(failed_sites),
+            "successful_pages": total_pages,
+            "vod_records": total_vod,
+            "discovered_domains": len(all_new_domains),
+            "discovered_keywords": len(keyword_counter),
+            "new_domain_rules": len(new_rules),
+            "new_exact_rules": rule_stats["DOMAIN"],
+            "new_suffix_rules": rule_stats["DOMAIN-SUFFIX"],
+            "new_keyword_rules": rule_stats["DOMAIN-KEYWORD"],
+            "historical_rules": len(old_rules),
+            "final_rules": len(final_rules)
+        },
+        "failed_sites": failed_sites,
+        "top_domains": domain_counter.most_common(100),
+        "top_keywords": keyword_counter.most_common(100),
+        "sites": site_results
+    }
+
+    write_report(report)
+
+    # ------------------------------------------------------
+    # 最终统计
+    # ------------------------------------------------------
+
+    print("\n" + "=" * 58)
+    print("          MyVideo v2.0 更新完成")
+    print("=" * 58)
+
+    print(f"历史规则: {len(old_rules)}")
+    print(f"新增规则: {len(new_rules)}")
+    print(f"最终规则: {len(final_rules)}")
+    print(f"精确规则: {rule_stats['DOMAIN']}")
+    print(f"后缀规则: {rule_stats['DOMAIN-SUFFIX']}")
+    print(f"关键词规则: {rule_stats['DOMAIN-KEYWORD']}")
+
+    print("\n输出文件:")
+    print("MyVideo.yml")
+    print("MyVideo_report.json")
+
+    print("\n✅ 采集任务成功")
+
 
 if __name__ == "__main__":
     generate()
