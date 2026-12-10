@@ -1,6 +1,6 @@
 {
   "version": "2.1",
-  "generated_at": "2026-12-10 12:52:23 UTC",
+  "generated_at": "2026-12-10 13:10:05 UTC",
   "error_count": 7,
   "errors": [
     {
@@ -10,7 +10,7 @@
       "exception": "JSONDecodeError",
       "error": "Expecting value: line 1 column 1 (char 0)",
       "error_type": "html_instead_of_json",
-      "response_preview": "<!-- 722146369547 -->\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <meta name=\"robots\" content=\"noindex,noarchive,nofollow\">\n    <style>\n        body { font-family: system-ui, sans-serif; margin: 0; padding: 24px; }\n        .hidden { display: none !important; }\n        .card { max-width: 720px; margin: 0 auto; padding: 18px; border: 1px solid #ddd; border-radius: 12px; }\n        .muted { opacity: .",
+      "response_preview": "<!-- 348108971165 -->\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <meta name=\"robots\" content=\"noindex,noarchive,nofollow\">\n    <style>\n        body { font-family: system-ui, sans-serif; margin: 0; padding: 24px; }\n        .hidden { display: none !important; }\n        .card { max-width: 720px; margin: 0 auto; padding: 18px; border: 1px solid #ddd; border-radius: 12px; }\n        .muted { opacity: .",
       "retry_limit": 2,
       "site": "卧龙资源",
       "page": 1
@@ -46,7 +46,7 @@
       "exception": null,
       "error": "HTTP 状态码为 403",
       "error_type": "http_403_forbidden",
-      "response_preview": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta http-equiv=\"content-security-policy\" content=\"default-src &#39;none&#39;; script-src &#39;nonce-4t5n1ak0dscApImdWj4n7q&#39; &#39;unsafe-eval&#39; https://challenges.cloudflare.com; script-s",
+      "response_preview": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta http-equiv=\"content-security-policy\" content=\"default-src &#39;none&#39;; script-src &#39;nonce-DKVzGiSCaHNjhJYd89flMX&#39; &#39;unsafe-eval&#39; https://challenges.cloudflare.com; script-s",
       "retry_limit": 2,
       "site": "天空资源",
       "page": 1
@@ -56,7 +56,7 @@
       "http_status": null,
       "final_url": null,
       "exception": "ConnectTimeout",
-      "error": "HTTPSConnectionPool(host='suapi.cc', port=443): Max retries exceeded with url: /api.php/provide/vod?ac=detail&pg=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='suapi.cc', port=443) at 0x771ef4fe3b90>, 'Connection to suapi.cc timed out. (connect timeout=8)'))",
+      "error": "HTTPSConnectionPool(host='suapi.cc', port=443): Max retries exceeded with url: /api.php/provide/vod?ac=detail&pg=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='suapi.cc', port=443) at 0x7537c47ce570>, 'Connection to suapi.cc timed out. (connect timeout=8)'))",
       "error_type": "connection_timeout",
       "response_preview": "",
       "retry_limit": 2,
@@ -82,7 +82,7 @@
       "exception": null,
       "error": "HTTP 状态码为 404",
       "error_type": "http_404_not_found",
-      "response_preview": "<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx</center>\r\n<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML=\"window.__CF$cv$params={r:'a67c60ab7f365d04',t:'MTc5NjkwNzA1MA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challe",
+      "response_preview": "<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx</center>\r\n<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML=\"window.__CF$cv$params={r:'a67c7ab07ea6b9c1',t:'MTc5NjkwODExNg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challe",
       "retry_limit": 2,
       "site": "优质资源",
       "page": 1
