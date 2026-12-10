@@ -1,4 +1,3 @@
-
 import os
 import re
 import json
@@ -24,6 +23,7 @@ BASE_PATH = os.path.dirname(os.path.abspath(__file__))
 JSON_DB = os.path.join(BASE_PATH, "db.json")
 OUTPUT_FILE = os.path.join(BASE_PATH, "MyVideo.yml")
 REPORT_FILE = os.path.join(BASE_PATH, "MyVideo_report.json")
+ERROR_REPORT_FILE = os.path.join(BASE_PATH, "MyVideo_error_report.json")
 
 MAX_PAGES = 20
 REQUEST_TIMEOUT = (5, 15)
@@ -303,29 +303,86 @@ def build_page_url(api, page):
     ))
 
 
-def fetch_json(url):
+def safe_request_url(url):
+    """隐藏 URL 中可能包含的密钥类查询参数。"""
+    try:
+        parsed = urlsplit(url)
+        sensitive = ("token", "key", "auth", "password", "passwd", "secret", "sign", "access")
+        params = []
+        for key, value in parse_qsl(parsed.query, keep_blank_values=True):
+            if any(word in key.lower() for word in sensitive):
+                value = "***"
+            params.append((key, value))
+        return urlunsplit((
+            parsed.scheme,
+            parsed.netloc,
+            parsed.path,
+            urlencode(params),
+            ""
+        ))
+    except Exception:
+        return "<URL隐藏失败>"
 
+
+def get_retry_count(resp):
+    """尽可能从 urllib3 响应中读取实际发生的重试次数。"""
+    try:
+        retries = resp.raw.retries
+        return len(getattr(retries, "history", ()))
+    except Exception:
+        return None
+
+
+def fetch_json(url):
+    """
+    返回 (data, diagnostic)。
+    diagnostic 为 None 表示请求及 JSON 解析成功。
+    """
     resp = None
+    retry_count = None
+    safe_url = safe_request_url(url)
 
     try:
-
         resp = SESSION.get(
             url,
             timeout=REQUEST_TIMEOUT,
             allow_redirects=True,
             stream=True
         )
+        retry_count = get_retry_count(resp)
 
         if resp.status_code != 200:
-            return None
+            try:
+                preview_bytes = next(resp.iter_content(512), b"")
+                preview = preview_bytes.decode(
+                    resp.encoding or "utf-8",
+                    errors="replace"
+                )[:500]
+            except Exception as preview_error:
+                preview = f"<读取响应摘要失败: {type(preview_error).__name__}>"
+
+            return None, {
+                "url": safe_url,
+                "http_status": resp.status_code,
+                "final_url": safe_request_url(resp.url),
+                "exception": "HTTPStatusError",
+                "error": f"HTTP 状态码为 {resp.status_code}",
+                "retry_count": retry_count,
+                "response_preview": preview
+            }
 
         length = resp.headers.get("Content-Length")
-
         if length:
-
             try:
                 if int(length) > MAX_RESPONSE_SIZE:
-                    return None
+                    return None, {
+                        "url": safe_url,
+                        "http_status": resp.status_code,
+                        "exception": "ResponseTooLarge",
+                        "error": f"响应声明大小超过限制 ({MAX_RESPONSE_SIZE} bytes)",
+                        "retry_count": retry_count,
+                        "response_preview": ""
+                    }
             except ValueError:
                 pass
 
@@ -333,32 +390,84 @@ def fetch_json(url):
         total = 0
 
         for chunk in resp.iter_content(65536):
-
             if not chunk:
                 continue
 
             total += len(chunk)
-
             if total > MAX_RESPONSE_SIZE:
-                return None
+                return None, {
+                    "url": safe_url,
+                    "http_status": resp.status_code,
+                    "exception": "ResponseTooLarge",
+                    "error": f"实际响应大小超过限制 ({MAX_RESPONSE_SIZE} bytes)",
+                    "retry_count": retry_count,
+                    "response_preview": ""
+                }
 
             chunks.append(chunk)
 
-        return json.loads(
-            b"".join(chunks).decode(
-                resp.encoding or "utf-8",
-                errors="replace"
-            )
+        raw = b"".join(chunks)
+        decoded = raw.decode(
+            resp.encoding or "utf-8",
+            errors="replace"
         )
 
-    except Exception:
-        return None
+        try:
+            return json.loads(decoded), None
+        except json.JSONDecodeError as exc:
+            return None, {
+                "url": safe_url,
+                "http_status": resp.status_code,
+                "final_url": safe_request_url(resp.url),
+                "exception": "JSONDecodeError",
+                "error": f"{exc.msg} (line {exc.lineno}, column {exc.colno})",
+                "retry_count": retry_count,
+                "response_preview": decoded[:500]
+            }
+
+    except requests.exceptions.Timeout as exc:
+        return None, {
+            "url": safe_url,
+            "http_status": getattr(resp, "status_code", None),
+            "exception": type(exc).__name__,
+            "error": str(exc) or "请求超时",
+            "retry_count": retry_count,
+            "response_preview": ""
+        }
+
+    except requests.exceptions.ConnectionError as exc:
+        return None, {
+            "url": safe_url,
+            "http_status": getattr(resp, "status_code", None),
+            "exception": type(exc).__name__,
+            "error": str(exc)[:1000],
+            "retry_count": retry_count,
+            "response_preview": ""
+        }
+
+    except requests.exceptions.RequestException as exc:
+        return None, {
+            "url": safe_url,
+            "http_status": getattr(resp, "status_code", None),
+            "exception": type(exc).__name__,
+            "error": str(exc)[:1000],
+            "retry_count": retry_count,
+            "response_preview": ""
+        }
+
+    except Exception as exc:
+        return None, {
+            "url": safe_url,
+            "http_status": getattr(resp, "status_code", None),
+            "exception": type(exc).__name__,
+            "error": str(exc)[:1000] or repr(exc),
+            "retry_count": retry_count,
+            "response_preview": ""
+        }
 
     finally:
-
         if resp is not None:
             resp.close()
-
 
 # ==========================================================
 # 6. 动态关键词
@@ -402,63 +511,116 @@ def valid_keyword(keyword):
 # 7. 多页深度采集
 # ==========================================================
 
-def fetch_domains(api, domain_counter, keyword_counter):
-
+def fetch_domains(api, domain_counter, keyword_counter, site_name="未命名"):
     found_domains = set()
-
     success_pages = 0
     total_vod = 0
+    errors = []
 
     if not validate_api_url(api):
-        return False, found_domains, 0, 0
+        errors.append({
+            "site": site_name,
+            "page": None,
+            "url": safe_request_url(api),
+            "http_status": None,
+            "exception": "InvalidAPIURL",
+            "error": "API 地址格式无效",
+            "retry_count": 0,
+            "response_preview": ""
+        })
+        return False, found_domains, 0, 0, errors
 
     for page in range(1, MAX_PAGES + 1):
+        page_url = build_page_url(api, page)
+        data, fetch_error = fetch_json(page_url)
 
-        data = fetch_json(build_page_url(api, page))
+        if fetch_error is not None:
+            fetch_error.update({
+                "site": site_name,
+                "page": page
+            })
+            errors.append(fetch_error)
+
+            status_text = (
+                f"HTTP {fetch_error['http_status']}"
+                if fetch_error.get("http_status") is not None
+                else fetch_error.get("exception", "请求失败")
+            )
+            print(f" [P{page}失败: {status_text}]", end="")
+            break
 
         if not isinstance(data, dict):
-            print(f" [P{page}失败]", end="")
+            errors.append({
+                "site": site_name,
+                "page": page,
+                "url": safe_request_url(page_url),
+                "http_status": 200,
+                "exception": "InvalidJSONStructure",
+                "error": f"JSON 顶层应为对象，实际为 {type(data).__name__}",
+                "retry_count": 0,
+                "response_preview": repr(data)[:500]
+            })
+            print(f" [P{page}格式异常: JSON顶层不是对象]", end="")
             break
 
-        vod_list = data.get("list", [])
+        if "list" not in data:
+            errors.append({
+                "site": site_name,
+                "page": page,
+                "url": safe_request_url(page_url),
+                "http_status": 200,
+                "exception": "MissingListField",
+                "error": "JSON 响应中缺少 list 字段",
+                "retry_count": 0,
+                "response_preview": json.dumps(data, ensure_ascii=False)[:500]
+            })
+            print(f" [P{page}格式异常: 缺少list字段]", end="")
+            break
+
+        vod_list = data.get("list")
 
         if not isinstance(vod_list, list):
-            print(f" [P{page}格式异常]", end="")
+            errors.append({
+                "site": site_name,
+                "page": page,
+                "url": safe_request_url(page_url),
+                "http_status": 200,
+                "exception": "InvalidListField",
+                "error": f"JSON 的 list 字段应为数组，实际为 {type(vod_list).__name__}",
+                "retry_count": 0,
+                "response_preview": json.dumps(data, ensure_ascii=False)[:500]
+            })
+            print(f" [P{page}格式异常: list不是数组]", end="")
             break
 
+        # 空数组表示正常到达分页末尾，不视为错误
         if not vod_list:
             break
 
         success_pages += 1
 
         for vod in vod_list:
-
             if not isinstance(vod, dict):
                 continue
 
             total_vod += 1
-
             current_domains = extract_domains_from_vod(vod)
             current_roots = set()
 
             for domain in current_domains:
-
                 found_domains.add(domain)
                 domain_counter[domain] += 1
 
                 root = get_root_domain(domain)
-
                 if root:
                     found_domains.add(root)
                     current_roots.add(root)
 
             # 同一条影视记录中，同一注册域名只计一次
             for root in current_roots:
-
                 domain_counter[root] += 1
 
                 keyword = extract_keyword(root)
-
                 if keyword:
                     keyword_counter[keyword] += 1
 
@@ -468,9 +630,9 @@ def fetch_domains(api, domain_counter, keyword_counter):
         success_pages > 0,
         found_domains,
         total_vod,
-        success_pages
+        success_pages,
+        errors
     )
-
 
 # ==========================================================
 # 8. 历史规则读取
@@ -637,7 +799,7 @@ def atomic_write(path, content):
             ):
                 raise ValueError("YAML 文件格式异常")
 
-        elif filename == "MyVideo_report.json":
+        elif filename.endswith(".json"):
 
             import json
             json.loads(content)
@@ -728,6 +890,7 @@ def generate():
 
     failed_sites = []
     site_results = []
+    all_errors = []
 
     print(f"\n接口数量: {len(sites)}")
     print(f"最大分页: {MAX_PAGES}\n")
@@ -754,13 +917,32 @@ def generate():
 
             print(" ⏩ 无效接口")
             failed_sites.append(name)
+            invalid_error = {
+                "site": name,
+                "page": None,
+                "url": safe_request_url(api),
+                "http_status": None,
+                "exception": "InvalidAPIURL",
+                "error": "API 地址格式无效",
+                "retry_count": 0,
+                "response_preview": ""
+            }
+            all_errors.append(invalid_error)
+            site_results.append({
+                "name": name,
+                "status": "failed",
+                "errors": [invalid_error]
+            })
             continue
 
-        ok, domains, vod_count, pages = fetch_domains(
+        ok, domains, vod_count, pages, site_errors = fetch_domains(
             api,
             domain_counter,
-            keyword_counter
+            keyword_counter,
+            name
         )
+
+        all_errors.extend(site_errors)
 
         if ok:
 
@@ -770,8 +952,9 @@ def generate():
 
             all_new_domains.update(domains)
 
+            result_icon = " ⚠️ 部分成功" if site_errors else " ✅"
             print(
-                f" ✅ {pages}页"
+                f"{result_icon} {pages}页"
                 f" | {vod_count}条记录"
                 f" | {len(domains)}个域名"
             )
@@ -781,7 +964,8 @@ def generate():
                 "pages": pages,
                 "vod_records": vod_count,
                 "domains": len(domains),
-                "status": "success"
+                "status": "partial" if site_errors else "success",
+                "errors": site_errors
             })
 
         else:
@@ -791,7 +975,11 @@ def generate():
 
             site_results.append({
                 "name": name,
-                "status": "failed"
+                "status": "failed",
+                "pages": pages,
+                "vod_records": vod_count,
+                "domains": len(domains),
+                "errors": site_errors
             })
 
         time.sleep(random.uniform(*SITE_DELAY))
@@ -871,6 +1059,25 @@ def generate():
 
     write_report(report)
 
+    error_report = {
+        "version": "1.0",
+        "generated_at": time.strftime(
+            "%Y-%m-%d %H:%M:%S UTC",
+            time.gmtime()
+        ),
+        "summary": {
+            "total_errors": len(all_errors),
+            "failed_sites": len(failed_sites),
+            "retry_policy": "urllib3 Retry: total=3, connect=3, read=2; status 429/500/502/503/504"
+        },
+        "errors": all_errors
+    }
+
+    atomic_write(
+        ERROR_REPORT_FILE,
+        json.dumps(error_report, ensure_ascii=False, indent=2)
+    )
+
     # ------------------------------------------------------
     # 最终统计
     # ------------------------------------------------------
@@ -889,6 +1096,8 @@ def generate():
     print("\n输出文件:")
     print("MyVideo.yml")
     print("MyVideo_report.json")
+    print("MyVideo_error_report.json")
+    print(f"诊断错误数: {len(all_errors)}")
 
     print("\n✅ 采集任务成功")
 
