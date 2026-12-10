@@ -1,76 +1,178 @@
-name: Update Video Rules (PROD)
+
+name: Update MyVideo Rules (PROD)
 
 on:
   schedule:
-    - cron: '0 0,8,16 * * *'
+    # UTC 00:00、08:00、16:00
+    # 北京 / 新加坡时间：08:00、16:00、次日 00:00
+    - cron: "0 0,8,16 * * *"
+
   workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: myvideo-production
+  cancel-in-progress: false
 
 jobs:
   build:
+    name: Collect and Update Rules
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
+    timeout-minutes: 30
+
     steps:
+      # 1. 获取仓库
       - name: Checkout
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
+      # 2. 设置 Python
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.10'
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
 
+      # 3. 安装依赖
       - name: Install dependencies
-        run: pip install requests
-
-      - name: Run script
-        env:
-          PYTHONUNBUFFERED: 1
-        run: python generate_rules.py
-
-      - name: Commit and Push
         run: |
-          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      # 4. 执行采集程序
+      - name: Run MyVideo v2.0
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: |
+          python MyVideo.py
+
+      # 5. 检查生成文件
+      - name: Validate generated files
+        run: |
+          test -s MyVideo.yml
+          grep -q '^payload:' MyVideo.yml
+          test -s MyVideo_report.json
+          python -m json.tool MyVideo_report.json > /dev/null
+
+          echo "规则文件检查通过"
+          echo "规则总数：$(grep -Ec '^[[:space:]]*-[[:space:]]*DOMAIN' MyVideo.yml || true)"
+
+      # 6. 自动提交
+      - name: Commit and Push
+        id: commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          set -e
+
+          git config --local user.email \
+            "41898282+github-actions[bot]@users.noreply.github.com"
+
           git config --local user.name "github-actions[bot]"
-          
-          if [ -f MyVideo.yml ]; then
-            git add MyVideo.yml
-            if git diff --staged --quiet; then
-              echo "No changes, skipping commit."
-            else
-              COUNT=$(grep -c "DOMAIN" MyVideo.yml || echo "0")
-              TIME=$(TZ='Asia/Shanghai' date +'%m-%d %H:%M')
-              MSG="🤖chore: 规则重构更新(${COUNT}条) $TIME"
-              git commit -m "$MSG"
-              git push
-              
-              # 🚀【新增】：推送成功后立即强制刷新 jsDelivr 缓存
-              echo "正在刷新 jsDelivr CDN 缓存..."
-              curl -i "https://purge.jsdelivr.net/gh/${{ github.repository }}@main/MyVideo.yml"
-            fi
+
+          git add MyVideo.yml MyVideo_report.json
+
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "没有规则变化，跳过提交和缓存刷新。"
+            exit 0
           fi
 
+          COUNT=$(grep -Ec '^[[:space:]]*-[[:space:]]*DOMAIN' MyVideo.yml || true)
+          TIME=$(TZ="Asia/Shanghai" date "+%Y-%m-%d %H:%M")
+
+          git commit -m "🤖 chore: MyVideo规则更新 (${COUNT}条) ${TIME}"
+
+          git push origin "HEAD:${DEFAULT_BRANCH}"
+
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          echo "规则提交成功。"
+
+      # 7. 推送成功后刷新 jsDelivr
+      - name: Purge jsDelivr CDN Cache
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          REPOSITORY: ${{ github.repository }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          set -e
+
+          URL="https://purge.jsdelivr.net/gh/${REPOSITORY}@${DEFAULT_BRANCH}/MyVideo.yml"
+
+          echo "正在刷新 jsDelivr 缓存..."
+
+          curl --fail --show-error --silent \
+            --retry 3 \
+            --retry-delay 3 \
+            --retry-all-errors \
+            "$URL"
+
+          echo
+          echo "jsDelivr 缓存刷新请求已完成。"
+
+      # 8. 输出执行摘要
+      - name: Job Summary
+        if: always()
+        run: |
+          {
+            echo "## MyVideo v2.0 更新结果"
+            echo ""
+            echo "- 执行时间：$(TZ='Asia/Shanghai' date '+%Y-%m-%d %H:%M:%S')"
+            echo "- 工作流状态：${{ job.status }}"
+            echo "- 规则文件：MyVideo.yml"
+            echo "- 采集报告：MyVideo_report.json"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  # ========================================================
+  # 自动清理历史 Actions 运行记录
+  # ========================================================
   cleanup:
+    name: Cleanup Old Workflow Runs
     runs-on: ubuntu-latest
     needs: build
-    if: always() 
+    if: always()
+    timeout-minutes: 10
+
     permissions:
       actions: write
+      contents: read
+
     steps:
       - name: Delete old runs
         env:
           GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
         run: |
-          # 提取 ID 列表（跳过最新的 5 条）
-          run_ids=$(gh run list -R ${{ github.repository }} --limit 50 --json databaseId --jq '.[5:] | .[].databaseId')
+          set -e
 
-          if [ -n "$run_ids" ]; then
-            echo "发现旧记录，开始清理..."
-            for id in $run_ids; do
-              gh run delete -R ${{ github.repository }} "$id"
-            done
-            echo "清理完成。"
-          else
-            echo "当前记录少于 5 条，无需清理。"
+          echo "检查历史 Actions 运行记录..."
+
+          run_ids=$(gh run list \
+            --repo "$REPOSITORY" \
+            --limit 50 \
+            --json databaseId \
+            --jq '.[5:] | .[].databaseId')
+
+          if [ -z "$run_ids" ]; then
+            echo "最近 5 条记录保留，无需清理。"
+            exit 0
           fi
+
+          echo "$run_ids" | while read -r id; do
+            [ -z "$id" ] && continue
+
+            echo "删除旧运行记录：$id"
+
+            gh run delete "$id" \
+              --repo "$REPOSITORY" || {
+                echo "删除失败：$id"
+              }
+          done
+
+          echo "历史记录清理完成。"
