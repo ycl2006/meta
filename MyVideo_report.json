@@ -1,19 +1,23 @@
 {
-  "version": "2.0",
-  "generated_at": "2026-12-10 12:14:02 UTC",
+  "version": "2.1",
+  "generated_at": "2026-12-10 12:52:23 UTC",
   "statistics": {
+    "configured_sites": 36,
+    "active_sites": 36,
+    "disabled_sites": 0,
     "total_sites": 36,
     "successful_sites": 29,
+    "partial_sites": 0,
     "failed_sites": 7,
     "successful_pages": 580,
     "vod_records": 11400,
     "discovered_domains": 456,
     "discovered_keywords": 170,
+    "historical_rules": 975,
     "new_domain_rules": 327,
     "new_exact_rules": 0,
     "new_suffix_rules": 171,
     "new_keyword_rules": 156,
-    "historical_rules": 975,
     "final_rules": 975
   },
   "failed_sites": [
@@ -56,11 +60,11 @@
     ],
     [
       "hn.bfvvs.com",
-      491
+      492
     ],
     [
       "bfvvs.com",
-      491
+      492
     ],
     [
       "2609.senlin2026.com",
@@ -87,6 +91,14 @@
       400
     ],
     [
+      "vv.jisuzyv.com",
+      400
+    ],
+    [
+      "jisuzyv.com",
+      400
+    ],
+    [
       "play.modujx17.com",
       400
     ],
@@ -103,11 +115,35 @@
       400
     ],
     [
+      "v.gsuus.com",
+      400
+    ],
+    [
+      "gsuus.com",
+      400
+    ],
+    [
       "1080p.huyall.com",
       400
     ],
     [
       "huyall.com",
+      400
+    ],
+    [
+      "play.xluuss.com",
+      400
+    ],
+    [
+      "xluuss.com",
+      400
+    ],
+    [
+      "play.hhuus.com",
+      400
+    ],
+    [
+      "hhuus.com",
       400
     ],
     [
@@ -143,38 +179,6 @@
       400
     ],
     [
-      "vv.jisuzyv.com",
-      399
-    ],
-    [
-      "jisuzyv.com",
-      399
-    ],
-    [
-      "v.gsuus.com",
-      399
-    ],
-    [
-      "gsuus.com",
-      399
-    ],
-    [
-      "play.xluuss.com",
-      399
-    ],
-    [
-      "xluuss.com",
-      399
-    ],
-    [
-      "play.hhuus.com",
-      399
-    ],
-    [
-      "hhuus.com",
-      399
-    ],
-    [
       "v15.rstu6.com",
       399
     ],
@@ -191,7 +195,7 @@
       374
     ],
     [
-      "v8.ppqrrs.com",
+      "v3.ppqrrs.com",
       300
     ],
     [
@@ -199,15 +203,15 @@
       300
     ],
     [
-      "v3.ppqrrs.com",
+      "v8.ppqrrs.com",
+      299
+    ],
+    [
+      "v9.ppqrrs.com",
       298
     ],
     [
       "v2.ppqrrs.com",
-      297
-    ],
-    [
-      "v9.ppqrrs.com",
       296
     ],
     [
@@ -215,24 +219,28 @@
       292
     ],
     [
-      "v4.ppqrrs.com",
+      "v13.qqqrst.com",
       291
     ],
     [
-      "v13.qqqrst.com",
+      "v4.ppqrrs.com",
       290
     ],
     [
-      "v1.ppqrrs.com",
-      288
+      "v11.ppqrrs.com",
+      289
     ],
     [
-      "v11.ppqrrs.com",
-      288
+      "v1.ppqrrs.com",
+      286
     ],
     [
       "v12.ppqrrs.com",
-      286
+      284
+    ],
+    [
+      "v14.qqqrst.com",
+      282
     ],
     [
       "v7.ppqrrs.com",
@@ -240,10 +248,6 @@
     ],
     [
       "v10.ppqrrs.com",
-      280
-    ],
-    [
-      "v14.qqqrst.com",
       279
     ],
     [
@@ -256,27 +260,27 @@
     ],
     [
       "super.ffzy-online6.com",
-      264
+      266
     ],
     [
       "ffzy-online6.com",
-      264
-    ],
-    [
-      "svip.feifei-play.com",
-      251
-    ],
-    [
-      "feifei-play.com",
-      251
+      266
     ],
     [
       "play.dyttzyv.com",
-      250
+      251
     ],
     [
       "dyttzyv.com",
-      250
+      251
+    ],
+    [
+      "svip.feifei-play.com",
+      248
+    ],
+    [
+      "feifei-play.com",
+      248
     ],
     [
       "yaaabc.com",
@@ -308,23 +312,23 @@
     ],
     [
       "svip.dyttplay1.com",
-      199
+      197
     ],
     [
       "dyttplay1.com",
-      199
-    ],
-    [
-      "vod.ffzy-bofang.com",
-      190
-    ],
-    [
-      "ffzy-bofang.com",
-      190
+      197
     ],
     [
       "bfllvip.com",
       190
+    ],
+    [
+      "vod.ffzy-bofang.com",
+      189
+    ],
+    [
+      "ffzy-bofang.com",
+      189
     ],
     [
       "s3.bfllvip.com",
@@ -339,10 +343,6 @@
       176
     ],
     [
-      "v13.zuidazym3u8.com",
-      168
-    ],
-    [
       "v.fengbao14.com",
       168
     ],
@@ -351,12 +351,16 @@
       168
     ],
     [
+      "v13.zuidazym3u8.com",
+      167
+    ],
+    [
       "vip.ffzy-plays.com",
-      166
+      163
     ],
     [
       "ffzy-plays.com",
-      166
+      163
     ],
     [
       "svip.yzzy33-play.vip",
@@ -367,16 +371,16 @@
       162
     ],
     [
+      "v14.zuidazym3u8.com",
+      160
+    ],
+    [
       "cdn.yzzy30-play.com",
       159
     ],
     [
       "yzzy30-play.com",
       159
-    ],
-    [
-      "v14.zuidazym3u8.com",
-      158
     ],
     [
       "player.yzzyvip-35.com",
@@ -396,19 +400,15 @@
     ],
     [
       "vip.dytt-kan.com",
-      150
+      149
     ],
     [
       "dytt-kan.com",
-      150
+      149
     ],
     [
       "v13.rstu6.com",
-      145
-    ],
-    [
-      "v14.rstu6.com",
-      139
+      142
     ],
     [
       "player.yzzy37-play.vip",
@@ -417,6 +417,10 @@
     [
       "yzzy37-play.vip",
       136
+    ],
+    [
+      "v14.rstu6.com",
+      135
     ],
     [
       "v.lzcdn27.com",
@@ -442,7 +446,7 @@
     ],
     [
       "bfvvs",
-      491
+      492
     ],
     [
       "senlin2026",
@@ -454,6 +458,10 @@
     ],
     [
       "bdzybf22",
+      400
+    ],
+    [
+      "jisuzyv",
       400
     ],
     [
@@ -469,11 +477,23 @@
       400
     ],
     [
+      "gsuus",
+      400
+    ],
+    [
       "bfikuncdn",
       400
     ],
     [
       "huyall",
+      400
+    ],
+    [
+      "xluuss",
+      400
+    ],
+    [
+      "hhuus",
       400
     ],
     [
@@ -493,22 +513,6 @@
       400
     ],
     [
-      "jisuzyv",
-      399
-    ],
-    [
-      "gsuus",
-      399
-    ],
-    [
-      "xluuss",
-      399
-    ],
-    [
-      "hhuus",
-      399
-    ],
-    [
       "lbsl2026",
       397
     ],
@@ -518,15 +522,15 @@
     ],
     [
       "ffzy-online6",
-      264
-    ],
-    [
-      "feifei-play",
-      251
+      266
     ],
     [
       "dyttzyv",
-      250
+      251
+    ],
+    [
+      "feifei-play",
+      248
     ],
     [
       "yaaabc",
@@ -546,15 +550,15 @@
     ],
     [
       "dyttplay1",
-      199
-    ],
-    [
-      "ffzy-bofang",
-      190
+      197
     ],
     [
       "bfllvip",
       190
+    ],
+    [
+      "ffzy-bofang",
+      189
     ],
     [
       "lzv34",
@@ -570,7 +574,7 @@
     ],
     [
       "ffzy-plays",
-      166
+      163
     ],
     [
       "yzzy33-play",
@@ -590,7 +594,7 @@
     ],
     [
       "dytt-kan",
-      150
+      149
     ],
     [
       "yzzy37-play",
@@ -605,11 +609,11 @@
       119
     ],
     [
-      "lzcdn31",
+      "lfthirtytwo",
       112
     ],
     [
-      "lfthirtytwo",
+      "lzcdn31",
       112
     ],
     [
@@ -626,7 +630,7 @@
     ],
     [
       "ryplay14",
-      78
+      77
     ],
     [
       "dytt-cinema",
@@ -665,6 +669,10 @@
       57
     ],
     [
+      "dytt-hot",
+      57
+    ],
+    [
       "ffzy-play5",
       56
     ],
@@ -673,15 +681,11 @@
       55
     ],
     [
-      "dytt-hot",
+      "ryplay12",
       55
     ],
     [
       "bdzybf11",
-      54
-    ],
-    [
-      "ryplay12",
       54
     ],
     [
@@ -717,11 +721,11 @@
       44
     ],
     [
-      "cdnlz7",
+      "cdnlz13",
       41
     ],
     [
-      "cdnlz13",
+      "cdnlz7",
       41
     ],
     [
@@ -741,11 +745,11 @@
       36
     ],
     [
-      "high25-playback",
+      "high24-playback",
       36
     ],
     [
-      "high24-playback",
+      "high25-playback",
       36
     ],
     [
@@ -757,23 +761,23 @@
       35
     ],
     [
-      "dytt-play",
+      "ryplay10",
       34
     ],
     [
-      "ryplay10",
-      34
+      "dytt-play",
+      33
     ],
     [
       "lz-cdn13",
       32
     ],
     [
-      "lz-cdn12",
+      "lz-cdn11",
       32
     ],
     [
-      "lz-cdn11",
+      "lz-cdn12",
       32
     ],
     [
@@ -797,19 +801,19 @@
       29
     ],
     [
-      "dytt-network",
-      29
-    ],
-    [
       "modujx16",
       27
     ],
     [
-      "modujx15",
-      26
+      "dytt-network",
+      27
     ],
     [
       "modujx13",
+      26
+    ],
+    [
+      "modujx15",
       26
     ],
     [
@@ -825,34 +829,280 @@
       25
     ],
     [
-      "play-cdn18",
+      "high23-playback",
       25
     ]
   ],
   "sites": [
     {
       "name": "多多资源",
+      "status": "success",
       "pages": 20,
       "vod_records": 400,
       "domains": 44,
-      "status": "success",
-      "errors": []
+      "errors": [],
+      "page_details": [
+        {
+          "page": 1,
+          "records": 20
+        },
+        {
+          "page": 2,
+          "records": 20
+        },
+        {
+          "page": 3,
+          "records": 20
+        },
+        {
+          "page": 4,
+          "records": 20
+        },
+        {
+          "page": 5,
+          "records": 20
+        },
+        {
+          "page": 6,
+          "records": 20
+        },
+        {
+          "page": 7,
+          "records": 20
+        },
+        {
+          "page": 8,
+          "records": 20
+        },
+        {
+          "page": 9,
+          "records": 20
+        },
+        {
+          "page": 10,
+          "records": 20
+        },
+        {
+          "page": 11,
+          "records": 20
+        },
+        {
+          "page": 12,
+          "records": 20
+        },
+        {
+          "page": 13,
+          "records": 20
+        },
+        {
+          "page": 14,
+          "records": 20
+        },
+        {
+          "page": 15,
+          "records": 20
+        },
+        {
+          "page": 16,
+          "records": 20
+        },
+        {
+          "page": 17,
+          "records": 20
+        },
+        {
+          "page": 18,
+          "records": 20
+        },
+        {
+          "page": 19,
+          "records": 20
+        },
+        {
+          "page": 20,
+          "records": 20
+        }
+      ]
     },
     {
       "name": "闪电资源",
+      "status": "success",
       "pages": 20,
       "vod_records": 400,
       "domains": 16,
-      "status": "success",
-      "errors": []
+      "errors": [],
+      "page_details": [
+        {
+          "page": 1,
+          "records": 20
+        },
+        {
+          "page": 2,
+          "records": 20
+        },
+        {
+          "page": 3,
+          "records": 20
+        },
+        {
+          "page": 4,
+          "records": 20
+        },
+        {
+          "page": 5,
+          "records": 20
+        },
+        {
+          "page": 6,
+          "records": 20
+        },
+        {
+          "page": 7,
+          "records": 20
+        },
+        {
+          "page": 8,
+          "records": 20
+        },
+        {
+          "page": 9,
+          "records": 20
+        },
+        {
+          "page": 10,
+          "records": 20
+        },
+        {
+          "page": 11,
+          "records": 20
+        },
+        {
+          "page": 12,
+          "records": 20
+        },
+        {
+          "page": 13,
+          "records": 20
+        },
+        {
+          "page": 14,
+          "records": 20
+        },
+        {
+          "page": 15,
+          "records": 20
+        },
+        {
+          "page": 16,
+          "records": 20
+        },
+        {
+          "page": 17,
+          "records": 20
+        },
+        {
+          "page": 18,
+          "records": 20
+        },
+        {
+          "page": 19,
+          "records": 20
+        },
+        {
+          "page": 20,
+          "records": 20
+        }
+      ]
     },
     {
       "name": "非凡资源",
+      "status": "success",
       "pages": 20,
       "vod_records": 400,
       "domains": 28,
-      "status": "success",
-      "errors": []
+      "errors": [],
+      "page_details": [
+        {
+          "page": 1,
+          "records": 20
+        },
+        {
+          "page": 2,
+          "records": 20
+        },
+        {
+          "page": 3,
+          "records": 20
+        },
+        {
+          "page": 4,
+          "records": 20
+        },
+        {
+          "page": 5,
+          "records": 20
+        },
+        {
+          "page": 6,
+          "records": 20
+        },
+        {
+          "page": 7,
+          "records": 20
+        },
+        {
+          "page": 8,
+          "records": 20
+        },
+        {
+          "page": 9,
+          "records": 20
+        },
+        {
+          "page": 10,
+          "records": 20
+        },
+        {
+          "page": 11,
+          "records": 20
+        },
+        {
+          "page": 12,
+          "records": 20
+        },
+        {
+          "page": 13,
+          "records": 20
+        },
+        {
+          "page": 14,
+          "records": 20
+        },
+        {
+          "page": 15,
+          "records": 20
+        },
+        {
+          "page": 16,
+          "records": 20
+        },
+        {
+          "page": 17,
+          "records": 20
+        },
+        {
+          "page": 18,
+          "records": 20
+        },
+        {
+          "page": 19,
+          "records": 20
+        },
+        {
+          "page": 20,
+          "records": 20
+        }
+      ]
     },
     {
       "name": "卧龙资源",
@@ -866,9 +1116,10 @@
           "http_status": 200,
           "final_url": "https://collect.wolongzyw.com/api.php/provide/vod?ac=detail&pg=1",
           "exception": "JSONDecodeError",
-          "error": "Expecting value (line 1, column 1)",
-          "retry_count": 0,
-          "response_preview": "<!-- 342114245 -->\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <meta name=\"robots\" content=\"noindex,noarchive,nofollow\">\n    <style>\n        body { font-family: system-ui, sans-serif; margin: 0; padding: 24px; }\n        .hidden { display: none !important; }\n        .card { max-width: 720px; margin: 0 auto; padding: 18px; border: 1px solid #ddd; border-radius: 12px; }\n        .muted { opacity: .75;",
+          "error": "Expecting value: line 1 column 1 (char 0)",
+          "error_type": "html_instead_of_json",
+          "response_preview": "<!-- 722146369547 -->\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <meta name=\"robots\" content=\"noindex,noarchive,nofollow\">\n    <style>\n        body { font-family: system-ui, sans-serif; margin: 0; padding: 24px; }\n        .hidden { display: none !important; }\n        .card { max-width: 720px; margin: 0 auto; padding: 18px; border: 1px solid #ddd; border-radius: 12px; }\n        .muted { opacity: .",
+          "retry_limit": 2,
           "site": "卧龙资源",
           "page": 1
         }
@@ -876,171 +1127,1893 @@
     },
     {
       "name": "最大资源",
+      "status": "success",
       "pages": 20,
       "vod_records": 400,
       "domains": 16,
-      "status": "success",
-      "errors": []
+      "errors": [],
+      "page_details": [
+        {
+          "page": 1,
+          "records": 20
+        },
+        {
+          "page": 2,
+          "records": 20
+        },
+        {
+          "page": 3,
+          "records": 20
+        },
+        {
+          "page": 4,
+          "records": 20
+        },
+        {
+          "page": 5,
+          "records": 20
+        },
+        {
+          "page": 6,
+          "records": 20
+        },
+        {
+          "page": 7,
+          "records": 20
+        },
+        {
+          "page": 8,
+          "records": 20
+        },
+        {
+          "page": 9,
+          "records": 20
+        },
+        {
+          "page": 10,
+          "records": 20
+        },
+        {
+          "page": 11,
+          "records": 20
+        },
+        {
+          "page": 12,
+          "records": 20
+        },
+        {
+          "page": 13,
+          "records": 20
+        },
+        {
+          "page": 14,
+          "records": 20
+        },
+        {
+          "page": 15,
+          "records": 20
+        },
+        {
+          "page": 16,
+          "records": 20
+        },
+        {
+          "page": 17,
+          "records": 20
+        },
+        {
+          "page": 18,
+          "records": 20
+        },
+        {
+          "page": 19,
+          "records": 20
+        },
+        {
+          "page": 20,
+          "records": 20
+        }
+      ]
     },
     {
       "name": "百度云资源",
+      "status": "success",
       "pages": 20,
       "vod_records": 400,
       "domains": 5,
-      "status": "success",
-      "errors": []
+      "errors": [],
+      "page_details": [
+        {
+          "page": 1,
+          "records": 20
+        },
+        {
+          "page": 2,
+          "records": 20
+        },
+        {
+          "page": 3,
+          "records": 20
+        },
+        {
+          "page": 4,
+          "records": 20
+        },
+        {
+          "page": 5,
+          "records": 20
+        },
+        {
+          "page": 6,
+          "records": 20
+        },
+        {
+          "page": 7,
+          "records": 20
+        },
+        {
+          "page": 8,
+          "records": 20
+        },
+        {
+          "page": 9,
+          "records": 20
+        },
+        {
+          "page": 10,
+          "records": 20
+        },
+        {
+          "page": 11,
+          "records": 20
+        },
+        {
+          "page": 12,
+          "records": 20
+        },
+        {
+          "page": 13,
+          "records": 20
+        },
+        {
+          "page": 14,
+          "records": 20
+        },
+        {
+          "page": 15,
+          "records": 20
+        },
+        {
+          "page": 16,
+          "records": 20
+        },
+        {
+          "page": 17,
+          "records": 20
+        },
+        {
+          "page": 18,
+          "records": 20
+        },
+        {
+          "page": 19,
+          "records": 20
+        },
+        {
+          "page": 20,
+          "records": 20
+        }
+      ]
     },
     {
       "name": "暴风资源",
+      "status": "success",
       "pages": 20,
       "vod_records": 400,
       "domains": 32,
-      "status": "success",
-      "errors": []
+      "errors": [],
+      "page_details": [
+        {
+          "page": 1,
+          "records": 20
+        },
+        {
+          "page": 2,
+          "records": 20
+        },
+        {
+          "page": 3,
+          "records": 20
+        },
+        {
+          "page": 4,
+          "records": 20
+        },
+        {
+          "page": 5,
+          "records": 20
+        },
+        {
+          "page": 6,
+          "records": 20
+        },
+        {
+          "page": 7,
+          "records": 20
+        },
+        {
+          "page": 8,
+          "records": 20
+        },
+        {
+          "page": 9,
+          "records": 20
+        },
+        {
+          "page": 10,
+          "records": 20
+        },
+        {
+          "page": 11,
+          "records": 20
+        },
+        {
+          "page": 12,
+          "records": 20
+        },
+        {
+          "page": 13,
+          "records": 20
+        },
+        {
+          "page": 14,
+          "records": 20
+        },
+        {
+          "page": 15,
+          "records": 20
+        },
+        {
+          "page": 16,
+          "records": 20
+        },
+        {
+          "page": 17,
+          "records": 20
+        },
+        {
+          "page": 18,
+          "records": 20
+        },
+        {
+          "page": 19,
+          "records": 20
+        },
+        {
+          "page": 20,
+          "records": 20
+        }
+      ]
     },
     {
       "name": "极速资源",
+      "status": "success",
       "pages": 20,
       "vod_records": 400,
       "domains": 2,
-      "status": "success",
-      "errors": []
+      "errors": [],
+      "page_details": [
+        {
+          "page": 1,
+          "records": 20
+        },
+        {
+          "page": 2,
+          "records": 20
+        },
+        {
+          "page": 3,
+          "records": 20
+        },
+        {
+          "page": 4,
+          "records": 20
+        },
+        {
+          "page": 5,
+          "records": 20
+        },
+        {
+          "page": 6,
+          "records": 20
+        },
+        {
+          "page": 7,
+          "records": 20
+        },
+        {
+          "page": 8,
+          "records": 20
+        },
+        {
+          "page": 9,
+          "records": 20
+        },
+        {
+          "page": 10,
+          "records": 20
+        },
+        {
+          "page": 11,
+          "records": 20
+        },
+        {
+          "page": 12,
+          "records": 20
+        },
+        {
+          "page": 13,
+          "records": 20
+        },
+        {
+          "page": 14,
+          "records": 20
+        },
+        {
+          "page": 15,
+          "records": 20
+        },
+        {
+          "page": 16,
+          "records": 20
+        },
+        {
+          "page": 17,
+          "records": 20
+        },
+        {
+          "page": 18,
+          "records": 20
+        },
+        {
+          "page": 19,
+          "records": 20
+        },
+        {
+          "page": 20,
+          "records": 20
+        }
+      ]
     },
     {
       "name": "天涯资源",
+      "status": "success",
       "pages": 20,
       "vod_records": 400,
       "domains": 3,
-      "status": "success",
-      "errors": []
+      "errors": [],
+      "page_details": [
+        {
+          "page": 1,
+          "records": 20
+        },
+        {
+          "page": 2,
+          "records": 20
+        },
+        {
+          "page": 3,
+          "records": 20
+        },
+        {
+          "page": 4,
+          "records": 20
+        },
+        {
+          "page": 5,
+          "records": 20
+        },
+        {
+          "page": 6,
+          "records": 20
+        },
+        {
+          "page": 7,
+          "records": 20
+        },
+        {
+          "page": 8,
+          "records": 20
+        },
+        {
+          "page": 9,
+          "records": 20
+        },
+        {
+          "page": 10,
+          "records": 20
+        },
+        {
+          "page": 11,
+          "records": 20
+        },
+        {
+          "page": 12,
+          "records": 20
+        },
+        {
+          "page": 13,
+          "records": 20
+        },
+        {
+          "page": 14,
+          "records": 20
+        },
+        {
+          "page": 15,
+          "records": 20
+        },
+        {
+          "page": 16,
+          "records": 20
+        },
+        {
+          "page": 17,
+          "records": 20
+        },
+        {
+          "page": 18,
+          "records": 20
+        },
+        {
+          "page": 19,
+          "records": 20
+        },
+        {
+          "page": 20,
+          "records": 20
+        }
+      ]
     },
     {
       "name": "无尽资源",
+      "status": "success",
       "pages": 20,
       "vod_records": 400,
       "domains": 13,
-      "status": "success",
-      "errors": []
+      "errors": [],
+      "page_details": [
+        {
+          "page": 1,
+          "records": 20
+        },
+        {
+          "page": 2,
+          "records": 20
+        },
+        {
+          "page": 3,
+          "records": 20
+        },
+        {
+          "page": 4,
+          "records": 20
+        },
+        {
+          "page": 5,
+          "records": 20
+        },
+        {
+          "page": 6,
+          "records": 20
+        },
+        {
+          "page": 7,
+          "records": 20
+        },
+        {
+          "page": 8,
+          "records": 20
+        },
+        {
+          "page": 9,
+          "records": 20
+        },
+        {
+          "page": 10,
+          "records": 20
+        },
+        {
+          "page": 11,
+          "records": 20
+        },
+        {
+          "page": 12,
+          "records": 20
+        },
+        {
+          "page": 13,
+          "records": 20
+        },
+        {
+          "page": 14,
+          "records": 20
+        },
+        {
+          "page": 15,
+          "records": 20
+        },
+        {
+          "page": 16,
+          "records": 20
+        },
+        {
+          "page": 17,
+          "records": 20
+        },
+        {
+          "page": 18,
+          "records": 20
+        },
+        {
+          "page": 19,
+          "records": 20
+        },
+        {
+          "page": 20,
+          "records": 20
+        }
+      ]
     },
     {
       "name": "魔都资源",
+      "status": "success",
       "pages": 20,
       "vod_records": 400,
       "domains": 16,
-      "status": "success",
-      "errors": []
+      "errors": [],
+      "page_details": [
+        {
+          "page": 1,
+          "records": 20
+        },
+        {
+          "page": 2,
+          "records": 20
+        },
+        {
+          "page": 3,
+          "records": 20
+        },
+        {
+          "page": 4,
+          "records": 20
+        },
+        {
+          "page": 5,
+          "records": 20
+        },
+        {
+          "page": 6,
+          "records": 20
+        },
+        {
+          "page": 7,
+          "records": 20
+        },
+        {
+          "page": 8,
+          "records": 20
+        },
+        {
+          "page": 9,
+          "records": 20
+        },
+        {
+          "page": 10,
+          "records": 20
+        },
+        {
+          "page": 11,
+          "records": 20
+        },
+        {
+          "page": 12,
+          "records": 20
+        },
+        {
+          "page": 13,
+          "records": 20
+        },
+        {
+          "page": 14,
+          "records": 20
+        },
+        {
+          "page": 15,
+          "records": 20
+        },
+        {
+          "page": 16,
+          "records": 20
+        },
+        {
+          "page": 17,
+          "records": 20
+        },
+        {
+          "page": 18,
+          "records": 20
+        },
+        {
+          "page": 19,
+          "records": 20
+        },
+        {
+          "page": 20,
+          "records": 20
+        }
+      ]
     },
     {
       "name": "360资源",
+      "status": "success",
       "pages": 20,
       "vod_records": 400,
       "domains": 3,
-      "status": "success",
-      "errors": []
+      "errors": [],
+      "page_details": [
+        {
+          "page": 1,
+          "records": 20
+        },
+        {
+          "page": 2,
+          "records": 20
+        },
+        {
+          "page": 3,
+          "records": 20
+        },
+        {
+          "page": 4,
+          "records": 20
+        },
+        {
+          "page": 5,
+          "records": 20
+        },
+        {
+          "page": 6,
+          "records": 20
+        },
+        {
+          "page": 7,
+          "records": 20
+        },
+        {
+          "page": 8,
+          "records": 20
+        },
+        {
+          "page": 9,
+          "records": 20
+        },
+        {
+          "page": 10,
+          "records": 20
+        },
+        {
+          "page": 11,
+          "records": 20
+        },
+        {
+          "page": 12,
+          "records": 20
+        },
+        {
+          "page": 13,
+          "records": 20
+        },
+        {
+          "page": 14,
+          "records": 20
+        },
+        {
+          "page": 15,
+          "records": 20
+        },
+        {
+          "page": 16,
+          "records": 20
+        },
+        {
+          "page": 17,
+          "records": 20
+        },
+        {
+          "page": 18,
+          "records": 20
+        },
+        {
+          "page": 19,
+          "records": 20
+        },
+        {
+          "page": 20,
+          "records": 20
+        }
+      ]
     },
     {
       "name": "电影天堂",
+      "status": "success",
       "pages": 20,
       "vod_records": 400,
       "domains": 24,
-      "status": "success",
-      "errors": []
+      "errors": [],
+      "page_details": [
+        {
+          "page": 1,
+          "records": 20
+        },
+        {
+          "page": 2,
+          "records": 20
+        },
+        {
+          "page": 3,
+          "records": 20
+        },
+        {
+          "page": 4,
+          "records": 20
+        },
+        {
+          "page": 5,
+          "records": 20
+        },
+        {
+          "page": 6,
+          "records": 20
+        },
+        {
+          "page": 7,
+          "records": 20
+        },
+        {
+          "page": 8,
+          "records": 20
+        },
+        {
+          "page": 9,
+          "records": 20
+        },
+        {
+          "page": 10,
+          "records": 20
+        },
+        {
+          "page": 11,
+          "records": 20
+        },
+        {
+          "page": 12,
+          "records": 20
+        },
+        {
+          "page": 13,
+          "records": 20
+        },
+        {
+          "page": 14,
+          "records": 20
+        },
+        {
+          "page": 15,
+          "records": 20
+        },
+        {
+          "page": 16,
+          "records": 20
+        },
+        {
+          "page": 17,
+          "records": 20
+        },
+        {
+          "page": 18,
+          "records": 20
+        },
+        {
+          "page": 19,
+          "records": 20
+        },
+        {
+          "page": 20,
+          "records": 20
+        }
+      ]
     },
     {
       "name": "如意资源",
+      "status": "success",
       "pages": 20,
       "vod_records": 400,
       "domains": 26,
-      "status": "success",
-      "errors": []
+      "errors": [],
+      "page_details": [
+        {
+          "page": 1,
+          "records": 20
+        },
+        {
+          "page": 2,
+          "records": 20
+        },
+        {
+          "page": 3,
+          "records": 20
+        },
+        {
+          "page": 4,
+          "records": 20
+        },
+        {
+          "page": 5,
+          "records": 20
+        },
+        {
+          "page": 6,
+          "records": 20
+        },
+        {
+          "page": 7,
+          "records": 20
+        },
+        {
+          "page": 8,
+          "records": 20
+        },
+        {
+          "page": 9,
+          "records": 20
+        },
+        {
+          "page": 10,
+          "records": 20
+        },
+        {
+          "page": 11,
+          "records": 20
+        },
+        {
+          "page": 12,
+          "records": 20
+        },
+        {
+          "page": 13,
+          "records": 20
+        },
+        {
+          "page": 14,
+          "records": 20
+        },
+        {
+          "page": 15,
+          "records": 20
+        },
+        {
+          "page": 16,
+          "records": 20
+        },
+        {
+          "page": 17,
+          "records": 20
+        },
+        {
+          "page": 18,
+          "records": 20
+        },
+        {
+          "page": 19,
+          "records": 20
+        },
+        {
+          "page": 20,
+          "records": 20
+        }
+      ]
     },
     {
       "name": "红牛资源",
+      "status": "success",
       "pages": 20,
       "vod_records": 400,
       "domains": 2,
-      "status": "success",
-      "errors": []
+      "errors": [],
+      "page_details": [
+        {
+          "page": 1,
+          "records": 20
+        },
+        {
+          "page": 2,
+          "records": 20
+        },
+        {
+          "page": 3,
+          "records": 20
+        },
+        {
+          "page": 4,
+          "records": 20
+        },
+        {
+          "page": 5,
+          "records": 20
+        },
+        {
+          "page": 6,
+          "records": 20
+        },
+        {
+          "page": 7,
+          "records": 20
+        },
+        {
+          "page": 8,
+          "records": 20
+        },
+        {
+          "page": 9,
+          "records": 20
+        },
+        {
+          "page": 10,
+          "records": 20
+        },
+        {
+          "page": 11,
+          "records": 20
+        },
+        {
+          "page": 12,
+          "records": 20
+        },
+        {
+          "page": 13,
+          "records": 20
+        },
+        {
+          "page": 14,
+          "records": 20
+        },
+        {
+          "page": 15,
+          "records": 20
+        },
+        {
+          "page": 16,
+          "records": 20
+        },
+        {
+          "page": 17,
+          "records": 20
+        },
+        {
+          "page": 18,
+          "records": 20
+        },
+        {
+          "page": 19,
+          "records": 20
+        },
+        {
+          "page": 20,
+          "records": 20
+        }
+      ]
     },
     {
       "name": "光速资源",
+      "status": "success",
       "pages": 20,
       "vod_records": 400,
       "domains": 2,
-      "status": "success",
-      "errors": []
+      "errors": [],
+      "page_details": [
+        {
+          "page": 1,
+          "records": 20
+        },
+        {
+          "page": 2,
+          "records": 20
+        },
+        {
+          "page": 3,
+          "records": 20
+        },
+        {
+          "page": 4,
+          "records": 20
+        },
+        {
+          "page": 5,
+          "records": 20
+        },
+        {
+          "page": 6,
+          "records": 20
+        },
+        {
+          "page": 7,
+          "records": 20
+        },
+        {
+          "page": 8,
+          "records": 20
+        },
+        {
+          "page": 9,
+          "records": 20
+        },
+        {
+          "page": 10,
+          "records": 20
+        },
+        {
+          "page": 11,
+          "records": 20
+        },
+        {
+          "page": 12,
+          "records": 20
+        },
+        {
+          "page": 13,
+          "records": 20
+        },
+        {
+          "page": 14,
+          "records": 20
+        },
+        {
+          "page": 15,
+          "records": 20
+        },
+        {
+          "page": 16,
+          "records": 20
+        },
+        {
+          "page": 17,
+          "records": 20
+        },
+        {
+          "page": 18,
+          "records": 20
+        },
+        {
+          "page": 19,
+          "records": 20
+        },
+        {
+          "page": 20,
+          "records": 20
+        }
+      ]
     },
     {
       "name": "iKun资源",
+      "status": "success",
       "pages": 20,
       "vod_records": 400,
       "domains": 1,
-      "status": "success",
-      "errors": []
+      "errors": [],
+      "page_details": [
+        {
+          "page": 1,
+          "records": 20
+        },
+        {
+          "page": 2,
+          "records": 20
+        },
+        {
+          "page": 3,
+          "records": 20
+        },
+        {
+          "page": 4,
+          "records": 20
+        },
+        {
+          "page": 5,
+          "records": 20
+        },
+        {
+          "page": 6,
+          "records": 20
+        },
+        {
+          "page": 7,
+          "records": 20
+        },
+        {
+          "page": 8,
+          "records": 20
+        },
+        {
+          "page": 9,
+          "records": 20
+        },
+        {
+          "page": 10,
+          "records": 20
+        },
+        {
+          "page": 11,
+          "records": 20
+        },
+        {
+          "page": 12,
+          "records": 20
+        },
+        {
+          "page": 13,
+          "records": 20
+        },
+        {
+          "page": 14,
+          "records": 20
+        },
+        {
+          "page": 15,
+          "records": 20
+        },
+        {
+          "page": 16,
+          "records": 20
+        },
+        {
+          "page": 17,
+          "records": 20
+        },
+        {
+          "page": 18,
+          "records": 20
+        },
+        {
+          "page": 19,
+          "records": 20
+        },
+        {
+          "page": 20,
+          "records": 20
+        }
+      ]
     },
     {
       "name": "虎牙资源",
+      "status": "success",
       "pages": 20,
       "vod_records": 400,
       "domains": 2,
-      "status": "success",
-      "errors": []
+      "errors": [],
+      "page_details": [
+        {
+          "page": 1,
+          "records": 20
+        },
+        {
+          "page": 2,
+          "records": 20
+        },
+        {
+          "page": 3,
+          "records": 20
+        },
+        {
+          "page": 4,
+          "records": 20
+        },
+        {
+          "page": 5,
+          "records": 20
+        },
+        {
+          "page": 6,
+          "records": 20
+        },
+        {
+          "page": 7,
+          "records": 20
+        },
+        {
+          "page": 8,
+          "records": 20
+        },
+        {
+          "page": 9,
+          "records": 20
+        },
+        {
+          "page": 10,
+          "records": 20
+        },
+        {
+          "page": 11,
+          "records": 20
+        },
+        {
+          "page": 12,
+          "records": 20
+        },
+        {
+          "page": 13,
+          "records": 20
+        },
+        {
+          "page": 14,
+          "records": 20
+        },
+        {
+          "page": 15,
+          "records": 20
+        },
+        {
+          "page": 16,
+          "records": 20
+        },
+        {
+          "page": 17,
+          "records": 20
+        },
+        {
+          "page": 18,
+          "records": 20
+        },
+        {
+          "page": 19,
+          "records": 20
+        },
+        {
+          "page": 20,
+          "records": 20
+        }
+      ]
     },
     {
       "name": "新浪资源",
+      "status": "success",
       "pages": 20,
       "vod_records": 400,
       "domains": 2,
-      "status": "success",
-      "errors": []
+      "errors": [],
+      "page_details": [
+        {
+          "page": 1,
+          "records": 20
+        },
+        {
+          "page": 2,
+          "records": 20
+        },
+        {
+          "page": 3,
+          "records": 20
+        },
+        {
+          "page": 4,
+          "records": 20
+        },
+        {
+          "page": 5,
+          "records": 20
+        },
+        {
+          "page": 6,
+          "records": 20
+        },
+        {
+          "page": 7,
+          "records": 20
+        },
+        {
+          "page": 8,
+          "records": 20
+        },
+        {
+          "page": 9,
+          "records": 20
+        },
+        {
+          "page": 10,
+          "records": 20
+        },
+        {
+          "page": 11,
+          "records": 20
+        },
+        {
+          "page": 12,
+          "records": 20
+        },
+        {
+          "page": 13,
+          "records": 20
+        },
+        {
+          "page": 14,
+          "records": 20
+        },
+        {
+          "page": 15,
+          "records": 20
+        },
+        {
+          "page": 16,
+          "records": 20
+        },
+        {
+          "page": 17,
+          "records": 20
+        },
+        {
+          "page": 18,
+          "records": 20
+        },
+        {
+          "page": 19,
+          "records": 20
+        },
+        {
+          "page": 20,
+          "records": 20
+        }
+      ]
     },
     {
       "name": "海豚资源",
+      "status": "success",
       "pages": 20,
       "vod_records": 400,
       "domains": 2,
-      "status": "success",
-      "errors": []
+      "errors": [],
+      "page_details": [
+        {
+          "page": 1,
+          "records": 20
+        },
+        {
+          "page": 2,
+          "records": 20
+        },
+        {
+          "page": 3,
+          "records": 20
+        },
+        {
+          "page": 4,
+          "records": 20
+        },
+        {
+          "page": 5,
+          "records": 20
+        },
+        {
+          "page": 6,
+          "records": 20
+        },
+        {
+          "page": 7,
+          "records": 20
+        },
+        {
+          "page": 8,
+          "records": 20
+        },
+        {
+          "page": 9,
+          "records": 20
+        },
+        {
+          "page": 10,
+          "records": 20
+        },
+        {
+          "page": 11,
+          "records": 20
+        },
+        {
+          "page": 12,
+          "records": 20
+        },
+        {
+          "page": 13,
+          "records": 20
+        },
+        {
+          "page": 14,
+          "records": 20
+        },
+        {
+          "page": 15,
+          "records": 20
+        },
+        {
+          "page": 16,
+          "records": 20
+        },
+        {
+          "page": 17,
+          "records": 20
+        },
+        {
+          "page": 18,
+          "records": 20
+        },
+        {
+          "page": 19,
+          "records": 20
+        },
+        {
+          "page": 20,
+          "records": 20
+        }
+      ]
     },
     {
       "name": "鲸鱼资源",
+      "status": "success",
       "pages": 20,
       "vod_records": 400,
       "domains": 2,
-      "status": "success",
-      "errors": []
+      "errors": [],
+      "page_details": [
+        {
+          "page": 1,
+          "records": 20
+        },
+        {
+          "page": 2,
+          "records": 20
+        },
+        {
+          "page": 3,
+          "records": 20
+        },
+        {
+          "page": 4,
+          "records": 20
+        },
+        {
+          "page": 5,
+          "records": 20
+        },
+        {
+          "page": 6,
+          "records": 20
+        },
+        {
+          "page": 7,
+          "records": 20
+        },
+        {
+          "page": 8,
+          "records": 20
+        },
+        {
+          "page": 9,
+          "records": 20
+        },
+        {
+          "page": 10,
+          "records": 20
+        },
+        {
+          "page": 11,
+          "records": 20
+        },
+        {
+          "page": 12,
+          "records": 20
+        },
+        {
+          "page": 13,
+          "records": 20
+        },
+        {
+          "page": 14,
+          "records": 20
+        },
+        {
+          "page": 15,
+          "records": 20
+        },
+        {
+          "page": 16,
+          "records": 20
+        },
+        {
+          "page": 17,
+          "records": 20
+        },
+        {
+          "page": 18,
+          "records": 20
+        },
+        {
+          "page": 19,
+          "records": 20
+        },
+        {
+          "page": 20,
+          "records": 20
+        }
+      ]
     },
     {
       "name": "1080资源",
+      "status": "success",
       "pages": 20,
       "vod_records": 400,
       "domains": 66,
-      "status": "success",
-      "errors": []
+      "errors": [],
+      "page_details": [
+        {
+          "page": 1,
+          "records": 20
+        },
+        {
+          "page": 2,
+          "records": 20
+        },
+        {
+          "page": 3,
+          "records": 20
+        },
+        {
+          "page": 4,
+          "records": 20
+        },
+        {
+          "page": 5,
+          "records": 20
+        },
+        {
+          "page": 6,
+          "records": 20
+        },
+        {
+          "page": 7,
+          "records": 20
+        },
+        {
+          "page": 8,
+          "records": 20
+        },
+        {
+          "page": 9,
+          "records": 20
+        },
+        {
+          "page": 10,
+          "records": 20
+        },
+        {
+          "page": 11,
+          "records": 20
+        },
+        {
+          "page": 12,
+          "records": 20
+        },
+        {
+          "page": 13,
+          "records": 20
+        },
+        {
+          "page": 14,
+          "records": 20
+        },
+        {
+          "page": 15,
+          "records": 20
+        },
+        {
+          "page": 16,
+          "records": 20
+        },
+        {
+          "page": 17,
+          "records": 20
+        },
+        {
+          "page": 18,
+          "records": 20
+        },
+        {
+          "page": 19,
+          "records": 20
+        },
+        {
+          "page": 20,
+          "records": 20
+        }
+      ]
     },
     {
       "name": "爱蛋资源",
+      "status": "success",
       "pages": 20,
       "vod_records": 400,
       "domains": 298,
-      "status": "success",
-      "errors": []
+      "errors": [],
+      "page_details": [
+        {
+          "page": 1,
+          "records": 20
+        },
+        {
+          "page": 2,
+          "records": 20
+        },
+        {
+          "page": 3,
+          "records": 20
+        },
+        {
+          "page": 4,
+          "records": 20
+        },
+        {
+          "page": 5,
+          "records": 20
+        },
+        {
+          "page": 6,
+          "records": 20
+        },
+        {
+          "page": 7,
+          "records": 20
+        },
+        {
+          "page": 8,
+          "records": 20
+        },
+        {
+          "page": 9,
+          "records": 20
+        },
+        {
+          "page": 10,
+          "records": 20
+        },
+        {
+          "page": 11,
+          "records": 20
+        },
+        {
+          "page": 12,
+          "records": 20
+        },
+        {
+          "page": 13,
+          "records": 20
+        },
+        {
+          "page": 14,
+          "records": 20
+        },
+        {
+          "page": 15,
+          "records": 20
+        },
+        {
+          "page": 16,
+          "records": 20
+        },
+        {
+          "page": 17,
+          "records": 20
+        },
+        {
+          "page": 18,
+          "records": 20
+        },
+        {
+          "page": 19,
+          "records": 20
+        },
+        {
+          "page": 20,
+          "records": 20
+        }
+      ]
     },
     {
       "name": "乐播资源",
+      "status": "success",
       "pages": 20,
       "vod_records": 400,
       "domains": 3,
-      "status": "success",
-      "errors": []
+      "errors": [],
+      "page_details": [
+        {
+          "page": 1,
+          "records": 20
+        },
+        {
+          "page": 2,
+          "records": 20
+        },
+        {
+          "page": 3,
+          "records": 20
+        },
+        {
+          "page": 4,
+          "records": 20
+        },
+        {
+          "page": 5,
+          "records": 20
+        },
+        {
+          "page": 6,
+          "records": 20
+        },
+        {
+          "page": 7,
+          "records": 20
+        },
+        {
+          "page": 8,
+          "records": 20
+        },
+        {
+          "page": 9,
+          "records": 20
+        },
+        {
+          "page": 10,
+          "records": 20
+        },
+        {
+          "page": 11,
+          "records": 20
+        },
+        {
+          "page": 12,
+          "records": 20
+        },
+        {
+          "page": 13,
+          "records": 20
+        },
+        {
+          "page": 14,
+          "records": 20
+        },
+        {
+          "page": 15,
+          "records": 20
+        },
+        {
+          "page": 16,
+          "records": 20
+        },
+        {
+          "page": 17,
+          "records": 20
+        },
+        {
+          "page": 18,
+          "records": 20
+        },
+        {
+          "page": 19,
+          "records": 20
+        },
+        {
+          "page": 20,
+          "records": 20
+        }
+      ]
     },
     {
       "name": "115资源",
+      "status": "success",
       "pages": 20,
       "vod_records": 400,
       "domains": 2,
-      "status": "success",
-      "errors": []
+      "errors": [],
+      "page_details": [
+        {
+          "page": 1,
+          "records": 20
+        },
+        {
+          "page": 2,
+          "records": 20
+        },
+        {
+          "page": 3,
+          "records": 20
+        },
+        {
+          "page": 4,
+          "records": 20
+        },
+        {
+          "page": 5,
+          "records": 20
+        },
+        {
+          "page": 6,
+          "records": 20
+        },
+        {
+          "page": 7,
+          "records": 20
+        },
+        {
+          "page": 8,
+          "records": 20
+        },
+        {
+          "page": 9,
+          "records": 20
+        },
+        {
+          "page": 10,
+          "records": 20
+        },
+        {
+          "page": 11,
+          "records": 20
+        },
+        {
+          "page": 12,
+          "records": 20
+        },
+        {
+          "page": 13,
+          "records": 20
+        },
+        {
+          "page": 14,
+          "records": 20
+        },
+        {
+          "page": 15,
+          "records": 20
+        },
+        {
+          "page": 16,
+          "records": 20
+        },
+        {
+          "page": 17,
+          "records": 20
+        },
+        {
+          "page": 18,
+          "records": 20
+        },
+        {
+          "page": 19,
+          "records": 20
+        },
+        {
+          "page": 20,
+          "records": 20
+        }
+      ]
     },
     {
       "name": "豆瓣资源",
@@ -1052,10 +3025,12 @@
         {
           "url": "https://dbzy.tv/api.php/provide/vod?ac=detail&pg=1",
           "http_status": null,
+          "final_url": null,
           "exception": "ConnectionError",
           "error": "HTTPSConnectionPool(host='dbzy.tv', port=443): Max retries exceeded with url: /api.php/provide/vod?ac=detail&pg=1 (Caused by NameResolutionError(\"HTTPSConnection(host='dbzy.tv', port=443): Failed to resolve 'dbzy.tv' ([Errno -2] Name or service not known)\"))",
-          "retry_count": null,
+          "error_type": "dns_resolution_error",
           "response_preview": "",
+          "retry_limit": 2,
           "site": "豆瓣资源",
           "page": 1
         }
@@ -1071,10 +3046,12 @@
         {
           "url": "https://haiwaikan.com/api.php/provide/vod?ac=detail&pg=1",
           "http_status": null,
+          "final_url": null,
           "exception": "SSLError",
           "error": "HTTPSConnectionPool(host='haiwaikan.com', port=443): Max retries exceeded with url: /api.php/provide/vod?ac=detail&pg=1 (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))",
-          "retry_count": null,
+          "error_type": "ssl_certificate_error",
           "response_preview": "",
+          "retry_limit": 2,
           "site": "海外看资源",
           "page": 1
         }
@@ -1091,10 +3068,11 @@
           "url": "https://m3u8.tiankongapi.com/api.php/provide/vod?ac=detail&pg=1",
           "http_status": 403,
           "final_url": "https://gotowww.aipages.dev/8d/?tiankongapi.com=",
-          "exception": "HTTPStatusError",
+          "exception": null,
           "error": "HTTP 状态码为 403",
-          "retry_count": 0,
-          "response_preview": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta http-equiv=\"content-security-policy\" content=\"default-src &#39;none&#39;; script-src &#39;nonce-7NF1sIJuipsM5rABRuFPye&#39; &#39;unsafe-eval&#39; https://challenges.cloudflare.com; script-s",
+          "error_type": "http_403_forbidden",
+          "response_preview": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta http-equiv=\"content-security-policy\" content=\"default-src &#39;none&#39;; script-src &#39;nonce-4t5n1ak0dscApImdWj4n7q&#39; &#39;unsafe-eval&#39; https://challenges.cloudflare.com; script-s",
+          "retry_limit": 2,
           "site": "天空资源",
           "page": 1
         }
@@ -1110,10 +3088,12 @@
         {
           "url": "https://suapi.cc/api.php/provide/vod?ac=detail&pg=1",
           "http_status": null,
+          "final_url": null,
           "exception": "ConnectTimeout",
-          "error": "HTTPSConnectionPool(host='suapi.cc', port=443): Max retries exceeded with url: /api.php/provide/vod?ac=detail&pg=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='suapi.cc', port=443) at 0x7516ef055010>, 'Connection to suapi.cc timed out. (connect timeout=5)'))",
-          "retry_count": null,
+          "error": "HTTPSConnectionPool(host='suapi.cc', port=443): Max retries exceeded with url: /api.php/provide/vod?ac=detail&pg=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='suapi.cc', port=443) at 0x771ef4fe3b90>, 'Connection to suapi.cc timed out. (connect timeout=8)'))",
+          "error_type": "connection_timeout",
           "response_preview": "",
+          "retry_limit": 2,
           "site": "速爱资源",
           "page": 1
         }
@@ -1129,10 +3109,12 @@
         {
           "url": "https://subaozy.net/api.php/provide/vod?ac=detail&pg=1",
           "http_status": null,
+          "final_url": null,
           "exception": "ConnectionError",
           "error": "HTTPSConnectionPool(host='subaozy.net', port=443): Max retries exceeded with url: /api.php/provide/vod?ac=detail&pg=1 (Caused by NameResolutionError(\"HTTPSConnection(host='subaozy.net', port=443): Failed to resolve 'subaozy.net' ([Errno -2] Name or service not known)\"))",
-          "retry_count": null,
+          "error_type": "dns_resolution_error",
           "response_preview": "",
+          "retry_limit": 2,
           "site": "速爆资源",
           "page": 1
         }
@@ -1149,10 +3131,11 @@
           "url": "https://yzzy.tv/api.php/provide/vod?ac=detail&pg=1",
           "http_status": 404,
           "final_url": "https://yzzy.tv/api.php/provide/vod?ac=detail&pg=1",
-          "exception": "HTTPStatusError",
+          "exception": null,
           "error": "HTTP 状态码为 404",
-          "retry_count": 0,
-          "response_preview": "<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx</center>\r\n<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML=\"window.__CF$cv$params={r:'a67c288f8e56113f',t:'MTc5NjkwNDc1Mg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challe",
+          "error_type": "http_404_not_found",
+          "response_preview": "<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx</center>\r\n<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML=\"window.__CF$cv$params={r:'a67c60ab7f365d04',t:'MTc5NjkwNzA1MA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challe",
+          "retry_limit": 2,
           "site": "优质资源",
           "page": 1
         }
@@ -1160,43 +3143,453 @@
     },
     {
       "name": "索尼资源",
+      "status": "success",
       "pages": 20,
       "vod_records": 400,
       "domains": 17,
-      "status": "success",
-      "errors": []
+      "errors": [],
+      "page_details": [
+        {
+          "page": 1,
+          "records": 20
+        },
+        {
+          "page": 2,
+          "records": 20
+        },
+        {
+          "page": 3,
+          "records": 20
+        },
+        {
+          "page": 4,
+          "records": 20
+        },
+        {
+          "page": 5,
+          "records": 20
+        },
+        {
+          "page": 6,
+          "records": 20
+        },
+        {
+          "page": 7,
+          "records": 20
+        },
+        {
+          "page": 8,
+          "records": 20
+        },
+        {
+          "page": 9,
+          "records": 20
+        },
+        {
+          "page": 10,
+          "records": 20
+        },
+        {
+          "page": 11,
+          "records": 20
+        },
+        {
+          "page": 12,
+          "records": 20
+        },
+        {
+          "page": 13,
+          "records": 20
+        },
+        {
+          "page": 14,
+          "records": 20
+        },
+        {
+          "page": 15,
+          "records": 20
+        },
+        {
+          "page": 16,
+          "records": 20
+        },
+        {
+          "page": 17,
+          "records": 20
+        },
+        {
+          "page": 18,
+          "records": 20
+        },
+        {
+          "page": 19,
+          "records": 20
+        },
+        {
+          "page": 20,
+          "records": 20
+        }
+      ]
     },
     {
       "name": "番号资源",
+      "status": "success",
       "pages": 20,
       "vod_records": 400,
       "domains": 2,
-      "status": "success",
-      "errors": []
+      "errors": [],
+      "page_details": [
+        {
+          "page": 1,
+          "records": 20
+        },
+        {
+          "page": 2,
+          "records": 20
+        },
+        {
+          "page": 3,
+          "records": 20
+        },
+        {
+          "page": 4,
+          "records": 20
+        },
+        {
+          "page": 5,
+          "records": 20
+        },
+        {
+          "page": 6,
+          "records": 20
+        },
+        {
+          "page": 7,
+          "records": 20
+        },
+        {
+          "page": 8,
+          "records": 20
+        },
+        {
+          "page": 9,
+          "records": 20
+        },
+        {
+          "page": 10,
+          "records": 20
+        },
+        {
+          "page": 11,
+          "records": 20
+        },
+        {
+          "page": 12,
+          "records": 20
+        },
+        {
+          "page": 13,
+          "records": 20
+        },
+        {
+          "page": 14,
+          "records": 20
+        },
+        {
+          "page": 15,
+          "records": 20
+        },
+        {
+          "page": 16,
+          "records": 20
+        },
+        {
+          "page": 17,
+          "records": 20
+        },
+        {
+          "page": 18,
+          "records": 20
+        },
+        {
+          "page": 19,
+          "records": 20
+        },
+        {
+          "page": 20,
+          "records": 20
+        }
+      ]
     },
     {
       "name": "玉兔资源",
+      "status": "success",
       "pages": 20,
       "vod_records": 200,
       "domains": 1,
-      "status": "success",
-      "errors": []
+      "errors": [],
+      "page_details": [
+        {
+          "page": 1,
+          "records": 10
+        },
+        {
+          "page": 2,
+          "records": 10
+        },
+        {
+          "page": 3,
+          "records": 10
+        },
+        {
+          "page": 4,
+          "records": 10
+        },
+        {
+          "page": 5,
+          "records": 10
+        },
+        {
+          "page": 6,
+          "records": 10
+        },
+        {
+          "page": 7,
+          "records": 10
+        },
+        {
+          "page": 8,
+          "records": 10
+        },
+        {
+          "page": 9,
+          "records": 10
+        },
+        {
+          "page": 10,
+          "records": 10
+        },
+        {
+          "page": 11,
+          "records": 10
+        },
+        {
+          "page": 12,
+          "records": 10
+        },
+        {
+          "page": 13,
+          "records": 10
+        },
+        {
+          "page": 14,
+          "records": 10
+        },
+        {
+          "page": 15,
+          "records": 10
+        },
+        {
+          "page": 16,
+          "records": 10
+        },
+        {
+          "page": 17,
+          "records": 10
+        },
+        {
+          "page": 18,
+          "records": 10
+        },
+        {
+          "page": 19,
+          "records": 10
+        },
+        {
+          "page": 20,
+          "records": 10
+        }
+      ]
     },
     {
       "name": "鲨鱼资源",
+      "status": "success",
       "pages": 20,
       "vod_records": 400,
       "domains": 2,
-      "status": "success",
-      "errors": []
+      "errors": [],
+      "page_details": [
+        {
+          "page": 1,
+          "records": 20
+        },
+        {
+          "page": 2,
+          "records": 20
+        },
+        {
+          "page": 3,
+          "records": 20
+        },
+        {
+          "page": 4,
+          "records": 20
+        },
+        {
+          "page": 5,
+          "records": 20
+        },
+        {
+          "page": 6,
+          "records": 20
+        },
+        {
+          "page": 7,
+          "records": 20
+        },
+        {
+          "page": 8,
+          "records": 20
+        },
+        {
+          "page": 9,
+          "records": 20
+        },
+        {
+          "page": 10,
+          "records": 20
+        },
+        {
+          "page": 11,
+          "records": 20
+        },
+        {
+          "page": 12,
+          "records": 20
+        },
+        {
+          "page": 13,
+          "records": 20
+        },
+        {
+          "page": 14,
+          "records": 20
+        },
+        {
+          "page": 15,
+          "records": 20
+        },
+        {
+          "page": 16,
+          "records": 20
+        },
+        {
+          "page": 17,
+          "records": 20
+        },
+        {
+          "page": 18,
+          "records": 20
+        },
+        {
+          "page": 19,
+          "records": 20
+        },
+        {
+          "page": 20,
+          "records": 20
+        }
+      ]
     },
     {
       "name": "森林资源",
+      "status": "success",
       "pages": 20,
       "vod_records": 400,
       "domains": 2,
-      "status": "success",
-      "errors": []
+      "errors": [],
+      "page_details": [
+        {
+          "page": 1,
+          "records": 20
+        },
+        {
+          "page": 2,
+          "records": 20
+        },
+        {
+          "page": 3,
+          "records": 20
+        },
+        {
+          "page": 4,
+          "records": 20
+        },
+        {
+          "page": 5,
+          "records": 20
+        },
+        {
+          "page": 6,
+          "records": 20
+        },
+        {
+          "page": 7,
+          "records": 20
+        },
+        {
+          "page": 8,
+          "records": 20
+        },
+        {
+          "page": 9,
+          "records": 20
+        },
+        {
+          "page": 10,
+          "records": 20
+        },
+        {
+          "page": 11,
+          "records": 20
+        },
+        {
+          "page": 12,
+          "records": 20
+        },
+        {
+          "page": 13,
+          "records": 20
+        },
+        {
+          "page": 14,
+          "records": 20
+        },
+        {
+          "page": 15,
+          "records": 20
+        },
+        {
+          "page": 16,
+          "records": 20
+        },
+        {
+          "page": 17,
+          "records": 20
+        },
+        {
+          "page": 18,
+          "records": 20
+        },
+        {
+          "page": 19,
+          "records": 20
+        },
+        {
+          "page": 20,
+          "records": 20
+        }
+      ]
     }
   ]
 }
