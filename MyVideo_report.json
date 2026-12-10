@@ -1,0 +1,1065 @@
+{
+  "version": "2.0",
+  "generated_at": "2026-12-10 11:56:04 UTC",
+  "statistics": {
+    "total_sites": 36,
+    "successful_sites": 29,
+    "failed_sites": 7,
+    "successful_pages": 580,
+    "vod_records": 11400,
+    "discovered_domains": 458,
+    "discovered_keywords": 171,
+    "new_domain_rules": 328,
+    "new_exact_rules": 0,
+    "new_suffix_rules": 172,
+    "new_keyword_rules": 156,
+    "historical_rules": 945,
+    "final_rules": 975
+  },
+  "failed_sites": [
+    "卧龙资源",
+    "豆瓣资源",
+    "海外看资源",
+    "天空资源",
+    "速爱资源",
+    "速爆资源",
+    "优质资源"
+  ],
+  "top_domains": [
+    [
+      "tyyszywvod2.com",
+      800
+    ],
+    [
+      "bfikuncdn.com",
+      800
+    ],
+    [
+      "ppqrrs.com",
+      644
+    ],
+    [
+      "qqqrst.com",
+      624
+    ],
+    [
+      "v15.qqqrst.com",
+      622
+    ],
+    [
+      "hd.kuktxu.com",
+      525
+    ],
+    [
+      "kuktxu.com",
+      525
+    ],
+    [
+      "hn.bfvvs.com",
+      488
+    ],
+    [
+      "bfvvs.com",
+      488
+    ],
+    [
+      "2609.senlin2026.com",
+      443
+    ],
+    [
+      "senlin2026.com",
+      443
+    ],
+    [
+      "v15.zuidazym3u8.com",
+      400
+    ],
+    [
+      "zuidazym3u8.com",
+      400
+    ],
+    [
+      "b3.bdzybf22.com",
+      400
+    ],
+    [
+      "bdzybf22.com",
+      400
+    ],
+    [
+      "vv.jisuzyv.com",
+      400
+    ],
+    [
+      "jisuzyv.com",
+      400
+    ],
+    [
+      "play.modujx17.com",
+      400
+    ],
+    [
+      "modujx17.com",
+      400
+    ],
+    [
+      "vod1.maowushi.com",
+      400
+    ],
+    [
+      "maowushi.com",
+      400
+    ],
+    [
+      "v.gsuus.com",
+      400
+    ],
+    [
+      "gsuus.com",
+      400
+    ],
+    [
+      "1080p.huyall.com",
+      400
+    ],
+    [
+      "huyall.com",
+      400
+    ],
+    [
+      "play.xluuss.com",
+      400
+    ],
+    [
+      "xluuss.com",
+      400
+    ],
+    [
+      "play.hhuus.com",
+      400
+    ],
+    [
+      "hhuus.com",
+      400
+    ],
+    [
+      "2612.v155p.com",
+      400
+    ],
+    [
+      "v155p.com",
+      400
+    ],
+    [
+      "rstu6.com",
+      400
+    ],
+    [
+      "2612.fhv2026.com",
+      400
+    ],
+    [
+      "fhv2026.com",
+      400
+    ],
+    [
+      "lsbbf12.com",
+      400
+    ],
+    [
+      "2612.sysl2026.com",
+      400
+    ],
+    [
+      "sysl2026.com",
+      400
+    ],
+    [
+      "v15.rstu6.com",
+      399
+    ],
+    [
+      "2612.lbsl2026.com",
+      397
+    ],
+    [
+      "lbsl2026.com",
+      397
+    ],
+    [
+      "lzv34.com",
+      378
+    ],
+    [
+      "v6.ppqrrs.com",
+      299
+    ],
+    [
+      "v8.ppqrrs.com",
+      298
+    ],
+    [
+      "v3.ppqrrs.com",
+      297
+    ],
+    [
+      "v2.ppqrrs.com",
+      297
+    ],
+    [
+      "v9.ppqrrs.com",
+      294
+    ],
+    [
+      "v5.ppqrrs.com",
+      291
+    ],
+    [
+      "v13.qqqrst.com",
+      289
+    ],
+    [
+      "v4.ppqrrs.com",
+      288
+    ],
+    [
+      "v1.ppqrrs.com",
+      287
+    ],
+    [
+      "v11.ppqrrs.com",
+      284
+    ],
+    [
+      "v12.ppqrrs.com",
+      283
+    ],
+    [
+      "v7.ppqrrs.com",
+      282
+    ],
+    [
+      "v10.ppqrrs.com",
+      279
+    ],
+    [
+      "v14.qqqrst.com",
+      276
+    ],
+    [
+      "yzzy.play-cdn17.com",
+      275
+    ],
+    [
+      "play-cdn17.com",
+      275
+    ],
+    [
+      "super.ffzy-online6.com",
+      264
+    ],
+    [
+      "ffzy-online6.com",
+      264
+    ],
+    [
+      "play.dyttzyv.com",
+      251
+    ],
+    [
+      "dyttzyv.com",
+      251
+    ],
+    [
+      "svip.feifei-play.com",
+      250
+    ],
+    [
+      "feifei-play.com",
+      250
+    ],
+    [
+      "yaaabc.com",
+      228
+    ],
+    [
+      "v15.yaaabc.com",
+      226
+    ],
+    [
+      "kuaichezym3u8.com",
+      226
+    ],
+    [
+      "v15.kuaichezym3u8.com",
+      224
+    ],
+    [
+      "lzcdnv35.com",
+      214
+    ],
+    [
+      "v.fengbao15.com",
+      214
+    ],
+    [
+      "fengbao15.com",
+      214
+    ],
+    [
+      "svip.dyttplay1.com",
+      198
+    ],
+    [
+      "dyttplay1.com",
+      198
+    ],
+    [
+      "vod.ffzy-bofang.com",
+      190
+    ],
+    [
+      "ffzy-bofang.com",
+      190
+    ],
+    [
+      "bfllvip.com",
+      190
+    ],
+    [
+      "s3.bfllvip.com",
+      189
+    ],
+    [
+      "cdn.yzzy31-play.com",
+      173
+    ],
+    [
+      "yzzy31-play.com",
+      173
+    ],
+    [
+      "v13.zuidazym3u8.com",
+      168
+    ],
+    [
+      "v.fengbao14.com",
+      167
+    ],
+    [
+      "fengbao14.com",
+      167
+    ],
+    [
+      "vip.ffzy-plays.com",
+      164
+    ],
+    [
+      "ffzy-plays.com",
+      164
+    ],
+    [
+      "svip.yzzy33-play.vip",
+      159
+    ],
+    [
+      "yzzy33-play.vip",
+      159
+    ],
+    [
+      "v14.zuidazym3u8.com",
+      158
+    ],
+    [
+      "cdn.yzzy30-play.com",
+      157
+    ],
+    [
+      "yzzy30-play.com",
+      157
+    ],
+    [
+      "yzzy.play-cdn2.com",
+      153
+    ],
+    [
+      "play-cdn2.com",
+      153
+    ],
+    [
+      "player.yzzyvip-35.com",
+      153
+    ],
+    [
+      "yzzyvip-35.com",
+      153
+    ],
+    [
+      "vip.dytt-kan.com",
+      149
+    ],
+    [
+      "dytt-kan.com",
+      149
+    ],
+    [
+      "v13.rstu6.com",
+      145
+    ],
+    [
+      "v14.rstu6.com",
+      139
+    ],
+    [
+      "player.yzzy37-play.vip",
+      134
+    ],
+    [
+      "yzzy37-play.vip",
+      134
+    ],
+    [
+      "v.lzcdn27.com",
+      132
+    ],
+    [
+      "lzcdn27.com",
+      132
+    ]
+  ],
+  "top_keywords": [
+    [
+      "ppqrrs",
+      644
+    ],
+    [
+      "qqqrst",
+      624
+    ],
+    [
+      "kuktxu",
+      525
+    ],
+    [
+      "bfvvs",
+      488
+    ],
+    [
+      "senlin2026",
+      443
+    ],
+    [
+      "zuidazym3u8",
+      400
+    ],
+    [
+      "bdzybf22",
+      400
+    ],
+    [
+      "jisuzyv",
+      400
+    ],
+    [
+      "tyyszywvod2",
+      400
+    ],
+    [
+      "modujx17",
+      400
+    ],
+    [
+      "maowushi",
+      400
+    ],
+    [
+      "gsuus",
+      400
+    ],
+    [
+      "bfikuncdn",
+      400
+    ],
+    [
+      "huyall",
+      400
+    ],
+    [
+      "xluuss",
+      400
+    ],
+    [
+      "hhuus",
+      400
+    ],
+    [
+      "v155p",
+      400
+    ],
+    [
+      "rstu6",
+      400
+    ],
+    [
+      "fhv2026",
+      400
+    ],
+    [
+      "sysl2026",
+      400
+    ],
+    [
+      "lbsl2026",
+      397
+    ],
+    [
+      "play-cdn17",
+      275
+    ],
+    [
+      "ffzy-online6",
+      264
+    ],
+    [
+      "dyttzyv",
+      251
+    ],
+    [
+      "feifei-play",
+      250
+    ],
+    [
+      "yaaabc",
+      228
+    ],
+    [
+      "kuaichezym3u8",
+      226
+    ],
+    [
+      "fengbao15",
+      214
+    ],
+    [
+      "lsbbf12",
+      200
+    ],
+    [
+      "dyttplay1",
+      198
+    ],
+    [
+      "ffzy-bofang",
+      190
+    ],
+    [
+      "bfllvip",
+      190
+    ],
+    [
+      "lzv34",
+      189
+    ],
+    [
+      "yzzy31-play",
+      173
+    ],
+    [
+      "fengbao14",
+      167
+    ],
+    [
+      "ffzy-plays",
+      164
+    ],
+    [
+      "yzzy33-play",
+      159
+    ],
+    [
+      "yzzy30-play",
+      157
+    ],
+    [
+      "play-cdn2",
+      153
+    ],
+    [
+      "yzzyvip-35",
+      153
+    ],
+    [
+      "dytt-kan",
+      149
+    ],
+    [
+      "yzzy37-play",
+      134
+    ],
+    [
+      "lzcdn27",
+      132
+    ],
+    [
+      "ryiplay20",
+      119
+    ],
+    [
+      "lfthirtytwo",
+      111
+    ],
+    [
+      "lzcdn31",
+      109
+    ],
+    [
+      "lzcdnv35",
+      107
+    ],
+    [
+      "cdnlz28",
+      101
+    ],
+    [
+      "ryiplay18",
+      91
+    ],
+    [
+      "ryplay14",
+      82
+    ],
+    [
+      "lzv40",
+      75
+    ],
+    [
+      "dytt-cinema",
+      72
+    ],
+    [
+      "ryiplay21",
+      68
+    ],
+    [
+      "feifei-kan",
+      67
+    ],
+    [
+      "dytt-cine",
+      66
+    ],
+    [
+      "ffzy-online5",
+      60
+    ],
+    [
+      "ryplay16",
+      60
+    ],
+    [
+      "modujx11",
+      57
+    ],
+    [
+      "ffzy-play5",
+      56
+    ],
+    [
+      "dytt-hot",
+      56
+    ],
+    [
+      "tyyszywvod1",
+      55
+    ],
+    [
+      "bdzybf11",
+      54
+    ],
+    [
+      "ryplay12",
+      54
+    ],
+    [
+      "tyyszywvod",
+      53
+    ],
+    [
+      "cdnlz21",
+      52
+    ],
+    [
+      "yzzy32-play",
+      51
+    ],
+    [
+      "yzzyvip-29",
+      50
+    ],
+    [
+      "fengbao13",
+      48
+    ],
+    [
+      "yzzy28-play",
+      46
+    ],
+    [
+      "cdnlz18",
+      44
+    ],
+    [
+      "yzzy27-play",
+      44
+    ],
+    [
+      "lzcdn23",
+      42
+    ],
+    [
+      "cdnlz7",
+      41
+    ],
+    [
+      "cdnlz13",
+      41
+    ],
+    [
+      "ffzy-plays50",
+      39
+    ],
+    [
+      "playback-speed",
+      38
+    ],
+    [
+      "high26-playback",
+      38
+    ],
+    [
+      "high24-playback",
+      36
+    ],
+    [
+      "high25-playback",
+      36
+    ],
+    [
+      "power34play",
+      36
+    ],
+    [
+      "yyzy-play",
+      35
+    ],
+    [
+      "dytt-play",
+      34
+    ],
+    [
+      "ryplay17",
+      33
+    ],
+    [
+      "lz-cdn13",
+      32
+    ],
+    [
+      "lz-cdn12",
+      32
+    ],
+    [
+      "lz-cdn11",
+      32
+    ],
+    [
+      "fengbao8",
+      32
+    ],
+    [
+      "yzzyhd-play",
+      32
+    ],
+    [
+      "lz-cdn5",
+      31
+    ],
+    [
+      "ryplay10",
+      31
+    ],
+    [
+      "high20-playback",
+      31
+    ],
+    [
+      "baofeng9",
+      29
+    ],
+    [
+      "modujx16",
+      27
+    ],
+    [
+      "modujx13",
+      26
+    ],
+    [
+      "modujx15",
+      26
+    ],
+    [
+      "dytt-network",
+      26
+    ],
+    [
+      "play-cdn19",
+      26
+    ],
+    [
+      "modujx12",
+      25
+    ],
+    [
+      "play-cdn10",
+      25
+    ],
+    [
+      "play-cdn15",
+      25
+    ]
+  ],
+  "sites": [
+    {
+      "name": "多多资源",
+      "pages": 20,
+      "vod_records": 400,
+      "domains": 44,
+      "status": "success"
+    },
+    {
+      "name": "闪电资源",
+      "pages": 20,
+      "vod_records": 400,
+      "domains": 16,
+      "status": "success"
+    },
+    {
+      "name": "非凡资源",
+      "pages": 20,
+      "vod_records": 400,
+      "domains": 28,
+      "status": "success"
+    },
+    {
+      "name": "卧龙资源",
+      "status": "failed"
+    },
+    {
+      "name": "最大资源",
+      "pages": 20,
+      "vod_records": 400,
+      "domains": 16,
+      "status": "success"
+    },
+    {
+      "name": "百度云资源",
+      "pages": 20,
+      "vod_records": 400,
+      "domains": 5,
+      "status": "success"
+    },
+    {
+      "name": "暴风资源",
+      "pages": 20,
+      "vod_records": 400,
+      "domains": 32,
+      "status": "success"
+    },
+    {
+      "name": "极速资源",
+      "pages": 20,
+      "vod_records": 400,
+      "domains": 2,
+      "status": "success"
+    },
+    {
+      "name": "天涯资源",
+      "pages": 20,
+      "vod_records": 400,
+      "domains": 3,
+      "status": "success"
+    },
+    {
+      "name": "无尽资源",
+      "pages": 20,
+      "vod_records": 400,
+      "domains": 13,
+      "status": "success"
+    },
+    {
+      "name": "魔都资源",
+      "pages": 20,
+      "vod_records": 400,
+      "domains": 16,
+      "status": "success"
+    },
+    {
+      "name": "360资源",
+      "pages": 20,
+      "vod_records": 400,
+      "domains": 3,
+      "status": "success"
+    },
+    {
+      "name": "电影天堂",
+      "pages": 20,
+      "vod_records": 400,
+      "domains": 24,
+      "status": "success"
+    },
+    {
+      "name": "如意资源",
+      "pages": 20,
+      "vod_records": 400,
+      "domains": 26,
+      "status": "success"
+    },
+    {
+      "name": "红牛资源",
+      "pages": 20,
+      "vod_records": 400,
+      "domains": 2,
+      "status": "success"
+    },
+    {
+      "name": "光速资源",
+      "pages": 20,
+      "vod_records": 400,
+      "domains": 2,
+      "status": "success"
+    },
+    {
+      "name": "iKun资源",
+      "pages": 20,
+      "vod_records": 400,
+      "domains": 1,
+      "status": "success"
+    },
+    {
+      "name": "虎牙资源",
+      "pages": 20,
+      "vod_records": 400,
+      "domains": 2,
+      "status": "success"
+    },
+    {
+      "name": "新浪资源",
+      "pages": 20,
+      "vod_records": 400,
+      "domains": 2,
+      "status": "success"
+    },
+    {
+      "name": "海豚资源",
+      "pages": 20,
+      "vod_records": 400,
+      "domains": 2,
+      "status": "success"
+    },
+    {
+      "name": "鲸鱼资源",
+      "pages": 20,
+      "vod_records": 400,
+      "domains": 2,
+      "status": "success"
+    },
+    {
+      "name": "1080资源",
+      "pages": 20,
+      "vod_records": 400,
+      "domains": 66,
+      "status": "success"
+    },
+    {
+      "name": "爱蛋资源",
+      "pages": 20,
+      "vod_records": 400,
+      "domains": 301,
+      "status": "success"
+    },
+    {
+      "name": "乐播资源",
+      "pages": 20,
+      "vod_records": 400,
+      "domains": 3,
+      "status": "success"
+    },
+    {
+      "name": "115资源",
+      "pages": 20,
+      "vod_records": 400,
+      "domains": 2,
+      "status": "success"
+    },
+    {
+      "name": "豆瓣资源",
+      "status": "failed"
+    },
+    {
+      "name": "海外看资源",
+      "status": "failed"
+    },
+    {
+      "name": "天空资源",
+      "status": "failed"
+    },
+    {
+      "name": "速爱资源",
+      "status": "failed"
+    },
+    {
+      "name": "速爆资源",
+      "status": "failed"
+    },
+    {
+      "name": "优质资源",
+      "status": "failed"
+    },
+    {
+      "name": "索尼资源",
+      "pages": 20,
+      "vod_records": 400,
+      "domains": 17,
+      "status": "success"
+    },
+    {
+      "name": "番号资源",
+      "pages": 20,
+      "vod_records": 400,
+      "domains": 2,
+      "status": "success"
+    },
+    {
+      "name": "玉兔资源",
+      "pages": 20,
+      "vod_records": 200,
+      "domains": 1,
+      "status": "success"
+    },
+    {
+      "name": "鲨鱼资源",
+      "pages": 20,
+      "vod_records": 400,
+      "domains": 2,
+      "status": "success"
+    },
+    {
+      "name": "森林资源",
+      "pages": 20,
+      "vod_records": 400,
+      "domains": 2,
+      "status": "success"
+    }
+  ]
+}
