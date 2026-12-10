@@ -1,4 +1,3 @@
-
 name: Update MyVideo Rules (PROD)
 
 on:
@@ -54,19 +53,24 @@ jobs:
       # 5. 检查生成文件
       - name: Validate generated files
         run: |
+          set -e
+
           test -s MyVideo.yml
           grep -q '^payload:' MyVideo.yml
+
           test -s MyVideo_report.json
           python -m json.tool MyVideo_report.json > /dev/null
 
-          echo "规则文件检查通过"
+          test -s MyVideo_error_report.json
+          python -m json.tool MyVideo_error_report.json > /dev/null
+
+          echo "所有生成文件检查通过"
           echo "规则总数：$(grep -Ec '^[[:space:]]*-[[:space:]]*DOMAIN' MyVideo.yml || true)"
 
-      # 6. 自动提交
+      # 6. 自动提交并安全推送
       - name: Commit and Push
         id: commit
         env:
-          GH_TOKEN: ${{ github.token }}
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
           set -e
@@ -76,11 +80,13 @@ jobs:
 
           git config --local user.name "github-actions[bot]"
 
-          git add MyVideo.yml MyVideo_report.json
+          git add MyVideo.yml \
+                  MyVideo_report.json \
+                  MyVideo_error_report.json
 
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
-            echo "没有规则变化，跳过提交和缓存刷新。"
+            echo "没有文件变化，跳过提交和缓存刷新。"
             exit 0
           fi
 
@@ -89,12 +95,33 @@ jobs:
 
           git commit -m "🤖 chore: MyVideo规则更新 (${COUNT}条) ${TIME}"
 
-          git push origin "HEAD:${DEFAULT_BRANCH}"
+          # 最多尝试 3 次，避免远程分支同时更新造成推送失败
+          for attempt in 1 2 3; do
+            echo "===== 推送尝试 ${attempt}/3 ====="
 
-          echo "changed=true" >> "$GITHUB_OUTPUT"
-          echo "规则提交成功。"
+            git fetch origin "$DEFAULT_BRANCH"
 
-      # 7. 推送成功后刷新 jsDelivr
+            # 将本地提交放到远程最新提交之后
+            if ! git rebase "origin/$DEFAULT_BRANCH"; then
+              echo "远程文件存在无法自动合并的冲突。"
+              git rebase --abort || true
+              exit 1
+            fi
+
+            if git push origin "HEAD:${DEFAULT_BRANCH}"; then
+              echo "changed=true" >> "$GITHUB_OUTPUT"
+              echo "规则及报告推送成功。"
+              exit 0
+            fi
+
+            echo "推送未成功，准备重新同步远程分支..."
+            sleep 2
+          done
+
+          echo "连续 3 次推送失败，停止执行。"
+          exit 1
+
+      # 7. 推送成功后刷新 jsDelivr CDN
       - name: Purge jsDelivr CDN Cache
         if: steps.commit.outputs.changed == 'true'
         env:
@@ -121,12 +148,13 @@ jobs:
         if: always()
         run: |
           {
-            echo "## MyVideo v2.0 更新结果"
+            echo "## MyVideo v2.1 更新结果"
             echo ""
             echo "- 执行时间：$(TZ='Asia/Shanghai' date '+%Y-%m-%d %H:%M:%S')"
             echo "- 工作流状态：${{ job.status }}"
             echo "- 规则文件：MyVideo.yml"
             echo "- 采集报告：MyVideo_report.json"
+            echo "- 错误报告：MyVideo_error_report.json"
           } >> "$GITHUB_STEP_SUMMARY"
 
   # ========================================================
