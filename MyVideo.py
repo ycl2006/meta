@@ -7,6 +7,7 @@ import ipaddress
 import socket
 import concurrent.futures
 import tempfile
+import shutil
 import requests
 import tldextract
 
@@ -27,6 +28,8 @@ REPORT_FILE = os.path.join(BASE_PATH, "MyVideo_report.json")
 ERROR_REPORT_FILE = os.path.join(BASE_PATH, "MyVideo_error_report.json")
 DOMAIN_HEALTH_STATE_FILE = os.path.join(BASE_PATH, "MyVideo_domain_health.json")
 DOMAIN_HEALTH_REPORT_FILE = os.path.join(BASE_PATH, "MyVideo_domain_health_report.json")
+REMOVED_AUDIT_FILE = os.path.join(BASE_PATH, "MyVideo_removed.json")
+BACKUP_FILE = os.path.join(BASE_PATH, "MyVideo.yml.bak")
 
 MAX_PAGES = 20
 REQUEST_TIMEOUT = (8, 20)       # connect, read
@@ -40,6 +43,9 @@ MAX_KEYWORD_LENGTH = 40
 HEALTH_WORKERS = 32
 HEALTH_SOCKET_TIMEOUT = 2.5
 SUSPECT_FAILURE_STREAK = 3
+AUTO_DELETE_FAILURE_STREAK = 5
+DNS_ANOMALY_MIN_DOMAINS = 5
+DNS_ANOMALY_FAILURE_RATIO = 0.50
 HEALTH_PORTS = (443, 80)
 
 BLACKLIST = {
@@ -489,19 +495,38 @@ def write_json(path, data):
 
 def load_health_state():
     if not os.path.exists(DOMAIN_HEALTH_STATE_FILE):
-        return {"version": 1, "domains": {}}
+        return {"version": 2, "domains": {}, "retired_rules": {}}
     try:
         with open(DOMAIN_HEALTH_STATE_FILE, "r", encoding="utf-8") as f:
             data = json.load(f)
         if isinstance(data, dict) and isinstance(data.get("domains"), dict):
+            data.setdefault("retired_rules", {})
+            if not isinstance(data["retired_rules"], dict):
+                data["retired_rules"] = {}
+            data["version"] = 2
             return data
     except Exception as exc:
-        print(f"⚠️ 域名健康状态文件无法读取，将从空状态开始：{exc}")
-    return {"version": 1, "domains": {}}
+        # 状态损坏时不能悄悄清空历史计数，否则可能造成误删。
+        raise RuntimeError(f"域名健康状态文件损坏，已停止自动清理以保护规则：{exc}")
+    raise RuntimeError("域名健康状态文件结构异常，已停止自动清理")
+
+
+def load_removed_audit():
+    if not os.path.exists(REMOVED_AUDIT_FILE):
+        return {"version": 1, "events": []}
+    try:
+        with open(REMOVED_AUDIT_FILE, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        if isinstance(data, dict) and isinstance(data.get("events"), list):
+            data.setdefault("version", 1)
+            return data
+    except Exception as exc:
+        raise RuntimeError(f"自动删除审计文件损坏，已停止自动清理：{exc}")
+    raise RuntimeError("自动删除审计文件结构异常，已停止自动清理")
 
 
 def historical_domains(rules):
-    """仅检查历史 DOMAIN / DOMAIN-SUFFIX；不检查 DOMAIN-KEYWORD。"""
+    """仅检查 DOMAIN / DOMAIN-SUFFIX；不检查 DOMAIN-KEYWORD。"""
     result = set()
     for rule_type, value, _extras in rules:
         if rule_type in ("DOMAIN", "DOMAIN-SUFFIX"):
@@ -512,7 +537,7 @@ def historical_domains(rules):
 
 
 def probe_domain(domain):
-    """只做系统 DNS + TCP 端口连通性探测，不发送 HTTP 请求、不跟随跳转。"""
+    """只做系统 DNS + TCP 探测，不发送 HTTP 请求、不跟随跳转。"""
     try:
         records = socket.getaddrinfo(domain, None, type=socket.SOCK_STREAM)
         addresses = []
@@ -548,76 +573,192 @@ def probe_domain(domain):
                 "detail": f"{type(exc).__name__}: {str(exc)[:300]}"}
 
 
-def check_historical_domain_health(rules):
-    domains = historical_domains(rules)
+def _rule_key(rule):
+    return json.dumps([rule[0], rule[1], list(rule[2])], ensure_ascii=False, separators=(",", ":"))
+
+
+def check_historical_domain_health(rules, additional_rules=None, allow_mutation=True):
+    """检测活动规则及已删除规则；返回报告、最终规则、待写入状态和审计。"""
+    additional_rules = set(additional_rules or set())
     state = load_health_state()
+    audit = load_removed_audit()
     state_domains = state.setdefault("domains", {})
-    run_id = os.environ.get("GITHUB_RUN_ID") or os.environ.get("GITHUB_RUN_ATTEMPT") or str(int(time.time()))
+    retired_rules = state.setdefault("retired_rules", {})
+    run_id = os.environ.get("GITHUB_RUN_ID") or f"local-{int(time.time())}"
     checked_at = time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime())
 
-    print(f"\n🔎 历史域名健康检测：{len(domains)} 个 DOMAIN / DOMAIN-SUFFIX")
+    active_domain_rules = {}
+    for rule in rules:
+        if rule[0] in ("DOMAIN", "DOMAIN-SUFFIX"):
+            active_domain_rules.setdefault(normalize_host(rule[1]), []).append(rule)
+
+    retired_by_domain = {}
+    for key, record in list(retired_rules.items()):
+        try:
+            raw = record.get("rule")
+            rule = (raw[0], raw[1], tuple(raw[2] or []))
+            if rule[0] in ("DOMAIN", "DOMAIN-SUFFIX") and valid_domain(normalize_host(rule[1])):
+                retired_by_domain.setdefault(normalize_host(rule[1]), []).append((key, rule, record))
+        except Exception:
+            # 无法识别的退休记录不参与自动恢复，也不删除其审计信息。
+            continue
+
+    domains = sorted(set(active_domain_rules) | set(retired_by_domain))
+    print(f"\n🔎 历史域名健康检测：{len(domains)} 个活动/待恢复域名")
     with concurrent.futures.ThreadPoolExecutor(max_workers=HEALTH_WORKERS) as pool:
         results = list(pool.map(probe_domain, domains))
 
+    dns_failures = sum(1 for result in results if result.get("status") == "dns_failed")
+    anomaly = (len(domains) >= DNS_ANOMALY_MIN_DOMAINS and
+               dns_failures / max(1, len(domains)) >= DNS_ANOMALY_FAILURE_RATIO)
+    mutation_allowed = bool(allow_mutation and not anomaly)
+    if anomaly:
+        print("⚠️ 本轮 DNS 失败比例异常偏高，按 DNS 故障保护处理：不累计、不删除、不恢复")
+    if not allow_mutation:
+        print("⚠️ 本轮所有资源站 API 均失败：仅生成检测报告，不更新计数、不执行删除/恢复")
+
+    protected_domains = {
+        normalize_host(rule[1]) for rule in additional_rules
+        if rule[0] in ("DOMAIN", "DOMAIN-SUFFIX")
+    }
+    final_rules = set(rules) | additional_rules
     entries = []
     counts = Counter()
+    deleted_rules = []
+    restored_rules = []
+    last_rule_protected = 0
+    state_changed = False
+
     for domain, probe in zip(domains, results):
         previous = state_domains.get(domain, {})
         if not isinstance(previous, dict):
             previous = {}
         streak = int(previous.get("dns_fail_streak", 0) or 0)
-        last_run_id = previous.get("last_run_id")
+        last_failure_run = previous.get("last_dns_failure_run_id", previous.get("last_run_id"))
+        status = probe.get("status", "probe_error")
 
-        if probe["status"] == "dns_failed":
-            if last_run_id != run_id:
-                streak += 1
-        elif probe["status"] in ("reachable", "tcp_unreachable"):
-            streak = 0
+        if mutation_allowed:
+            if status == "dns_failed":
+                if last_failure_run != run_id:
+                    streak += 1
+                    previous["last_dns_failure_run_id"] = run_id
+                    state_changed = True
+            elif status in ("reachable", "tcp_unreachable"):
+                if streak != 0:
+                    state_changed = True
+                streak = 0
 
-        if probe["status"] == "dns_failed" and streak >= SUSPECT_FAILURE_STREAK:
+        if status == "dns_failed" and streak >= AUTO_DELETE_FAILURE_STREAK:
+            label = "auto_delete_threshold_reached"
+        elif status == "dns_failed" and streak >= SUSPECT_FAILURE_STREAK:
             label = "suspected_stale"
-        elif probe["status"] == "dns_failed":
+        elif status == "dns_failed":
             label = "dns_temporary_or_unresolved"
-        elif probe["status"] == "tcp_unreachable":
+        elif status == "tcp_unreachable":
             label = "dns_ok_tcp_unreachable"
-        elif probe["status"] == "reachable":
+        elif status == "reachable":
             label = "reachable"
         else:
             label = "probe_error"
 
+        if mutation_allowed and status == "dns_failed" and streak >= AUTO_DELETE_FAILURE_STREAK:
+            # 新 API 本轮仍发现该域名时，优先保留，避免误删正在使用的域名。
+            if domain not in protected_domains and domain in active_domain_rules:
+                domain_rules = [rule for rule in active_domain_rules[domain] if rule in final_rules]
+                remaining_rules = final_rules.difference(domain_rules)
+                # 永远不把规则集清空，避免生成不可用的空规则集。
+                if domain_rules and not remaining_rules:
+                    last_rule_protected += 1
+                else:
+                    for rule in domain_rules:
+                        final_rules.discard(rule)
+                        key = _rule_key(rule)
+                        record = {
+                            "rule": [rule[0], rule[1], list(rule[2])],
+                            "removed_at": checked_at,
+                            "reason": "dns_failed_5_independent_runs",
+                            "dns_fail_streak": streak,
+                            "last_run_id": run_id
+                        }
+                        retired_rules[key] = record
+                        event = {"action": "deleted", "at": checked_at, **record}
+                        audit["events"].append(event)
+                        deleted_rules.append(record["rule"])
+                        state_changed = True
+
+        if mutation_allowed and status in ("reachable", "tcp_unreachable"):
+            # DNS 已恢复即可恢复原规则；TCP 不通不影响 DNS 恢复判定。
+            for key, rule, record in retired_by_domain.get(domain, []):
+                if key not in retired_rules:
+                    continue
+                if domain not in protected_domains:
+                    final_rules.add(rule)
+                retired_rules.pop(key, None)
+                restored_record = {
+                    "rule": [rule[0], rule[1], list(rule[2])],
+                    "restored_at": checked_at,
+                    "reason": "dns_resolved_again",
+                    "previous_removed_at": record.get("removed_at")
+                }
+                audit["events"].append({"action": "restored", "at": checked_at, **restored_record})
+                restored_rules.append(restored_record["rule"])
+                state_changed = True
+
         state_domains[domain] = {
+            **previous,
             "dns_fail_streak": streak,
-            "last_status": probe["status"],
+            "last_status": status,
             "last_label": label,
             "last_checked": checked_at,
-            "last_run_id": run_id
+            "last_observed_run_id": run_id
         }
-        entry = {"domain": domain, **probe, "dns_fail_streak": streak, "label": label}
-        entries.append(entry)
+        if mutation_allowed:
+            state_changed = True
+
+        entries.append({"domain": domain, **probe, "dns_fail_streak": streak, "label": label})
         counts[label] += 1
 
-    state["version"] = 1
-    state["updated_at"] = checked_at
-    state["last_run_id"] = run_id
-    write_json(DOMAIN_HEALTH_STATE_FILE, state)
+    if mutation_allowed:
+        state["version"] = 2
+        state["updated_at"] = checked_at
+        state["last_run_id"] = run_id
 
     report = {
-        "version": "2.2", "generated_at": checked_at, "run_id": run_id,
+        "version": "2.2-auto-clean",
+        "generated_at": checked_at,
+        "run_id": run_id,
         "policy": {
             "scope": ["DOMAIN", "DOMAIN-SUFFIX"],
             "excluded": ["DOMAIN-KEYWORD"],
             "checks": ["system_dns", "tcp_443", "tcp_80"],
             "http_requests": False,
-            "auto_delete_rules": False,
-            "suspected_stale_after_independent_runs": SUSPECT_FAILURE_STREAK
+            "auto_delete": True,
+            "auto_restore": True,
+            "suspected_stale_after_independent_runs": SUSPECT_FAILURE_STREAK,
+            "delete_after_independent_dns_failures": AUTO_DELETE_FAILURE_STREAK,
+            "global_dns_anomaly_guard": {
+                "minimum_domains": DNS_ANOMALY_MIN_DOMAINS,
+                "failure_ratio": DNS_ANOMALY_FAILURE_RATIO
+            },
+            "mutation_allowed_this_run": mutation_allowed,
+            "api_collection_success_required": True
         },
-        "statistics": {"checked_domains": len(domains), **dict(counts)},
+        "statistics": {
+            "checked_domains": len(domains),
+            "dns_failures": dns_failures,
+            "dns_anomaly_guard_triggered": anomaly,
+            "deleted_rules": len(deleted_rules),
+            "restored_rules": len(restored_rules),
+            "last_rule_protected": last_rule_protected,
+            **dict(counts)
+        },
+        "deleted_rules": deleted_rules,
+        "restored_rules": restored_rules,
         "domains": entries
     }
-    write_json(DOMAIN_HEALTH_REPORT_FILE, report)
     print("   健康检测统计：" + " | ".join(f"{k}={v}" for k, v in sorted(counts.items())))
-    print("   ⚠️ 检测结果只标记，不会删除或修改任何历史规则")
-    return report
+    print(f"   本轮自动删除：{len(deleted_rules)} 条；自动恢复：{len(restored_rules)} 条；最后一条规则保护：{last_rule_protected}")
+    return report, final_rules, state, audit
 
 def generate():
     print("=" * 62)
@@ -679,8 +820,15 @@ def generate():
                                  "vod_records": 0, "domains": 0, "errors": errors})
         time.sleep(random.uniform(*SITE_DELAY))
 
-    # 历史域名健康检测：只记录状态，绝不自动删除规则
-    health_report = check_historical_domain_health(old_rules)
+    # 先构造本轮 API 发现的规则；这些域名本轮被重新发现时，禁止删除。
+    new_rules = generate_new_rules(all_new_domains, keyword_counter)
+
+    # 全部 API 失败时仍探测并生成报告，但禁止累计失败、删除或恢复。
+    health_report, cleaned_rules, health_state, removed_audit = check_historical_domain_health(
+        old_rules,
+        additional_rules=new_rules,
+        allow_mutation=(total_success > 0)
+    )
 
     # 先写诊断报告：即使所有接口失败，也能保留错误原因
     stats = {
@@ -712,12 +860,15 @@ def generate():
     print(f"成功接口: {total_success}/{len(active_sites)} | 停用: {len(disabled_sites)} | 失败: {len(failed_sites)}")
     print(f"成功页数: {total_pages} | 影视记录: {total_vod} | 发现域名: {len(all_new_domains)}")
 
-    # 全部失败时不覆盖 MyVideo.yml，但报告已经写入
+    # 全部失败时不覆盖 MyVideo.yml，也不提交健康计数/清理状态。
     if total_success == 0:
-        raise RuntimeError("全部启用 API 采集失败；已生成诊断报告并保护原有规则文件")
+        write_json(DOMAIN_HEALTH_REPORT_FILE, health_report)
+        # 写出原样状态/审计文件，确保 Actions 有完整产物；不累计失败次数。
+        write_json(DOMAIN_HEALTH_STATE_FILE, health_state)
+        write_json(REMOVED_AUDIT_FILE, removed_audit)
+        raise RuntimeError("全部启用 API 采集失败；已生成诊断报告并保护原有规则及清理状态")
 
-    new_rules = generate_new_rules(all_new_domains, keyword_counter)
-    final_rules = old_rules | new_rules  # v2.2 仍只增不减，不自动清理历史规则
+    final_rules = cleaned_rules
     rule_stats = Counter(rule[0] for rule in new_rules)
     stats.update({
         "new_domain_rules": len(new_rules),
@@ -726,9 +877,24 @@ def generate():
         "new_keyword_rules": rule_stats["DOMAIN-KEYWORD"],
         "final_rules": len(final_rules)
     })
+    stats.update({
+        "auto_deleted_rules": health_report["statistics"].get("deleted_rules", 0),
+        "auto_restored_rules": health_report["statistics"].get("restored_rules", 0),
+        "health_dns_anomaly_guard": health_report["statistics"].get("dns_anomaly_guard_triggered", False)
+    })
     report["statistics"] = stats
     write_json(REPORT_FILE, report)
-    atomic_write(OUTPUT_FILE, generate_yaml(final_rules))
+    write_json(DOMAIN_HEALTH_REPORT_FILE, health_report)
+
+    # 规则文件有变化时，先备份当前生产规则，再原子替换。
+    if final_rules != old_rules:
+        if os.path.exists(OUTPUT_FILE):
+            shutil.copy2(OUTPUT_FILE, BACKUP_FILE)
+        atomic_write(OUTPUT_FILE, generate_yaml(final_rules))
+
+    # 只有规则文件写入成功后才提交健康状态和审计记录，避免状态先行。
+    write_json(DOMAIN_HEALTH_STATE_FILE, health_state)
+    write_json(REMOVED_AUDIT_FILE, removed_audit)
 
     print("\n" + "=" * 62)
     print("          MyVideo v2.2 更新完成")
@@ -737,6 +903,7 @@ def generate():
     print(f"精确规则: {rule_stats['DOMAIN']} | 后缀规则: {rule_stats['DOMAIN-SUFFIX']} | 关键词: {rule_stats['DOMAIN-KEYWORD']}")
     print("输出文件: MyVideo.yml / MyVideo_report.json / MyVideo_error_report.json")
     print("健康文件: MyVideo_domain_health.json / MyVideo_domain_health_report.json")
+    print("清理记录: MyVideo_removed.json | 规则备份: MyVideo.yml.bak")
     print("✅ 采集任务成功")
 
 
