@@ -575,6 +575,7 @@ payload:
   - DOMAIN-SUFFIX,ffzy-play9.com
   - DOMAIN-SUFFIX,ffzy-plays.com
   - DOMAIN-SUFFIX,ffzy-plays50.com
+  - DOMAIN-SUFFIX,ffzy-ting.com
   - DOMAIN-SUFFIX,ffzy-video.com
   - DOMAIN-SUFFIX,ffzy1.tv
   - DOMAIN-SUFFIX,ffzy5.tv
@@ -835,6 +836,7 @@ payload:
   - DOMAIN-KEYWORD,cdnlz18
   - DOMAIN-KEYWORD,cdnlz21
   - DOMAIN-KEYWORD,cdnlz28
+  - DOMAIN-KEYWORD,cdnlz3
   - DOMAIN-KEYWORD,cdnlz4
   - DOMAIN-KEYWORD,cdnlz7
   - DOMAIN-KEYWORD,cdnlz9
@@ -860,15 +862,18 @@ payload:
   - DOMAIN-KEYWORD,ffzy
   - DOMAIN-KEYWORD,ffzy-bofang
   - DOMAIN-KEYWORD,ffzy-online1
+  - DOMAIN-KEYWORD,ffzy-online2
   - DOMAIN-KEYWORD,ffzy-online3
   - DOMAIN-KEYWORD,ffzy-online5
   - DOMAIN-KEYWORD,ffzy-online6
   - DOMAIN-KEYWORD,ffzy-play2
   - DOMAIN-KEYWORD,ffzy-play5
   - DOMAIN-KEYWORD,ffzy-play6
+  - DOMAIN-KEYWORD,ffzy-play8
   - DOMAIN-KEYWORD,ffzy-play9
   - DOMAIN-KEYWORD,ffzy-plays
   - DOMAIN-KEYWORD,ffzy-plays50
+  - DOMAIN-KEYWORD,ffzy-ting
   - DOMAIN-KEYWORD,ffzyread2
   - DOMAIN-KEYWORD,fhv2026
   - DOMAIN-KEYWORD,gsuus
@@ -913,6 +918,7 @@ payload:
   - DOMAIN-KEYWORD,lzzy
   - DOMAIN-KEYWORD,m3u8
   - DOMAIN-KEYWORD,maowushi
+  - DOMAIN-KEYWORD,modujx10
   - DOMAIN-KEYWORD,modujx11
   - DOMAIN-KEYWORD,modujx12
   - DOMAIN-KEYWORD,modujx13
@@ -969,6 +975,7 @@ payload:
   - DOMAIN-KEYWORD,yaaabc
   - DOMAIN-KEYWORD,yyzy-play
   - DOMAIN-KEYWORD,yzzy
+  - DOMAIN-KEYWORD,yzzy-online
   - DOMAIN-KEYWORD,yzzy27-play
   - DOMAIN-KEYWORD,yzzy28-play
   - DOMAIN-KEYWORD,yzzy30-play
