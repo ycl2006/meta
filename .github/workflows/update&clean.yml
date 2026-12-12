@@ -1,161 +1,113 @@
-name: Update MyVideo Rules (PROD)
+name: Update MyVideo Rules (v2.2)
 
 on:
   schedule:
-    # UTC 00:00、08:00、16:00
-    # 北京 / 新加坡时间：08:00、16:00、次日 00:00
-    - cron: "0 0,8,16 * * *"
-
+    - cron: '0 0,8,16 * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
-  actions: write
+
+defaults:
+  run:
+    shell: bash
 
 concurrency:
   group: myvideo-production
   cancel-in-progress: false
 
 jobs:
-  build:
-    name: Collect and Update Rules
+  update:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
-
+    timeout-minutes: 45
     steps:
-      # 1. 获取仓库
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v5
         with:
           fetch-depth: 0
 
-      # 2. 设置 Python
       - name: Set up Python
         uses: actions/setup-python@v6
         with:
-          python-version: "3.12"
+          python-version: '3.12'
           cache: pip
           cache-dependency-path: requirements.txt
 
-      # 3. 安装依赖
       - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt
+        run: python -m pip install --upgrade pip && pip install -r requirements.txt
 
-      # 4. 执行采集程序
-      - name: Run MyVideo v2.1
-        env:
-          PYTHONUNBUFFERED: "1"
+      - name: Run MyVideo v2.2
+        id: run
+        continue-on-error: true
         run: |
+          set +e
           python MyVideo.py
+          code=$?
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          exit 0
 
-      # 5. 检查生成文件
-      - name: Validate generated files
+      - name: Validate generated reports
         run: |
-          set -e
+          set -euo pipefail
+          for f in MyVideo_report.json MyVideo_error_report.json MyVideo_domain_health.json MyVideo_domain_health_report.json; do
+            test -s "$f" || { echo "Missing or empty output: $f"; exit 1; }
+            python -m json.tool "$f" >/dev/null
+          done
+          if [ -f MyVideo.yml ]; then
+            grep -q '^payload:$' MyVideo.yml
+          fi
 
-          test -s MyVideo.yml
-          grep -q '^payload:' MyVideo.yml
-
-          test -s MyVideo_report.json
-          python -m json.tool MyVideo_report.json > /dev/null
-
-          test -s MyVideo_error_report.json
-          python -m json.tool MyVideo_error_report.json > /dev/null
-
-          echo "所有生成文件检查通过"
-          echo "规则总数：$(grep -Ec '^[[:space:]]*-[[:space:]]*DOMAIN' MyVideo.yml || true)"
-
-      # 6. 自动提交并安全推送
-      - name: Commit and Push
-        id: commit
+      - name: Commit reports and rules safely
         env:
-          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          BRANCH_NAME: ${{ github.ref_name }}
         run: |
-          set -e
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git config --local user.email \
-            "41898282+github-actions[bot]@users.noreply.github.com"
-
-          git config --local user.name "github-actions[bot]"
-
-          git add MyVideo.yml \
-                  MyVideo_report.json \
-                  MyVideo_error_report.json
+          for f in MyVideo.yml MyVideo_report.json MyVideo_error_report.json MyVideo_domain_health.json MyVideo_domain_health_report.json; do
+            if [ -f "$f" ]; then git add -- "$f"; fi
+          done
 
           if git diff --cached --quiet; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-            echo "没有文件变化，跳过提交和缓存刷新。"
+            echo "No changes to commit."
             exit 0
           fi
 
-          COUNT=$(grep -Ec '^[[:space:]]*-[[:space:]]*DOMAIN' MyVideo.yml || true)
-          TIME=$(TZ="Asia/Shanghai" date "+%Y-%m-%d %H:%M")
+          git commit -m "🤖 chore: MyVideo v2.2 rules and diagnostics"
 
-          git commit -m "🤖 chore: MyVideo规则更新 (${COUNT}条) ${TIME}"
-
-          # 最多尝试 3 次，避免远程分支同时更新造成推送失败
+          branch="${BRANCH_NAME:-main}"
           for attempt in 1 2 3; do
-            echo "===== 推送尝试 ${attempt}/3 ====="
-
-            git fetch origin "$DEFAULT_BRANCH"
-
-            # 将本地提交放到远程最新提交之后
-            if ! git rebase "origin/$DEFAULT_BRANCH"; then
-              echo "远程文件存在无法自动合并的冲突。"
+            git fetch origin "$branch"
+            if ! git rebase "origin/$branch"; then
               git rebase --abort || true
+              echo "Rebase conflict; refusing to force-push."
               exit 1
             fi
-
-            if git push origin "HEAD:${DEFAULT_BRANCH}"; then
-              echo "changed=true" >> "$GITHUB_OUTPUT"
-              echo "规则及报告推送成功。"
+            if git push origin "HEAD:$branch"; then
               exit 0
             fi
-
-            echo "推送未成功，准备重新同步远程分支..."
-            sleep 2
+            echo "Push attempt $attempt failed; retrying..."
+            sleep $((attempt * 2))
           done
-
-          echo "连续 3 次推送失败，停止执行。"
+          echo "Push failed after 3 attempts."
           exit 1
 
-      # 7. 推送成功后刷新 jsDelivr CDN
-      - name: Purge jsDelivr CDN Cache
-        if: steps.commit.outputs.changed == 'true'
-        env:
-          REPOSITORY: ${{ github.repository }}
-          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
-        run: |
-          set -e
-
-          URL="https://purge.jsdelivr.net/gh/${REPOSITORY}@${DEFAULT_BRANCH}/MyVideo.yml"
-
-          echo "正在刷新 jsDelivr 缓存..."
-
-          curl --fail --show-error --silent \
-            --retry 3 \
-            --retry-delay 3 \
-            --retry-all-errors \
-            "$URL"
-
-          echo
-          echo "jsDelivr 缓存刷新请求已完成。"
-
-      # 8. 输出执行摘要
-      - name: Job Summary
+      - name: Job summary
         if: always()
         run: |
           {
-            echo "## MyVideo v2.1 更新结果"
-            echo ""
-            echo "- 执行时间：$(TZ='Asia/Shanghai' date '+%Y-%m-%d %H:%M:%S')"
-            echo "- 工作流状态：${{ job.status }}"
-            echo "- 规则文件：MyVideo.yml"
-            echo "- 采集报告：MyVideo_report.json"
-            echo "- 错误报告：MyVideo_error_report.json"
+            echo '## MyVideo v2.2'
+            echo "- Collector exit code: ${{ steps.run.outputs.exit_code }}"
+            echo '- Historical rules are never auto-deleted.'
+            echo '- Domain health checks use DNS and TCP 443/80 only; no HTTP requests.'
+            echo '- Diagnostics and health streak state are committed when generated.'
           } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Fail workflow if collection failed
+        if: steps.run.outputs.exit_code != '0'
+        run: exit 1
+
 
   # ========================================================
   # 自动清理历史 Actions 运行记录
