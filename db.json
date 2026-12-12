@@ -215,6 +215,12 @@
       "name": "森林资源",
       "api": "https://slapibf.com/api.php/provide/vod/",
       "active": true
+    },
+    {
+      "key": "yaya",
+      "name": "鸭鸭资源",
+      "api": "https://cj.yayazy.net/api.php/provide/vod/",
+      "active": true
     }
   ]
 }
