@@ -1,27 +1,27 @@
 {
   "version": "2.2",
-  "generated_at": "2026-12-12 06:24:06 UTC",
+  "generated_at": "2026-12-12 06:48:36 UTC",
   "statistics": {
-    "configured_sites": 40,
-    "active_sites": 40,
+    "configured_sites": 41,
+    "active_sites": 41,
     "disabled_sites": 0,
-    "total_sites": 40,
-    "successful_sites": 33,
+    "total_sites": 41,
+    "successful_sites": 34,
     "partial_sites": 0,
     "failed_sites": 7,
-    "successful_pages": 660,
-    "vod_records": 13000,
-    "discovered_domains": 467,
-    "discovered_keywords": 180,
-    "historical_rules": 993,
-    "health_checked_domains": 812,
+    "successful_pages": 680,
+    "vod_records": 13400,
+    "discovered_domains": 468,
+    "discovered_keywords": 181,
+    "historical_rules": 855,
+    "health_checked_domains": 814,
     "health_suspected_stale": 0,
-    "new_domain_rules": 349,
+    "new_domain_rules": 351,
     "new_exact_rules": 1,
-    "new_suffix_rules": 181,
-    "new_keyword_rules": 167,
-    "final_rules": 855,
-    "auto_deleted_rules": 142,
+    "new_suffix_rules": 182,
+    "new_keyword_rules": 168,
+    "final_rules": 857,
+    "auto_deleted_rules": 0,
     "auto_restored_rules": 0,
     "health_dns_anomaly_guard": false
   },
@@ -57,6 +57,10 @@
     ],
     [
       "voddadaizi7.com",
+      800
+    ],
+    [
+      "sryndbsfvd.com",
       800
     ],
     [
@@ -430,10 +434,6 @@
     [
       "yzzy33-play.vip",
       153
-    ],
-    [
-      "vip.dytt-kan.com",
-      150
     ]
   ],
   "top_keywords": [
@@ -527,6 +527,10 @@
     ],
     [
       "voddadaizi7",
+      400
+    ],
+    [
+      "sryndbsfvd",
       400
     ],
     [
@@ -814,11 +818,11 @@
       25
     ],
     [
-      "fengbao8",
+      "baofeng9",
       24
     ],
     [
-      "baofeng9",
+      "fengbao8",
       24
     ],
     [
@@ -830,11 +834,7 @@
       23
     ],
     [
-      "lz-cdn12",
-      22
-    ],
-    [
-      "lz-cdn11",
+      "lzcdn23",
       22
     ]
   ],
@@ -1123,7 +1123,7 @@
           "exception": "JSONDecodeError",
           "error": "Expecting value: line 1 column 1 (char 0)",
           "error_type": "html_instead_of_json",
-          "response_preview": "<!-- 590087177274 -->\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <meta name=\"robots\" content=\"noindex,noarchive,nofollow\">\n    <style>\n        body { font-family: system-ui, sans-serif; margin: 0; padding: 24px; }\n        .hidden { display: none !important; }\n        .card { max-width: 720px; margin: 0 auto; padding: 18px; border: 1px solid #ddd; border-radius: 12px; }\n        .muted { opacity: .",
+          "response_preview": "<!-- 958379231767 -->\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <meta name=\"robots\" content=\"noindex,noarchive,nofollow\">\n    <style>\n        body { font-family: system-ui, sans-serif; margin: 0; padding: 24px; }\n        .hidden { display: none !important; }\n        .card { max-width: 720px; margin: 0 auto; padding: 18px; border: 1px solid #ddd; border-radius: 12px; }\n        .muted { opacity: .",
           "retry_limit": 2,
           "original_host": "collect.wolongzyw.com",
           "final_host": "collect.wolongzyw.com",
@@ -3081,7 +3081,7 @@
           "exception": null,
           "error": "HTTP 状态码为 403",
           "error_type": "http_403_forbidden",
-          "response_preview": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta http-equiv=\"content-security-policy\" content=\"default-src &#39;none&#39;; script-src &#39;nonce-M8q4TOLqd8CIsXwnlUrQr4&#39; &#39;unsafe-eval&#39; https://challenges.cloudflare.com; script-s",
+          "response_preview": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta http-equiv=\"content-security-policy\" content=\"default-src &#39;none&#39;; script-src &#39;nonce-jITStEk4KnJC3SSAgMqzbF&#39; &#39;unsafe-eval&#39; https://challenges.cloudflare.com; script-s",
           "retry_limit": 2,
           "original_host": "m3u8.tiankongapi.com",
           "final_host": "gotowww.aipages.dev",
@@ -3105,7 +3105,7 @@
           "http_status": null,
           "final_url": null,
           "exception": "ConnectTimeout",
-          "error": "HTTPSConnectionPool(host='suapi.cc', port=443): Max retries exceeded with url: /api.php/provide/vod?ac=detail&pg=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='suapi.cc', port=443) at 0x71b0e8655670>, 'Connection to suapi.cc timed out. (connect timeout=8)'))",
+          "error": "HTTPSConnectionPool(host='suapi.cc', port=443): Max retries exceeded with url: /api.php/provide/vod?ac=detail&pg=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='suapi.cc', port=443) at 0x77c0f9e4e180>, 'Connection to suapi.cc timed out. (connect timeout=8)'))",
           "error_type": "connection_timeout",
           "response_preview": "",
           "retry_limit": 2,
@@ -3149,7 +3149,7 @@
           "exception": null,
           "error": "HTTP 状态码为 404",
           "error_type": "http_404_not_found",
-          "response_preview": "<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx</center>\r\n<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML=\"window.__CF$cv$params={r:'a68a9feeadb45316',t:'MTc5NzA1NjQ0Mg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challe",
+          "response_preview": "<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx</center>\r\n<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML=\"window.__CF$cv$params={r:'a68ac39c9fef0604',t:'MTc5NzA1NzkwNA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challe",
           "retry_limit": 2,
           "original_host": "yzzy.tv",
           "final_host": "yzzy.tv",
@@ -3883,6 +3883,96 @@
     },
     {
       "name": "大X子资源",
+      "status": "success",
+      "pages": 20,
+      "vod_records": 400,
+      "domains": 1,
+      "errors": [],
+      "page_details": [
+        {
+          "page": 1,
+          "records": 20
+        },
+        {
+          "page": 2,
+          "records": 20
+        },
+        {
+          "page": 3,
+          "records": 20
+        },
+        {
+          "page": 4,
+          "records": 20
+        },
+        {
+          "page": 5,
+          "records": 20
+        },
+        {
+          "page": 6,
+          "records": 20
+        },
+        {
+          "page": 7,
+          "records": 20
+        },
+        {
+          "page": 8,
+          "records": 20
+        },
+        {
+          "page": 9,
+          "records": 20
+        },
+        {
+          "page": 10,
+          "records": 20
+        },
+        {
+          "page": 11,
+          "records": 20
+        },
+        {
+          "page": 12,
+          "records": 20
+        },
+        {
+          "page": 13,
+          "records": 20
+        },
+        {
+          "page": 14,
+          "records": 20
+        },
+        {
+          "page": 15,
+          "records": 20
+        },
+        {
+          "page": 16,
+          "records": 20
+        },
+        {
+          "page": 17,
+          "records": 20
+        },
+        {
+          "page": 18,
+          "records": 20
+        },
+        {
+          "page": 19,
+          "records": 20
+        },
+        {
+          "page": 20,
+          "records": 20
+        }
+      ]
+    },
+    {
+      "name": "JKUN资源",
       "status": "success",
       "pages": 20,
       "vod_records": 400,
