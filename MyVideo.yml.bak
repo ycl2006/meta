@@ -732,6 +732,7 @@ payload:
   - DOMAIN-SUFFIX,rrcdnbf5.com
   - DOMAIN-SUFFIX,rrcdnbf6.com
   - DOMAIN-SUFFIX,rstu6.com
+  - DOMAIN-SUFFIX,rstuuv.com
   - DOMAIN-SUFFIX,ry-pic.com
   - DOMAIN-SUFFIX,rycjapi.com
   - DOMAIN-SUFFIX,ryiplay18.com
@@ -955,6 +956,7 @@ payload:
   - DOMAIN-KEYWORD,rrcdnbf5
   - DOMAIN-KEYWORD,rrcdnbf6
   - DOMAIN-KEYWORD,rstu6
+  - DOMAIN-KEYWORD,rstuuv
   - DOMAIN-KEYWORD,ryiplay18
   - DOMAIN-KEYWORD,ryiplay20
   - DOMAIN-KEYWORD,ryiplay21
