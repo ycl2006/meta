@@ -1,4 +1,4 @@
-name: Update MyVideo Rules (v2.2)
+name: Update MyVideo Rules (v2.2 Auto Cleanup)
 
 on:
   schedule:
@@ -17,23 +17,17 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-
-  # ========================================================
-  # MyVideo 主任务
-  # ========================================================
   update:
-    name: Collect and Update MyVideo Rules
+    name: Collect, Check and Maintain MyVideo Rules
     runs-on: ubuntu-latest
     timeout-minutes: 45
 
     steps:
-      # 1. 拉取仓库
       - name: Checkout repository
         uses: actions/checkout@v5
         with:
           fetch-depth: 0
 
-      # 2. Python 环境
       - name: Set up Python
         uses: actions/setup-python@v6
         with:
@@ -41,55 +35,45 @@ jobs:
           cache: pip
           cache-dependency-path: requirements.txt
 
-      # 3. 安装依赖
       - name: Install dependencies
         run: |
           set -euo pipefail
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt
 
-      # 4. 执行采集
-      - name: Run MyVideo v2.2
+      - name: Run MyVideo v2.2 Auto Cleanup
         id: run
         run: |
           set +e
-
-          echo "开始运行 MyVideo v2.2..."
-
           python MyVideo.py
           code=$?
-
           echo "exit_code=$code" >> "$GITHUB_OUTPUT"
           echo "MyVideo exit code: $code"
-
           exit 0
 
-      # 5. 检查输出文件
-      - name: Validate generated reports
+      - name: Validate generated files
         run: |
           set -euo pipefail
 
-          echo "检查 MyVideo 输出文件..."
-
-          files=(
-            "MyVideo_report.json"
-            "MyVideo_error_report.json"
-            "MyVideo_domain_health.json"
-            "MyVideo_domain_health_report.json"
+          json_files=(
+            MyVideo_report.json
+            MyVideo_error_report.json
+            MyVideo_domain_health.json
+            MyVideo_domain_health_report.json
+            MyVideo_removed.json
           )
 
-          for f in "${files[@]}"; do
+          for f in "${json_files[@]}"; do
             if [ ! -s "$f" ]; then
-              echo "::error::文件不存在或为空：$f"
+              echo "::error::Missing or empty JSON file: $f"
               exit 1
             fi
-
-            python -m json.tool "$f" > /dev/null
-            echo "JSON 验证通过：$f"
+            python -m json.tool "$f" >/dev/null
+            echo "JSON OK: $f"
           done
 
           if [ ! -s MyVideo.yml ]; then
-            echo "::error::MyVideo.yml 不存在或为空"
+            echo "::error::MyVideo.yml is missing or empty"
             exit 1
           fi
 
@@ -97,38 +81,28 @@ jobs:
           from pathlib import Path
           import re
 
-          path = Path("MyVideo.yml")
-          content = path.read_text(encoding="utf-8-sig")
-
-          if not re.search(r"(?m)^payload:\s*$", content):
-              raise SystemExit("MyVideo.yml 缺少 payload: 节点")
+          text = Path("MyVideo.yml").read_text(encoding="utf-8-sig")
+          if not re.search(r"(?m)^payload:\s*$", text):
+              raise SystemExit("MyVideo.yml has no payload: node")
 
           allowed = {"DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD"}
           count = 0
-
-          for line_no, line in enumerate(content.splitlines(), 1):
-              stripped = line.strip()
-
-              if not stripped or stripped.startswith("#") or stripped == "payload:":
+          for number, line in enumerate(text.splitlines(), 1):
+              value = line.strip()
+              if not value or value.startswith("#") or value == "payload:":
                   continue
-
-              if not stripped.startswith("- "):
-                  raise SystemExit(f"第 {line_no} 行格式异常：{line}")
-
-              rule = stripped[2:].split(",", 1)[0]
-
-              if rule not in allowed:
-                  raise SystemExit(f"第 {line_no} 行规则类型异常：{rule}")
-
+              if not value.startswith("- "):
+                  raise SystemExit(f"Unexpected YAML line {number}: {line}")
+              rule_type = value[2:].split(",", 1)[0]
+              if rule_type not in allowed:
+                  raise SystemExit(f"Unsupported rule type at line {number}: {rule_type}")
               count += 1
 
           if count == 0:
-              raise SystemExit("MyVideo.yml 没有任何规则")
-
-          print(f"MyVideo.yml 验证通过，共 {count} 条规则")
+              raise SystemExit("MyVideo.yml contains no rules")
+          print(f"MyVideo.yml OK: {count} rules")
           PY
 
-      # 6. 安全提交
       - name: Commit reports and rules safely
         env:
           BRANCH_NAME: ${{ github.ref_name }}
@@ -139,11 +113,13 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           files=(
-            "MyVideo.yml"
-            "MyVideo_report.json"
-            "MyVideo_error_report.json"
-            "MyVideo_domain_health.json"
-            "MyVideo_domain_health_report.json"
+            MyVideo.yml
+            MyVideo.yml.bak
+            MyVideo_report.json
+            MyVideo_error_report.json
+            MyVideo_domain_health.json
+            MyVideo_domain_health_report.json
+            MyVideo_removed.json
           )
 
           for f in "${files[@]}"; do
@@ -153,90 +129,70 @@ jobs:
           done
 
           if git diff --cached --quiet; then
-            echo "没有文件变化，无需提交。"
+            echo "No changes to commit."
             exit 0
           fi
 
-          git commit -m "🤖 chore: MyVideo v2.2 rules and diagnostics"
-
+          git commit -m "🤖 chore: MyVideo v2.2 auto domain cleanup"
           branch="${BRANCH_NAME:-main}"
 
           for attempt in 1 2 3; do
-            echo "推送尝试：$attempt"
-
+            echo "Push attempt: $attempt"
             git fetch origin "$branch"
 
             if ! git rebase "origin/$branch"; then
               git rebase --abort || true
-              echo "::error::Rebase 冲突，停止推送，拒绝强制覆盖。"
+              echo "::error::Rebase conflict; refusing force push."
               exit 1
             fi
 
             if git push origin "HEAD:$branch"; then
-              echo "推送成功。"
+              echo "Push succeeded."
               exit 0
             fi
 
-            echo "推送失败，准备重试..."
             sleep $((attempt * 2))
           done
 
-          echo "::error::连续 3 次推送失败。"
+          echo "::error::Push failed after 3 attempts."
           exit 1
 
-      # 7. 运行摘要
       - name: Job summary
         if: always()
         env:
           COLLECTOR_EXIT_CODE: ${{ steps.run.outputs.exit_code }}
         run: |
           set -euo pipefail
+          {
+            echo "## MyVideo v2.2 Auto Cleanup"
+            echo ""
+            echo "- Collector exit code: ${COLLECTOR_EXIT_CODE:-not executed}"
+            echo "- Auto-delete: 5 independent DNS-failure runs"
+            echo "- Suspected stale: 3 independent DNS-failure runs"
+            echo "- DNS recovery: restore original rule"
+            echo "- TCP/HTTP/SSL failures: never trigger deletion"
+            echo "- All API collection failed: no cleanup or counter increment"
+            echo "- Rule backup: MyVideo.yml.bak (when rules change)"
+            echo "- Audit history: MyVideo_removed.json"
+            echo ""
+            echo "### Generated files"
+            for f in MyVideo.yml MyVideo_report.json MyVideo_error_report.json MyVideo_domain_health.json MyVideo_domain_health_report.json MyVideo_removed.json; do
+              if [ -s "$f" ]; then echo "- OK: $f"; else echo "- MISSING: $f"; fi
+            done
+          } >> "$GITHUB_STEP_SUMMARY"
 
-          echo "## MyVideo v2.2" >> "$GITHUB_STEP_SUMMARY"
-          echo "" >> "$GITHUB_STEP_SUMMARY"
-          echo "- Collector exit code: ${COLLECTOR_EXIT_CODE:-未执行}" >> "$GITHUB_STEP_SUMMARY"
-          echo "- 历史规则：只增不减，不自动删除" >> "$GITHUB_STEP_SUMMARY"
-          echo "- API 失败：生成诊断报告" >> "$GITHUB_STEP_SUMMARY"
-          echo "- 域名健康检测：DNS + TCP 443/80" >> "$GITHUB_STEP_SUMMARY"
-          echo "- DNS 连续失败：跨独立运行累计" >> "$GITHUB_STEP_SUMMARY"
-          echo "- 推送策略：fetch + rebase + retry" >> "$GITHUB_STEP_SUMMARY"
-          echo "- 禁止 force push" >> "$GITHUB_STEP_SUMMARY"
-          echo "" >> "$GITHUB_STEP_SUMMARY"
-          echo "### 输出文件" >> "$GITHUB_STEP_SUMMARY"
-
-          for f in \
-            MyVideo.yml \
-            MyVideo_report.json \
-            MyVideo_error_report.json \
-            MyVideo_domain_health.json \
-            MyVideo_domain_health_report.json
-          do
-            if [ -s "$f" ]; then
-              echo "- $f: OK" >> "$GITHUB_STEP_SUMMARY"
-            else
-              echo "- $f: MISSING" >> "$GITHUB_STEP_SUMMARY"
-            fi
-          done
-
-      # 8. 采集失败时让主任务最终失败
       - name: Fail workflow if collection failed
         if: steps.run.outputs.exit_code != '0'
         run: |
-          echo "::error::MyVideo 采集失败，请检查错误报告。"
+          echo "::error::MyVideo collection failed; inspect the error report."
           exit 1
 
-  # ========================================================
-  # 自动清理历史 Actions 运行记录
-  # ========================================================
   cleanup:
     name: Cleanup Old MyVideo Workflow Runs
     runs-on: ubuntu-latest
-
     needs: update
     if: always()
-
     timeout-minutes: 10
-
     permissions:
       actions: write
       contents: read
@@ -249,29 +205,24 @@ jobs:
           CURRENT_RUN: ${{ github.run_id }}
         run: |
           set -euo pipefail
-
-          echo "检查 MyVideo 历史运行记录..."
+          echo "Checking old MyVideo workflow runs..."
 
           run_ids=$(gh run list \
             --repo "$REPOSITORY" \
             --workflow "update&clean.yml" \
             --limit 100 \
             --json databaseId \
-            --jq "[.[] | select((.databaseId | tostring) != \"$CURRENT_RUN\")][5:] | .[].databaseId")
+            --jq "[.[] | select(.databaseId != ${CURRENT_RUN})][5:] | .[].databaseId")
 
           if [ -z "$run_ids" ]; then
-            echo "最近 5 条运行记录保留，无需清理。"
+            echo "No old runs need deletion."
             exit 0
           fi
 
           while read -r id; do
             [ -z "$id" ] && continue
-
-            echo "删除旧运行记录：$id"
-
-            gh run delete "$id" \
-              --repo "$REPOSITORY" || echo "删除失败：$id"
-
+            echo "Deleting old run: $id"
+            gh run delete "$id" --repo "$REPOSITORY" || echo "Could not delete run: $id"
           done <<< "$run_ids"
 
-          echo "MyVideo 历史记录清理完成。"
+          echo "Old MyVideo run cleanup completed."
