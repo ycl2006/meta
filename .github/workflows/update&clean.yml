@@ -190,33 +190,33 @@ jobs:
         env:
           COLLECTOR_EXIT_CODE: ${{ steps.run.outputs.exit_code }}
         run: |
-          {
-            echo "## MyVideo v2.2"
-            echo ""
-            echo "- Collector exit code: ${COLLECTOR_EXIT_CODE:-未执行}"
-            echo "- 历史规则：只增不减，不自动删除"
-            echo "- API 失败：生成诊断报告"
-            echo "- 域名健康检测：DNS + TCP 443/80"
-            echo "- DNS 连续失败：跨独立运行累计"
-            echo "- 推送策略：fetch + rebase + retry"
-            echo "- 禁止 force push"
-            echo ""
-            echo "### 输出文件"
+          set -euo pipefail
 
-            for f in \
-              MyVideo.yml \
-              MyVideo_report.json \
-              MyVideo_error_report.json \
-              MyVideo_domain_health.json \
-              MyVideo_domain_health_report.json
-            do
-              if [ -s "$f" ]; then
-                echo "- ✅ $f"
-              else
-                echo "- ❌ $f"
-              fi
-            done
-          } >> "$GITHUB_STEP_SUMMARY"
+          echo "## MyVideo v2.2" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Collector exit code: ${COLLECTOR_EXIT_CODE:-未执行}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- 历史规则：只增不减，不自动删除" >> "$GITHUB_STEP_SUMMARY"
+          echo "- API 失败：生成诊断报告" >> "$GITHUB_STEP_SUMMARY"
+          echo "- 域名健康检测：DNS + TCP 443/80" >> "$GITHUB_STEP_SUMMARY"
+          echo "- DNS 连续失败：跨独立运行累计" >> "$GITHUB_STEP_SUMMARY"
+          echo "- 推送策略：fetch + rebase + retry" >> "$GITHUB_STEP_SUMMARY"
+          echo "- 禁止 force push" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "### 输出文件" >> "$GITHUB_STEP_SUMMARY"
+
+          for f in \
+            MyVideo.yml \
+            MyVideo_report.json \
+            MyVideo_error_report.json \
+            MyVideo_domain_health.json \
+            MyVideo_domain_health_report.json
+          do
+            if [ -s "$f" ]; then
+              echo "- $f: OK" >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "- $f: MISSING" >> "$GITHUB_STEP_SUMMARY"
+            fi
+          done
 
       # 8. 采集失败时让主任务最终失败
       - name: Fail workflow if collection failed
