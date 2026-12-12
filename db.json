@@ -239,6 +239,12 @@
       "name": "大X子资源",
       "api": "https://apidanaizi.com/api.php/provide/vod/",
       "active": true
+    },
+    {
+      "key": "JKUN",
+      "name": "JKUN资源",
+      "api": "https://jkunzyapi.com/api.php/provide/vod",
+      "active": true
     }
   ]
 }
