@@ -1,6 +1,6 @@
 {
   "version": "2.2",
-  "generated_at": "2026-12-12 07:17:51 UTC",
+  "generated_at": "2026-12-12 07:40:38 UTC",
   "statistics": {
     "configured_sites": 40,
     "active_sites": 40,
@@ -13,14 +13,14 @@
     "vod_records": 14200,
     "discovered_domains": 488,
     "discovered_keywords": 183,
-    "historical_rules": 857,
-    "health_checked_domains": 815,
+    "historical_rules": 864,
+    "health_checked_domains": 819,
     "health_suspected_stale": 1,
     "new_domain_rules": 356,
     "new_exact_rules": 1,
     "new_suffix_rules": 184,
     "new_keyword_rules": 171,
-    "final_rules": 863,
+    "final_rules": 864,
     "auto_deleted_rules": 0,
     "auto_restored_rules": 0,
     "health_dns_anomaly_guard": false
@@ -310,11 +310,11 @@
     ],
     [
       "play.dyttzyv.com",
-      253
+      255
     ],
     [
       "dyttzyv.com",
-      253
+      255
     ],
     [
       "s3.bfllvip.com",
@@ -334,11 +334,11 @@
     ],
     [
       "svip.dyttplay1.com",
-      211
+      210
     ],
     [
       "dyttplay1.com",
-      211
+      210
     ],
     [
       "vod.ffzy-bofang.com",
@@ -381,20 +381,20 @@
       190
     ],
     [
-      "v14.zuidazym3u8.com",
-      185
-    ],
-    [
-      "v13.zuidazym3u8.com",
-      184
-    ],
-    [
       "v13.rstuuv.com",
       180
     ],
     [
       "v14.rstuuv.com",
       179
+    ],
+    [
+      "v13.zuidazym3u8.com",
+      178
+    ],
+    [
+      "v14.zuidazym3u8.com",
+      177
     ],
     [
       "cdn.yzzy31-play.com",
@@ -552,7 +552,7 @@
     ],
     [
       "dyttzyv",
-      253
+      255
     ],
     [
       "lzv34",
@@ -568,7 +568,7 @@
     ],
     [
       "dyttplay1",
-      211
+      210
     ],
     [
       "ffzy-bofang",
@@ -612,18 +612,18 @@
     ],
     [
       "fengbao14",
-      155
+      156
     ],
     [
       "play-cdn2",
       153
     ],
     [
-      "dytt-kan",
-      151
+      "lzcdn27",
+      150
     ],
     [
-      "lzcdn27",
+      "dytt-kan",
       150
     ],
     [
@@ -632,7 +632,7 @@
     ],
     [
       "ryiplay20",
-      119
+      128
     ],
     [
       "lzcdn31",
@@ -652,23 +652,19 @@
     ],
     [
       "ryiplay18",
-      91
+      85
     ],
     [
       "ryiplay21",
-      79
+      77
     ],
     [
       "dytt-cinema",
-      74
+      76
     ],
     [
       "dytt-cine",
-      68
-    ],
-    [
-      "ryplay12",
-      66
+      70
     ],
     [
       "feifei-kan",
@@ -679,12 +675,12 @@
       64
     ],
     [
-      "ryplay14",
-      60
+      "ryplay16",
+      62
     ],
     [
-      "ryplay16",
-      60
+      "ryplay12",
+      62
     ],
     [
       "bdzybf11",
@@ -695,16 +691,20 @@
       57
     ],
     [
+      "ryplay14",
+      57
+    ],
+    [
+      "dytt-hot",
+      54
+    ],
+    [
       "ffzy-online5",
       53
     ],
     [
       "tyyszywvod1",
       53
-    ],
-    [
-      "dytt-hot",
-      52
     ],
     [
       "yzzy32-play",
@@ -731,12 +731,12 @@
       43
     ],
     [
-      "ryplay17",
+      "dytt-play",
       40
     ],
     [
-      "dytt-play",
-      40
+      "ryplay17",
+      39
     ],
     [
       "lzv22",
@@ -759,15 +759,7 @@
       34
     ],
     [
-      "ryplay10",
-      33
-    ],
-    [
       "playback-speed",
-      33
-    ],
-    [
-      "yyzy-play",
       33
     ],
     [
@@ -779,7 +771,15 @@
       33
     ],
     [
+      "yyzy-play",
+      33
+    ],
+    [
       "modujx16",
+      32
+    ],
+    [
+      "ryplay10",
       32
     ],
     [
@@ -815,10 +815,6 @@
       25
     ],
     [
-      "ryplay11",
-      25
-    ],
-    [
       "high20-playback",
       25
     ],
@@ -832,6 +828,10 @@
     ],
     [
       "modujx14",
+      24
+    ],
+    [
+      "ryplay11",
       24
     ]
   ],
@@ -1120,7 +1120,7 @@
           "exception": "JSONDecodeError",
           "error": "Expecting value: line 1 column 1 (char 0)",
           "error_type": "html_instead_of_json",
-          "response_preview": "<!-- 185469756918 -->\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <meta name=\"robots\" content=\"noindex,noarchive,nofollow\">\n    <style>\n        body { font-family: system-ui, sans-serif; margin: 0; padding: 24px; }\n        .hidden { display: none !important; }\n        .card { max-width: 720px; margin: 0 auto; padding: 18px; border: 1px solid #ddd; border-radius: 12px; }\n        .muted { opacity: .",
+          "response_preview": "<!-- 238278542375 -->\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <meta name=\"robots\" content=\"noindex,noarchive,nofollow\">\n    <style>\n        body { font-family: system-ui, sans-serif; margin: 0; padding: 24px; }\n        .hidden { display: none !important; }\n        .card { max-width: 720px; margin: 0 auto; padding: 18px; border: 1px solid #ddd; border-radius: 12px; }\n        .muted { opacity: .",
           "retry_limit": 2,
           "original_host": "collect.wolongzyw.com",
           "final_host": "collect.wolongzyw.com",
@@ -3304,7 +3304,7 @@
           "http_status": null,
           "final_url": null,
           "exception": "ConnectTimeout",
-          "error": "HTTPSConnectionPool(host='suapi.cc', port=443): Max retries exceeded with url: /api.php/provide/vod?ac=detail&pg=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='suapi.cc', port=443) at 0x777c38173020>, 'Connection to suapi.cc timed out. (connect timeout=8)'))",
+          "error": "HTTPSConnectionPool(host='suapi.cc', port=443): Max retries exceeded with url: /api.php/provide/vod?ac=detail&pg=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='suapi.cc', port=443) at 0x707bab38f380>, 'Connection to suapi.cc timed out. (connect timeout=8)'))",
           "error_type": "connection_timeout",
           "response_preview": "",
           "retry_limit": 2,
@@ -3348,7 +3348,7 @@
           "exception": null,
           "error": "HTTP 状态码为 404",
           "error_type": "http_404_not_found",
-          "response_preview": "<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx</center>\r\n<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML=\"window.__CF$cv$params={r:'a68aeee60a15ffae',t:'MTc5NzA1OTY3Nw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challe",
+          "response_preview": "<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx</center>\r\n<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML=\"window.__CF$cv$params={r:'a68b0ffcfad89007',t:'MTc5NzA2MTAzMg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challe",
           "retry_limit": 2,
           "original_host": "yzzy.tv",
           "final_host": "yzzy.tv",
