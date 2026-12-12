@@ -1,3 +1,4 @@
+```yaml
 name: Update MyVideo Rules (v2.2)
 
 on:
@@ -17,15 +18,22 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # ========================================================
+  # MyVideo 主任务
+  # ========================================================
   update:
+    name: Collect and Update MyVideo Rules
     runs-on: ubuntu-latest
     timeout-minutes: 45
+
     steps:
+      # 1. 拉取仓库
       - name: Checkout repository
         uses: actions/checkout@v5
         with:
           fetch-depth: 0
 
+      # 2. Python 环境
       - name: Set up Python
         uses: actions/setup-python@v6
         with:
@@ -33,90 +41,204 @@ jobs:
           cache: pip
           cache-dependency-path: requirements.txt
 
+      # 3. 安装依赖
       - name: Install dependencies
-        run: python -m pip install --upgrade pip && pip install -r requirements.txt
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
 
+      # 4. 执行采集
       - name: Run MyVideo v2.2
         id: run
-        continue-on-error: true
         run: |
           set +e
+
+          echo "开始运行 MyVideo v2.2..."
+
           python MyVideo.py
           code=$?
+
           echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+
+          echo "MyVideo exit code: $code"
+
           exit 0
 
+      # 5. 检查输出文件
       - name: Validate generated reports
         run: |
           set -euo pipefail
-          for f in MyVideo_report.json MyVideo_error_report.json MyVideo_domain_health.json MyVideo_domain_health_report.json; do
-            test -s "$f" || { echo "Missing or empty output: $f"; exit 1; }
-            python -m json.tool "$f" >/dev/null
+
+          echo "检查 MyVideo 输出文件..."
+
+          files=(
+            "MyVideo_report.json"
+            "MyVideo_error_report.json"
+            "MyVideo_domain_health.json"
+            "MyVideo_domain_health_report.json"
+          )
+
+          for f in "${files[@]}"; do
+            if [ ! -s "$f" ]; then
+              echo "::error::文件不存在或为空：$f"
+              exit 1
+            fi
+
+            python -m json.tool "$f" > /dev/null
+
+            echo "JSON 验证通过：$f"
           done
-          if [ -f MyVideo.yml ]; then
-            grep -q '^payload:$' MyVideo.yml
+
+          # 规则文件必须存在且有效
+          if [ ! -s MyVideo.yml ]; then
+            echo "::error::MyVideo.yml 不存在或为空"
+            exit 1
           fi
 
+          python - <<'PY'
+          from pathlib import Path
+          import re
+
+          path = Path("MyVideo.yml")
+          content = path.read_text(encoding="utf-8-sig")
+
+          if not re.search(r"(?m)^payload:\s*$", content):
+              raise SystemExit("MyVideo.yml 缺少 payload: 节点")
+
+          allowed = {"DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD"}
+          count = 0
+
+          for line_no, line in enumerate(content.splitlines(), 1):
+              stripped = line.strip()
+
+              if not stripped or stripped.startswith("#") or stripped == "payload:":
+                  continue
+
+              if not stripped.startswith("- "):
+                  raise SystemExit(f"第 {line_no} 行格式异常：{line}")
+
+              rule = stripped[2:].split(",", 1)[0]
+
+              if rule not in allowed:
+                  raise SystemExit(f"第 {line_no} 行规则类型异常：{rule}")
+
+              count += 1
+
+          if count == 0:
+              raise SystemExit("MyVideo.yml 没有任何规则")
+
+          print(f"MyVideo.yml 验证通过，共 {count} 条规则")
+          PY
+
+      # 6. 安全提交
       - name: Commit reports and rules safely
         env:
           BRANCH_NAME: ${{ github.ref_name }}
         run: |
           set -euo pipefail
+
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          for f in MyVideo.yml MyVideo_report.json MyVideo_error_report.json MyVideo_domain_health.json MyVideo_domain_health_report.json; do
-            if [ -f "$f" ]; then git add -- "$f"; fi
+          files=(
+            "MyVideo.yml"
+            "MyVideo_report.json"
+            "MyVideo_error_report.json"
+            "MyVideo_domain_health.json"
+            "MyVideo_domain_health_report.json"
+          )
+
+          for f in "${files[@]}"; do
+            if [ -f "$f" ]; then
+              git add -- "$f"
+            fi
           done
 
           if git diff --cached --quiet; then
-            echo "No changes to commit."
+            echo "没有文件变化，无需提交。"
             exit 0
           fi
 
           git commit -m "🤖 chore: MyVideo v2.2 rules and diagnostics"
 
           branch="${BRANCH_NAME:-main}"
+
           for attempt in 1 2 3; do
+            echo "推送尝试：$attempt"
+
             git fetch origin "$branch"
+
             if ! git rebase "origin/$branch"; then
               git rebase --abort || true
-              echo "Rebase conflict; refusing to force-push."
+
+              echo "::error::Rebase 冲突，停止推送，拒绝强制覆盖。"
               exit 1
             fi
+
             if git push origin "HEAD:$branch"; then
+              echo "推送成功。"
               exit 0
             fi
-            echo "Push attempt $attempt failed; retrying..."
+
+            echo "推送失败，准备重试..."
             sleep $((attempt * 2))
           done
-          echo "Push failed after 3 attempts."
+
+          echo "::error::连续 3 次推送失败。"
           exit 1
 
+      # 7. 运行摘要
       - name: Job summary
         if: always()
+        env:
+          COLLECTOR_EXIT_CODE: ${{ steps.run.outputs.exit_code }}
         run: |
           {
-            echo '## MyVideo v2.2'
-            echo "- Collector exit code: ${{ steps.run.outputs.exit_code }}"
-            echo '- Historical rules are never auto-deleted.'
-            echo '- Domain health checks use DNS and TCP 443/80 only; no HTTP requests.'
-            echo '- Diagnostics and health streak state are committed when generated.'
+            echo "## MyVideo v2.2"
+            echo ""
+            echo "- Collector exit code: ${COLLECTOR_EXIT_CODE:-未执行}"
+            echo "- 历史规则：只增不减，不自动删除"
+            echo "- API 失败：生成诊断报告"
+            echo "- 域名健康检测：DNS + TCP 443/80"
+            echo "- DNS 连续失败：跨独立运行累计"
+            echo "- 推送策略：fetch + rebase + retry"
+            echo "- 禁止 force push"
+            echo ""
+            echo "### 输出文件"
+            for f in \
+              MyVideo.yml \
+              MyVideo_report.json \
+              MyVideo_error_report.json \
+              MyVideo_domain_health.json \
+              MyVideo_domain_health_report.json
+            do
+              if [ -s "$f" ]; then
+                echo "- ✅ $f"
+              else
+                echo "- ❌ $f"
+              fi
+            done
           } >> "$GITHUB_STEP_SUMMARY"
 
+      # 8. 采集失败时让主任务最终失败
       - name: Fail workflow if collection failed
         if: steps.run.outputs.exit_code != '0'
-        run: exit 1
-
+        run: |
+          echo "::error::MyVideo 采集失败，请检查错误报告。"
+          exit 1
 
   # ========================================================
   # 自动清理历史 Actions 运行记录
   # ========================================================
   cleanup:
-    name: Cleanup Old Workflow Runs
+    name: Cleanup Old MyVideo Workflow Runs
+
     runs-on: ubuntu-latest
-    needs: build
+
+    # 主任务成功或失败后都执行
+    needs: update
     if: always()
+
     timeout-minutes: 10
 
     permissions:
@@ -124,23 +246,27 @@ jobs:
       contents: read
 
     steps:
-      - name: Delete old runs
+      - name: Delete old MyVideo runs
         env:
           GH_TOKEN: ${{ github.token }}
           REPOSITORY: ${{ github.repository }}
+          CURRENT_RUN: ${{ github.run_id }}
         run: |
-          set -e
+          set -euo pipefail
 
-          echo "检查历史 Actions 运行记录..."
+          echo "检查 MyVideo 历史运行记录..."
 
+          # 只查询 update.yml，不影响其他工作流
           run_ids=$(gh run list \
             --repo "$REPOSITORY" \
-            --limit 50 \
+            --workflow update.yml \
+            --limit 100 \
             --json databaseId \
-            --jq '.[5:] | .[].databaseId')
+            --jq --arg current "$CURRENT_RUN" \
+              '[.[] | select((.databaseId | tostring) != $current)][5:] | .[].databaseId')
 
           if [ -z "$run_ids" ]; then
-            echo "最近 5 条记录保留，无需清理。"
+            echo "最近 5 条运行记录保留，无需清理。"
             exit 0
           fi
 
@@ -155,4 +281,5 @@ jobs:
               }
           done
 
-          echo "历史记录清理完成。"
+          echo "MyVideo 历史记录清理完成。"
+```
