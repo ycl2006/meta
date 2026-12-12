@@ -474,10 +474,10 @@ payload:
   - DOMAIN-SUFFIX,cdnlz14.com
   - DOMAIN-SUFFIX,cdnlz18.com
   - DOMAIN-SUFFIX,cdnlz21.com
+  - DOMAIN-SUFFIX,cdnlz22.com
   - DOMAIN-SUFFIX,cdnlz28.com
   - DOMAIN-SUFFIX,cdnlz29.com
   - DOMAIN-SUFFIX,cdnlz3.com
-  - DOMAIN-SUFFIX,cdnlz4.com
   - DOMAIN-SUFFIX,cdnlz7.com
   - DOMAIN-SUFFIX,cdnlz9.com
   - DOMAIN-SUFFIX,ddbbffcdn.com
@@ -626,7 +626,6 @@ payload:
   - DOMAIN-SUFFIX,rstuuv.com
   - DOMAIN-SUFFIX,ry-pic.com
   - DOMAIN-SUFFIX,ryiplay18.com
-  - DOMAIN-SUFFIX,ryiplay19.com
   - DOMAIN-SUFFIX,ryiplay20.com
   - DOMAIN-SUFFIX,ryiplay21.com
   - DOMAIN-SUFFIX,ryplay10.com
@@ -669,9 +668,11 @@ payload:
   - DOMAIN-SUFFIX,yzzy31-play.com
   - DOMAIN-SUFFIX,yzzy32-play.com
   - DOMAIN-SUFFIX,yzzy33-play.vip
+  - DOMAIN-SUFFIX,yzzy34-play.com
   - DOMAIN-SUFFIX,yzzy37-play.vip
   - DOMAIN-SUFFIX,yzzy5-play.com
   - DOMAIN-SUFFIX,yzzyhd-play.com
+  - DOMAIN-SUFFIX,yzzyssvip-36.com
   - DOMAIN-SUFFIX,yzzyvip-29.com
   - DOMAIN-SUFFIX,yzzyvip-35.com
   - DOMAIN-SUFFIX,zuidazym3u8.com

@@ -1937,6 +1937,32 @@
       "reason": "dns_failed_5_independent_runs",
       "dns_fail_streak": 9,
       "last_run_id": "48999880209"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-12 23:59:15 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "cdnlz4.com",
+        []
+      ],
+      "removed_at": "2026-12-12 23:59:15 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 10,
+      "last_run_id": "49042015578"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-12 23:59:15 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "ryiplay19.com",
+        []
+      ],
+      "removed_at": "2026-12-12 23:59:15 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 10,
+      "last_run_id": "49042015578"
     }
   ]
 }
