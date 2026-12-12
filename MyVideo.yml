@@ -543,6 +543,7 @@ payload:
   - DOMAIN-SUFFIX,kczybf.com
   - DOMAIN-SUFFIX,kuaichezym3u8.com
   - DOMAIN-SUFFIX,kuktxu.com
+  - DOMAIN-SUFFIX,lajiao2026.com
   - DOMAIN-SUFFIX,lbapi9.com
   - DOMAIN-SUFFIX,lbpl26.com
   - DOMAIN-SUFFIX,lbsl2026.com
@@ -650,7 +651,9 @@ payload:
   - DOMAIN-SUFFIX,viptulz.com
   - DOMAIN-SUFFIX,voddadaizi7.com
   - DOMAIN-SUFFIX,vvvip-plays33.cc
+  - DOMAIN-SUFFIX,weimizy.com
   - DOMAIN-SUFFIX,wolongzyw.com
+  - DOMAIN-SUFFIX,wsyzym3u8.com
   - DOMAIN-SUFFIX,xinlangtupian.com
   - DOMAIN-SUFFIX,xluuss.com
   - DOMAIN-SUFFIX,yaaabc.com
@@ -754,6 +757,7 @@ payload:
   - DOMAIN-KEYWORD,kczybf
   - DOMAIN-KEYWORD,kuaichezym3u8
   - DOMAIN-KEYWORD,kuktxu
+  - DOMAIN-KEYWORD,lajiao2026
   - DOMAIN-KEYWORD,lbpl26
   - DOMAIN-KEYWORD,lbsl2026
   - DOMAIN-KEYWORD,lfthirtytwo
@@ -838,6 +842,8 @@ payload:
   - DOMAIN-KEYWORD,v155p
   - DOMAIN-KEYWORD,voddadaizi7
   - DOMAIN-KEYWORD,vvvip-plays33
+  - DOMAIN-KEYWORD,weimizy
+  - DOMAIN-KEYWORD,wsyzym3u8
   - DOMAIN-KEYWORD,xluuss
   - DOMAIN-KEYWORD,yaaabc
   - DOMAIN-KEYWORD,yyzy-play
