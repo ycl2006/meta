@@ -1,3 +1,4 @@
+```yaml
 name: Update MyVideo Rules (v2.2)
 
 on:
@@ -17,6 +18,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+
   # ========================================================
   # MyVideo 主任务
   # ========================================================
@@ -43,6 +45,7 @@ jobs:
       # 3. 安装依赖
       - name: Install dependencies
         run: |
+          set -euo pipefail
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt
 
@@ -58,7 +61,6 @@ jobs:
           code=$?
 
           echo "exit_code=$code" >> "$GITHUB_OUTPUT"
-
           echo "MyVideo exit code: $code"
 
           exit 0
@@ -84,11 +86,9 @@ jobs:
             fi
 
             python -m json.tool "$f" > /dev/null
-
             echo "JSON 验证通过：$f"
           done
 
-          # 规则文件必须存在且有效
           if [ ! -s MyVideo.yml ]; then
             echo "::error::MyVideo.yml 不存在或为空"
             exit 1
@@ -169,7 +169,6 @@ jobs:
 
             if ! git rebase "origin/$branch"; then
               git rebase --abort || true
-
               echo "::error::Rebase 冲突，停止推送，拒绝强制覆盖。"
               exit 1
             fi
@@ -204,6 +203,7 @@ jobs:
             echo "- 禁止 force push"
             echo ""
             echo "### 输出文件"
+
             for f in \
               MyVideo.yml \
               MyVideo_report.json \
@@ -226,7 +226,6 @@ jobs:
           echo "::error::MyVideo 采集失败，请检查错误报告。"
           exit 1
 
-  ```yaml
   # ========================================================
   # 自动清理历史 Actions 运行记录
   # ========================================================
