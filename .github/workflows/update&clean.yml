@@ -275,4 +275,3 @@ jobs:
           done <<< "$run_ids"
 
           echo "MyVideo 历史记录清理完成。"
-```
