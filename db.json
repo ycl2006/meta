@@ -1,4 +1,4 @@
-
+{
   "sites": [
     {
       "key": "duoduo",
@@ -163,9 +163,9 @@
       "active": true
     },
     {
-      "key": "aosika",
-      "name": "奥斯卡资源",
-      "api": "https://aosikazy.com/api.php/provide/vod/",
+      "key": "weimi11",
+      "name": "维密资源站",
+      "api": "https://api.weimi11.xyz/api.php/provide/vod/",
       "active": true
     },
     {
