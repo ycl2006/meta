@@ -1963,6 +1963,58 @@
       "reason": "dns_failed_5_independent_runs",
       "dns_fail_streak": 10,
       "last_run_id": "49042015578"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-13 06:49:54 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "cdnlz11.com",
+        []
+      ],
+      "removed_at": "2026-12-13 06:49:54 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 11,
+      "last_run_id": "49077617832"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-13 06:49:54 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "cdnlz12.com",
+        []
+      ],
+      "removed_at": "2026-12-13 06:49:54 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 11,
+      "last_run_id": "49077617832"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-13 06:49:54 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "cdnlz29.com",
+        []
+      ],
+      "removed_at": "2026-12-13 06:49:54 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 11,
+      "last_run_id": "49077617832"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-13 06:49:54 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "pptvoss.com",
+        []
+      ],
+      "removed_at": "2026-12-13 06:49:54 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 11,
+      "last_run_id": "49077617832"
     }
   ]
 }
