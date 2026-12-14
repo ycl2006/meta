@@ -455,8 +455,6 @@ payload:
   - DOMAIN-SUFFIX,a0887.icu
   - DOMAIN-SUFFIX,baofeng12.com
   - DOMAIN-SUFFIX,baofeng9.com
-  - DOMAIN-SUFFIX,bdzybf11.com
-  - DOMAIN-SUFFIX,bdzybf22.com
   - DOMAIN-SUFFIX,bfbfhao.com
   - DOMAIN-SUFFIX,bfeng10.com
   - DOMAIN-SUFFIX,bfeng11.com
@@ -469,6 +467,7 @@ payload:
   - DOMAIN-SUFFIX,bvvvvvvv7f.com
   - DOMAIN-SUFFIX,bvvvvvvvvv1f.com
   - DOMAIN-SUFFIX,bxgbnet.com
+  - DOMAIN-SUFFIX,cdnlz12.com
   - DOMAIN-SUFFIX,cdnlz13.com
   - DOMAIN-SUFFIX,cdnlz14.com
   - DOMAIN-SUFFIX,cdnlz18.com
