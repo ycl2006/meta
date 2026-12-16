@@ -2262,6 +2262,45 @@
       "reason": "dns_failed_5_independent_runs",
       "dns_fail_streak": 15,
       "last_run_id": "49710745241"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-16 18:54:13 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "feifei-play.com",
+        []
+      ],
+      "removed_at": "2026-12-16 18:54:13 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 16,
+      "last_run_id": "49875043648"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-16 18:54:13 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "ffzy-online4.com",
+        []
+      ],
+      "removed_at": "2026-12-16 18:54:13 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 16,
+      "last_run_id": "49875043648"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-16 18:54:13 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "lzcdn26.com",
+        []
+      ],
+      "removed_at": "2026-12-16 18:54:13 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 16,
+      "last_run_id": "49875043648"
     }
   ]
 }
