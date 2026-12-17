@@ -2444,6 +2444,19 @@
       "reason": "dns_failed_5_independent_runs",
       "dns_fail_streak": 18,
       "last_run_id": "50081677273"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-17 20:36:01 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "cctvoss.com",
+        []
+      ],
+      "removed_at": "2026-12-17 20:36:01 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 5,
+      "last_run_id": "50149194558"
     }
   ]
 }
