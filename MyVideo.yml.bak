@@ -281,7 +281,6 @@ payload:
   - DOMAIN,v3.longshengtea.com
   - DOMAIN,v3.ppqrrs.com
   - DOMAIN,v3.qqqrst.com
-  - DOMAIN,v3.qqqrst.comyyv3
   - DOMAIN,v3.qsstvw.com
   - DOMAIN,v3.rstu6.com
   - DOMAIN,v3.yaaabc.com
@@ -477,10 +476,8 @@ payload:
   - DOMAIN-SUFFIX,cdnlz14.com
   - DOMAIN-SUFFIX,cdnlz18.com
   - DOMAIN-SUFFIX,cdnlz21.com
-  - DOMAIN-SUFFIX,cdnlz22.com
   - DOMAIN-SUFFIX,cdnlz28.com
   - DOMAIN-SUFFIX,cdnlz29.com
-  - DOMAIN-SUFFIX,cdnlz3.com
   - DOMAIN-SUFFIX,cdnlz4.com
   - DOMAIN-SUFFIX,cdnlz7.com
   - DOMAIN-SUFFIX,cdnlz9.com
@@ -497,7 +494,6 @@ payload:
   - DOMAIN-SUFFIX,dyttplay1.com
   - DOMAIN-SUFFIX,dyttzyv.com
   - DOMAIN-SUFFIX,feifei-kan.com
-  - DOMAIN-SUFFIX,feifei-video.com
   - DOMAIN-SUFFIX,fengbao12.com
   - DOMAIN-SUFFIX,fengbao13.com
   - DOMAIN-SUFFIX,fengbao14.com
@@ -506,7 +502,6 @@ payload:
   - DOMAIN-SUFFIX,fentvoss.com
   - DOMAIN-SUFFIX,ffzy-bofang.com
   - DOMAIN-SUFFIX,ffzy-online1.com
-  - DOMAIN-SUFFIX,ffzy-online2.com
   - DOMAIN-SUFFIX,ffzy-online3.com
   - DOMAIN-SUFFIX,ffzy-online5.com
   - DOMAIN-SUFFIX,ffzy-online6.com
@@ -528,7 +523,6 @@ payload:
   - DOMAIN-SUFFIX,hhuus.com
   - DOMAIN-SUFFIX,hhzyapi.com
   - DOMAIN-SUFFIX,high20-playback.com
-  - DOMAIN-SUFFIX,high21-playback.com
   - DOMAIN-SUFFIX,high23-playback.com
   - DOMAIN-SUFFIX,high24-playback.com
   - DOMAIN-SUFFIX,high25-playback.com
@@ -562,9 +556,7 @@ payload:
   - DOMAIN-SUFFIX,lz-cdn11.com
   - DOMAIN-SUFFIX,lz-cdn12.com
   - DOMAIN-SUFFIX,lz-cdn13.com
-  - DOMAIN-SUFFIX,lz-cdn14.com
   - DOMAIN-SUFFIX,lz-cdn5.com
-  - DOMAIN-SUFFIX,lz-cdn9.com
   - DOMAIN-SUFFIX,lzcdn10.com
   - DOMAIN-SUFFIX,lzcdn23.com
   - DOMAIN-SUFFIX,lzcdn27.com
@@ -612,6 +604,7 @@ payload:
   - DOMAIN-SUFFIX,playback-speed.com
   - DOMAIN-SUFFIX,power34play.vip
   - DOMAIN-SUFFIX,ppqrrs.com
+  - DOMAIN-SUFFIX,pptvoss.com
   - DOMAIN-SUFFIX,qpic.cn
   - DOMAIN-SUFFIX,qq.com
   - DOMAIN-SUFFIX,qqqrst.com
