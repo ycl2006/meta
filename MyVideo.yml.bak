@@ -497,7 +497,6 @@ payload:
   - DOMAIN-SUFFIX,dyttplay1.com
   - DOMAIN-SUFFIX,dyttzyv.com
   - DOMAIN-SUFFIX,feifei-kan.com
-  - DOMAIN-SUFFIX,feifei-play.com
   - DOMAIN-SUFFIX,feifei-video.com
   - DOMAIN-SUFFIX,fengbao12.com
   - DOMAIN-SUFFIX,fengbao13.com
@@ -509,7 +508,6 @@ payload:
   - DOMAIN-SUFFIX,ffzy-online1.com
   - DOMAIN-SUFFIX,ffzy-online2.com
   - DOMAIN-SUFFIX,ffzy-online3.com
-  - DOMAIN-SUFFIX,ffzy-online4.com
   - DOMAIN-SUFFIX,ffzy-online5.com
   - DOMAIN-SUFFIX,ffzy-online6.com
   - DOMAIN-SUFFIX,ffzy-play2.com
@@ -569,7 +567,6 @@ payload:
   - DOMAIN-SUFFIX,lz-cdn9.com
   - DOMAIN-SUFFIX,lzcdn10.com
   - DOMAIN-SUFFIX,lzcdn23.com
-  - DOMAIN-SUFFIX,lzcdn26.com
   - DOMAIN-SUFFIX,lzcdn27.com
   - DOMAIN-SUFFIX,lzcdn28.com
   - DOMAIN-SUFFIX,lzcdn31.com
@@ -663,6 +660,7 @@ payload:
   - DOMAIN-SUFFIX,youkuoss.com
   - DOMAIN-SUFFIX,yyzy-play.vip
   - DOMAIN-SUFFIX,yzzy-online.com
+  - DOMAIN-SUFFIX,yzzy-play22.online
   - DOMAIN-SUFFIX,yzzy27-play.com
   - DOMAIN-SUFFIX,yzzy28-play.com
   - DOMAIN-SUFFIX,yzzy30-play.com
@@ -701,6 +699,7 @@ payload:
   - DOMAIN-KEYWORD,cdnlz14
   - DOMAIN-KEYWORD,cdnlz18
   - DOMAIN-KEYWORD,cdnlz21
+  - DOMAIN-KEYWORD,cdnlz22
   - DOMAIN-KEYWORD,cdnlz28
   - DOMAIN-KEYWORD,cdnlz3
   - DOMAIN-KEYWORD,cdnlz30
@@ -856,6 +855,7 @@ payload:
   - DOMAIN-KEYWORD,yyzy-play
   - DOMAIN-KEYWORD,yzzy
   - DOMAIN-KEYWORD,yzzy-online
+  - DOMAIN-KEYWORD,yzzy-play22
   - DOMAIN-KEYWORD,yzzy27-play
   - DOMAIN-KEYWORD,yzzy28-play
   - DOMAIN-KEYWORD,yzzy30-play
