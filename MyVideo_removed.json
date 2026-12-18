@@ -2457,6 +2457,45 @@
       "reason": "dns_failed_5_independent_runs",
       "dns_fail_streak": 5,
       "last_run_id": "50149194558"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-18 04:39:30 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "ffzyread.com",
+        []
+      ],
+      "removed_at": "2026-12-18 04:39:30 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 5,
+      "last_run_id": "50224640010"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-18 04:39:30 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "yyzy-play.vip",
+        []
+      ],
+      "removed_at": "2026-12-18 04:39:30 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 20,
+      "last_run_id": "50224640010"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-18 04:39:30 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "yzzyvip-32.com",
+        []
+      ],
+      "removed_at": "2026-12-18 04:39:30 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 20,
+      "last_run_id": "50224640010"
     }
   ]
 }
