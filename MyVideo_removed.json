@@ -2496,6 +2496,279 @@
       "reason": "dns_failed_5_independent_runs",
       "dns_fail_streak": 20,
       "last_run_id": "50224640010"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-18 14:58:49 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "b8bf.com",
+        []
+      ],
+      "removed_at": "2026-12-18 14:58:49 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 21,
+      "last_run_id": "50318785198"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-18 14:58:49 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "cdnlz11.com",
+        []
+      ],
+      "removed_at": "2026-12-18 14:58:49 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 21,
+      "last_run_id": "50318785198"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-18 14:58:49 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "cdnlz12.com",
+        []
+      ],
+      "removed_at": "2026-12-18 14:58:49 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 21,
+      "last_run_id": "50318785198"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-18 14:58:49 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "cdnlz22.com",
+        []
+      ],
+      "removed_at": "2026-12-18 14:58:49 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 21,
+      "last_run_id": "50318785198"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-18 14:58:49 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "feifei-play.com",
+        []
+      ],
+      "removed_at": "2026-12-18 14:58:49 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 21,
+      "last_run_id": "50318785198"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-18 14:58:49 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "ffzy-online2.com",
+        []
+      ],
+      "removed_at": "2026-12-18 14:58:49 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 21,
+      "last_run_id": "50318785198"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-18 14:58:49 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "ffzy-play10.com",
+        []
+      ],
+      "removed_at": "2026-12-18 14:58:49 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 21,
+      "last_run_id": "50318785198"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-18 14:58:49 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "ffzy-play8.com",
+        []
+      ],
+      "removed_at": "2026-12-18 14:58:49 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 21,
+      "last_run_id": "50318785198"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-18 14:58:49 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "ijycnd.com",
+        []
+      ],
+      "removed_at": "2026-12-18 14:58:49 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 21,
+      "last_run_id": "50318785198"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-18 14:58:49 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "kuaichezym3u8.com",
+        []
+      ],
+      "removed_at": "2026-12-18 14:58:49 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 21,
+      "last_run_id": "50318785198"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-18 14:58:49 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "lzcdn28.com",
+        []
+      ],
+      "removed_at": "2026-12-18 14:58:49 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 21,
+      "last_run_id": "50318785198"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-18 14:58:49 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "lzfile26.com",
+        []
+      ],
+      "removed_at": "2026-12-18 14:58:49 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 21,
+      "last_run_id": "50318785198"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-18 14:58:49 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "play-cdn11.com",
+        []
+      ],
+      "removed_at": "2026-12-18 14:58:49 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 21,
+      "last_run_id": "50318785198"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-18 14:58:49 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "play-cdn3.com",
+        []
+      ],
+      "removed_at": "2026-12-18 14:58:49 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 21,
+      "last_run_id": "50318785198"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-18 14:58:49 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "power34play.vip",
+        []
+      ],
+      "removed_at": "2026-12-18 14:58:49 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 21,
+      "last_run_id": "50318785198"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-18 14:58:49 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "pptvoss.com",
+        []
+      ],
+      "removed_at": "2026-12-18 14:58:49 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 21,
+      "last_run_id": "50318785198"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-18 14:58:49 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "vvvip-plays33.cc",
+        []
+      ],
+      "removed_at": "2026-12-18 14:58:49 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 21,
+      "last_run_id": "50318785198"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-18 14:58:49 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "yaaabc.com",
+        []
+      ],
+      "removed_at": "2026-12-18 14:58:49 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 21,
+      "last_run_id": "50318785198"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-18 14:58:49 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "yzzy-online.com",
+        []
+      ],
+      "removed_at": "2026-12-18 14:58:49 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 21,
+      "last_run_id": "50318785198"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-18 14:58:49 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "yzzy38-play.vip",
+        []
+      ],
+      "removed_at": "2026-12-18 14:58:49 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 21,
+      "last_run_id": "50318785198"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-18 14:58:49 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "yzzyssvip-36.com",
+        []
+      ],
+      "removed_at": "2026-12-18 14:58:49 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 21,
+      "last_run_id": "50318785198"
     }
   ]
 }
