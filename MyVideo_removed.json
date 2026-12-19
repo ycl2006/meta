@@ -2795,6 +2795,45 @@
       "reason": "dns_failed_5_independent_runs",
       "dns_fail_streak": 22,
       "last_run_id": "50380952773"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-19 04:39:44 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "yzzy33-play.com",
+        []
+      ],
+      "removed_at": "2026-12-19 04:39:44 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 23,
+      "last_run_id": "50442702474"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-19 04:39:44 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "yzzy38-play.vip",
+        []
+      ],
+      "removed_at": "2026-12-19 04:39:44 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 23,
+      "last_run_id": "50442702474"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-19 04:39:44 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "yzzyssvip-36.com",
+        []
+      ],
+      "removed_at": "2026-12-19 04:39:44 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 23,
+      "last_run_id": "50442702474"
     }
   ]
 }
