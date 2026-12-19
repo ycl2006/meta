@@ -1,27 +1,27 @@
 {
   "version": "2.2",
-  "generated_at": "2026-12-19 04:40:03 UTC",
+  "generated_at": "2026-12-19 14:15:44 UTC",
   "statistics": {
     "configured_sites": 40,
     "active_sites": 40,
     "disabled_sites": 0,
     "total_sites": 40,
     "successful_sites": 35,
-    "partial_sites": 0,
+    "partial_sites": 2,
     "failed_sites": 5,
-    "successful_pages": 700,
-    "vod_records": 13800,
-    "discovered_domains": 499,
-    "discovered_keywords": 180,
-    "historical_rules": 866,
-    "health_checked_domains": 825,
+    "successful_pages": 677,
+    "vod_records": 13340,
+    "discovered_domains": 478,
+    "discovered_keywords": 181,
+    "historical_rules": 872,
+    "health_checked_domains": 826,
     "health_suspected_stale": 0,
-    "new_domain_rules": 345,
+    "new_domain_rules": 344,
     "new_exact_rules": 1,
-    "new_suffix_rules": 180,
-    "new_keyword_rules": 164,
-    "final_rules": 872,
-    "auto_deleted_rules": 3,
+    "new_suffix_rules": 181,
+    "new_keyword_rules": 162,
+    "final_rules": 873,
+    "auto_deleted_rules": 9,
     "auto_restored_rules": 0,
     "health_dns_anomaly_guard": false
   },
@@ -59,51 +59,43 @@
     ],
     [
       "ppqrrs.com",
-      672
+      579
     ],
     [
       "qqqrst.com",
-      628
+      564
     ],
     [
       "v15.qqqrst.com",
-      627
+      562
     ],
     [
       "hd.kuktxu.com",
-      533
+      524
     ],
     [
       "kuktxu.com",
-      533
-    ],
-    [
-      "lzv34.com",
-      504
+      524
     ],
     [
       "hn.bfvvs.com",
-      492
+      487
     ],
     [
       "bfvvs.com",
-      492
+      487
+    ],
+    [
+      "lzv34.com",
+      462
     ],
     [
       "2612.senlin2026.com",
-      402
+      436
     ],
     [
       "senlin2026.com",
-      402
-    ],
-    [
-      "v15.zuidazym3u8.com",
-      400
-    ],
-    [
-      "zuidazym3u8.com",
-      400
+      436
     ],
     [
       "b3.bdzybf22.com",
@@ -223,198 +215,174 @@
     ],
     [
       "2612.lbsl2026.com",
-      397
+      398
     ],
     [
       "lbsl2026.com",
-      397
+      398
     ],
     [
       "v9.ppqrrs.com",
-      304
-    ],
-    [
-      "v5.ppqrrs.com",
-      300
-    ],
-    [
-      "v4.ppqrrs.com",
-      295
-    ],
-    [
-      "v12.ppqrrs.com",
-      290
-    ],
-    [
-      "v3.ppqrrs.com",
-      290
-    ],
-    [
-      "v7.ppqrrs.com",
-      289
-    ],
-    [
-      "v8.ppqrrs.com",
-      288
-    ],
-    [
-      "v2.ppqrrs.com",
-      284
-    ],
-    [
-      "v10.ppqrrs.com",
-      284
-    ],
-    [
-      "v1.ppqrrs.com",
-      283
-    ],
-    [
-      "v6.ppqrrs.com",
-      281
-    ],
-    [
-      "s3.bfllvip.com",
-      280
-    ],
-    [
-      "bfllvip.com",
-      280
-    ],
-    [
-      "v11.ppqrrs.com",
-      275
+      274
     ],
     [
       "yzzy.play-cdn17.com",
-      273
+      266
     ],
     [
       "play-cdn17.com",
-      273
-    ],
-    [
-      "setup.ffzy-ting.com",
-      265
-    ],
-    [
-      "ffzy-ting.com",
-      265
+      266
     ],
     [
       "play.dyttzyv.com",
-      258
+      264
     ],
     [
       "dyttzyv.com",
-      258
+      264
     ],
     [
-      "v13.qqqrst.com",
-      255
+      "v12.ppqrrs.com",
+      263
     ],
     [
-      "v14.qqqrst.com",
-      254
+      "v5.ppqrrs.com",
+      261
+    ],
+    [
+      "v8.ppqrrs.com",
+      257
+    ],
+    [
+      "v10.ppqrrs.com",
+      256
+    ],
+    [
+      "v7.ppqrrs.com",
+      256
+    ],
+    [
+      "v3.ppqrrs.com",
+      253
+    ],
+    [
+      "v1.ppqrrs.com",
+      250
+    ],
+    [
+      "v2.ppqrrs.com",
+      250
+    ],
+    [
+      "bfllvip.com",
+      249
+    ],
+    [
+      "v4.ppqrrs.com",
+      249
+    ],
+    [
+      "s3.bfllvip.com",
+      248
+    ],
+    [
+      "v6.ppqrrs.com",
+      248
+    ],
+    [
+      "v11.ppqrrs.com",
+      240
     ],
     [
       "super.ffzy-online6.com",
-      246
+      237
     ],
     [
       "ffzy-online6.com",
-      246
+      237
     ],
     [
-      "yaaabc.com",
+      "v13.qqqrst.com",
       231
     ],
     [
-      "v15.yaaabc.com",
+      "v14.qqqrst.com",
       230
     ],
     [
-      "kuaichezym3u8.com",
-      229
+      "setup.ffzy-ting.com",
+      230
     ],
     [
-      "v15.kuaichezym3u8.com",
-      228
-    ],
-    [
-      "vod.ffzy-bofang.com",
-      189
-    ],
-    [
-      "ffzy-bofang.com",
-      189
+      "ffzy-ting.com",
+      230
     ],
     [
       "svip.dyttplay1.com",
-      187
+      189
     ],
     [
       "dyttplay1.com",
-      187
+      189
     ],
     [
-      "vip.ffzy-plays.com",
-      159
+      "vod.ffzy-bofang.com",
+      186
     ],
     [
-      "ffzy-plays.com",
-      159
+      "ffzy-bofang.com",
+      186
+    ],
+    [
+      "yaaabc.com",
+      167
+    ],
+    [
+      "v15.yaaabc.com",
+      165
     ],
     [
       "v13.wsyzym3u8.com",
-      159
+      165
     ],
     [
-      "v13.rstuuv.com",
+      "v14.wsyzym3u8.com",
+      162
+    ],
+    [
+      "v.fengbao15.com",
+      156
+    ],
+    [
+      "fengbao15.com",
+      156
+    ],
+    [
+      "vip.dytt-kan.com",
+      154
+    ],
+    [
+      "dytt-kan.com",
       154
     ],
     [
       "yzzy.play-cdn2.com",
-      153
+      154
     ],
     [
       "play-cdn2.com",
-      153
-    ],
-    [
-      "svip.yzzy33-play.vip",
-      153
-    ],
-    [
-      "yzzy33-play.vip",
-      153
-    ],
-    [
-      "v14.wsyzym3u8.com",
-      153
-    ],
-    [
-      "player.yzzyvip-35.com",
-      152
-    ],
-    [
-      "yzzyvip-35.com",
-      152
+      154
     ],
     [
       "v14.rstuuv.com",
+      154
+    ],
+    [
+      "v13.rstuuv.com",
       152
     ],
     [
-      "player.yzzy37-play.vip",
-      151
-    ],
-    [
-      "yzzy37-play.vip",
-      151
-    ],
-    [
-      "v13.zuidazym3u8.com",
+      "kuaichezym3u8.com",
       149
     ],
     [
@@ -426,12 +394,44 @@
       148
     ],
     [
-      "cdn.yzzy30-play.com",
+      "v15.kuaichezym3u8.com",
       147
     ],
     [
+      "svip.yzzy33-play.vip",
+      145
+    ],
+    [
+      "player.yzzy37-play.vip",
+      145
+    ],
+    [
+      "yzzy33-play.vip",
+      145
+    ],
+    [
+      "yzzy37-play.vip",
+      145
+    ],
+    [
+      "player.yzzyvip-35.com",
+      142
+    ],
+    [
+      "yzzyvip-35.com",
+      142
+    ],
+    [
+      "cdn.yzzy30-play.com",
+      140
+    ],
+    [
       "yzzy30-play.com",
-      147
+      140
+    ],
+    [
+      "vip.ffzy-plays.com",
+      133
     ]
   ],
   "top_keywords": [
@@ -441,27 +441,23 @@
     ],
     [
       "ppqrrs",
-      672
+      579
     ],
     [
       "qqqrst",
-      628
+      564
     ],
     [
       "kuktxu",
-      533
+      524
     ],
     [
       "bfvvs",
-      492
+      487
     ],
     [
       "senlin2026",
-      402
-    ],
-    [
-      "zuidazym3u8",
-      400
+      436
     ],
     [
       "bdzybf22",
@@ -537,266 +533,218 @@
     ],
     [
       "lbsl2026",
-      397
-    ],
-    [
-      "bfllvip",
-      280
+      398
     ],
     [
       "play-cdn17",
-      273
-    ],
-    [
-      "ffzy-ting",
-      265
+      266
     ],
     [
       "dyttzyv",
-      258
+      264
     ],
     [
-      "lzv34",
-      252
+      "bfllvip",
+      249
     ],
     [
       "ffzy-online6",
-      246
+      237
     ],
     [
-      "yaaabc",
+      "lzv34",
       231
     ],
     [
-      "kuaichezym3u8",
-      229
+      "ffzy-ting",
+      230
     ],
     [
       "lsbbf12",
       200
     ],
     [
-      "ffzy-bofang",
+      "dyttplay1",
       189
     ],
     [
-      "dyttplay1",
-      187
+      "ffzy-bofang",
+      186
     ],
     [
-      "ffzy-plays",
-      159
+      "yaaabc",
+      167
+    ],
+    [
+      "fengbao15",
+      156
+    ],
+    [
+      "dytt-kan",
+      154
     ],
     [
       "play-cdn2",
-      153
+      154
     ],
     [
-      "yzzy33-play",
-      153
-    ],
-    [
-      "yzzyvip-35",
-      152
-    ],
-    [
-      "yzzy37-play",
-      151
+      "kuaichezym3u8",
+      149
     ],
     [
       "lzcdn27",
       148
     ],
     [
-      "yzzy30-play",
-      147
-    ],
-    [
-      "dytt-kan",
+      "yzzy33-play",
       145
     ],
     [
+      "yzzy37-play",
+      145
+    ],
+    [
+      "yzzyvip-35",
+      142
+    ],
+    [
+      "yzzy30-play",
+      140
+    ],
+    [
+      "ffzy-plays",
+      133
+    ],
+    [
       "lfthirtytwo",
-      144
-    ],
-    [
-      "yzzy31-play",
-      132
-    ],
-    [
-      "lzcdn31",
-      131
-    ],
-    [
-      "fengbao15",
       124
     ],
     [
-      "lzv40",
-      113
+      "yzzy31-play",
+      122
     ],
     [
-      "cdnlz28",
-      104
+      "ryiplay20",
+      102
     ],
     [
-      "ryplay14",
+      "fengbao14",
       99
     ],
     [
       "ryiplay18",
-      98
+      93
+    ],
+    [
+      "cdnlz28",
+      91
+    ],
+    [
+      "lzv40",
+      91
+    ],
+    [
+      "lzcdn31",
+      90
+    ],
+    [
+      "ryplay14",
+      77
     ],
     [
       "ryiplay21",
-      83
-    ],
-    [
-      "ryiplay20",
-      81
-    ],
-    [
-      "ryplay12",
-      75
-    ],
-    [
-      "fengbao14",
-      73
+      76
     ],
     [
       "dytt-cinema",
-      73
+      71
     ],
     [
-      "dytt-cine",
-      69
+      "ryplay12",
+      71
     ],
     [
       "modujx11",
       68
     ],
     [
-      "feifei-kan",
-      65
+      "dytt-cine",
+      66
     ],
     [
-      "ffzy-online5",
-      55
+      "ryplay16",
+      54
     ],
     [
       "bdzybf11",
-      55
+      51
+    ],
+    [
+      "feifei-kan",
+      50
     ],
     [
       "tyyszywvod1",
-      49
-    ],
-    [
-      "dytt-hot",
-      49
-    ],
-    [
-      "ffzy-play5",
-      47
+      50
     ],
     [
       "tyyszywvod",
-      47
+      48
     ],
     [
-      "cdnlz21",
-      45
+      "dytt-hot",
+      47
     ],
     [
       "yzzy32-play",
       45
     ],
     [
-      "yzzyvip-29",
-      43
-    ],
-    [
       "yzzy28-play",
       43
     ],
     [
-      "ffzy-plays50",
+      "yzzyvip-29",
+      43
+    ],
+    [
+      "ffzy-online5",
       42
     ],
     [
       "yzzy27-play",
-      42
-    ],
-    [
-      "ryplay17",
-      39
-    ],
-    [
-      "ryplay16",
-      39
+      41
     ],
     [
       "dytt-play",
-      38
+      39
     ],
     [
-      "cdnlz18",
-      37
-    ],
-    [
-      "lzv22",
-      37
-    ],
-    [
-      "modujx16",
+      "ffzy-plays50",
       36
     ],
     [
-      "cdnlz13",
+      "ryplay17",
+      36
+    ],
+    [
+      "ffzy-play5",
       35
     ],
     [
-      "playback-speed",
+      "modujx16",
       35
     ],
     [
-      "cdnlz7",
-      34
-    ],
-    [
-      "high26-playback",
-      34
-    ],
-    [
-      "lzcdn23",
-      33
+      "lzv22",
+      32
     ],
     [
       "ryplay10",
-      33
+      31
     ],
     [
-      "high24-playback",
-      32
-    ],
-    [
-      "high25-playback",
-      32
-    ],
-    [
-      "lz-cdn11",
-      30
-    ],
-    [
-      "lz-cdn13",
-      30
-    ],
-    [
-      "lz-cdn12",
-      30
-    ],
-    [
-      "power34play",
+      "high26-playback",
       30
     ],
     [
@@ -804,36 +752,88 @@
       29
     ],
     [
-      "yzzyhd-play",
-      29
-    ],
-    [
-      "lz-cdn5",
-      28
-    ],
-    [
       "modujx15",
       28
     ],
     [
       "dytt-network",
-      28
+      27
     ],
     [
-      "yzzy-play22",
-      28
+      "playback-speed",
+      26
     ],
     [
-      "high20-playback",
-      28
+      "high25-playback",
+      26
+    ],
+    [
+      "high24-playback",
+      26
+    ],
+    [
+      "power34play",
+      26
+    ],
+    [
+      "fengbao13",
+      25
     ],
     [
       "modujx14",
-      26
+      25
+    ],
+    [
+      "yzzy-play22",
+      25
+    ],
+    [
+      "modujx12",
+      24
     ],
     [
       "ryplay11",
-      26
+      24
+    ],
+    [
+      "cdnlz21",
+      21
+    ],
+    [
+      "yzzyhd-play",
+      21
+    ],
+    [
+      "high20-playback",
+      21
+    ],
+    [
+      "zuidazym3u8",
+      20
+    ],
+    [
+      "high23-playback",
+      19
+    ],
+    [
+      "play-cdn19",
+      17
+    ],
+    [
+      "cdnlz9",
+      16
+    ],
+    [
+      "lz-cdn14",
+      16
+    ],
+    [
+      "cdnlz14",
+      16
+    ],
+    [
+      "ffzy-online3",
+      16
     ]
   ],
   "sites": [
@@ -842,7 +842,7 @@
       "status": "success",
       "pages": 20,
       "vod_records": 400,
-      "domains": 55,
+      "domains": 56,
       "errors": [],
       "page_details": [
         {
@@ -1121,7 +1121,7 @@
           "exception": "JSONDecodeError",
           "error": "Expecting value: line 1 column 1 (char 0)",
           "error_type": "html_instead_of_json",
-          "response_preview": "<!-- 312383259894 -->\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <meta name=\"robots\" content=\"noindex,noarchive,nofollow\">\n    <style>\n        body { font-family: system-ui, sans-serif; margin: 0; padding: 24px; }\n        .hidden { display: none !important; }\n        .card { max-width: 720px; margin: 0 auto; padding: 18px; border: 1px solid #ddd; border-radius: 12px; }\n        .muted { opacity: .",
+          "response_preview": "<!-- 509263327628 -->\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <meta name=\"robots\" content=\"noindex,noarchive,nofollow\">\n    <style>\n        body { font-family: system-ui, sans-serif; margin: 0; padding: 24px; }\n        .hidden { display: none !important; }\n        .card { max-width: 720px; margin: 0 auto; padding: 18px; border: 1px solid #ddd; border-radius: 12px; }\n        .muted { opacity: .",
           "retry_limit": 2,
           "original_host": "collect.wolongzyw.com",
           "final_host": "collect.wolongzyw.com",
@@ -1135,90 +1135,32 @@
     },
     {
       "name": "最大资源",
-      "status": "success",
-      "pages": 20,
-      "vod_records": 400,
+      "status": "partial",
+      "pages": 1,
+      "vod_records": 20,
       "domains": 16,
-      "errors": [],
+      "errors": [
+        {
+          "url": "https://api.zuidapi.com/api.php/provide/vod?ac=detail&pg=2",
+          "http_status": 522,
+          "final_url": "https://api.zuidapi.com/api.php/provide/vod?ac=detail&pg=2",
+          "exception": null,
+          "error": "HTTP 状态码为 522",
+          "error_type": "http_5xx_server_error",
+          "response_preview": "{\"type\":\"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-522/\",\"title\":\"Error 522: Connection timed out\",\"status\":522,\"detail\":\"Cloudflare could not establish a TCP connection to the origin server. The TCP handshake timed out, which may indicate the origin is overloaded, firewalling Cloudflare, or unreachable at the network level.\",\"instance\":\"a6c6e88cdd4f05ff\",\"error_code\":522,\"error_name\":\"connection_timeout\",\"error_category\":\"origin\",\"ra",
+          "retry_limit": 2,
+          "original_host": "api.zuidapi.com",
+          "final_host": "api.zuidapi.com",
+          "redirected": false,
+          "redirect_domain_changed": false,
+          "redirect_count": 0,
+          "site": "最大资源",
+          "page": 2
+        }
+      ],
       "page_details": [
         {
           "page": 1,
-          "records": 20
-        },
-        {
-          "page": 2,
-          "records": 20
-        },
-        {
-          "page": 3,
-          "records": 20
-        },
-        {
-          "page": 4,
-          "records": 20
-        },
-        {
-          "page": 5,
-          "records": 20
-        },
-        {
-          "page": 6,
-          "records": 20
-        },
-        {
-          "page": 7,
-          "records": 20
-        },
-        {
-          "page": 8,
-          "records": 20
-        },
-        {
-          "page": 9,
-          "records": 20
-        },
-        {
-          "page": 10,
-          "records": 20
-        },
-        {
-          "page": 11,
-          "records": 20
-        },
-        {
-          "page": 12,
-          "records": 20
-        },
-        {
-          "page": 13,
-          "records": 20
-        },
-        {
-          "page": 14,
-          "records": 20
-        },
-        {
-          "page": 15,
-          "records": 20
-        },
-        {
-          "page": 16,
-          "records": 20
-        },
-        {
-          "page": 17,
-          "records": 20
-        },
-        {
-          "page": 18,
-          "records": 20
-        },
-        {
-          "page": 19,
-          "records": 20
-        },
-        {
-          "page": 20,
           "records": 20
         }
       ]
@@ -1318,7 +1260,7 @@
       "status": "success",
       "pages": 20,
       "vod_records": 400,
-      "domains": 26,
+      "domains": 29,
       "errors": [],
       "page_details": [
         {
@@ -1948,7 +1890,7 @@
       "status": "success",
       "pages": 20,
       "vod_records": 400,
-      "domains": 28,
+      "domains": 26,
       "errors": [],
       "page_details": [
         {
@@ -2755,11 +2697,24 @@
     },
     {
       "name": "爱蛋资源",
-      "status": "success",
-      "pages": 20,
-      "vod_records": 400,
-      "domains": 313,
-      "errors": [],
+      "status": "partial",
+      "pages": 16,
+      "vod_records": 320,
+      "domains": 287,
+      "errors": [
+        {
+          "url": "https://lovedan.net/api.php/provide/vod?ac=detail&pg=17",
+          "http_status": null,
+          "final_url": null,
+          "exception": "ConnectionError",
+          "error": "HTTPSConnectionPool(host='lovedan.net', port=443): Max retries exceeded with url: /api.php/provide/vod?ac=detail&pg=17 (Caused by ReadTimeoutError(\"HTTPSConnectionPool(host='lovedan.net', port=443): Read timed out. (read timeout=20)\"))",
+          "error_type": "connection_timeout",
+          "response_preview": "",
+          "retry_limit": 2,
+          "site": "爱蛋资源",
+          "page": 17
+        }
+      ],
       "page_details": [
         {
           "page": 1,
@@ -2823,22 +2778,6 @@
         },
         {
           "page": 16,
-          "records": 20
-        },
-        {
-          "page": 17,
-          "records": 20
-        },
-        {
-          "page": 18,
-          "records": 20
-        },
-        {
-          "page": 19,
-          "records": 20
-        },
-        {
-          "page": 20,
           "records": 20
         }
       ]
@@ -3236,7 +3175,7 @@
           "http_status": null,
           "final_url": null,
           "exception": "ConnectTimeout",
-          "error": "HTTPSConnectionPool(host='suapi.cc', port=443): Max retries exceeded with url: /api.php/provide/vod?ac=detail&pg=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='suapi.cc', port=443) at 0x7f80641793a0>, 'Connection to suapi.cc timed out. (connect timeout=8)'))",
+          "error": "HTTPSConnectionPool(host='suapi.cc', port=443): Max retries exceeded with url: /api.php/provide/vod?ac=detail&pg=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='suapi.cc', port=443) at 0x7f031017aea0>, 'Connection to suapi.cc timed out. (connect timeout=8)'))",
           "error_type": "connection_timeout",
           "response_preview": "",
           "retry_limit": 2,
@@ -3280,7 +3219,7 @@
           "exception": null,
           "error": "HTTP 状态码为 404",
           "error_type": "http_404_not_found",
-          "response_preview": "<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx</center>\r\n<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML=\"window.__CF$cv$params={r:'a6c3b52fced83cdb',t:'MTc5NzY1NTAwMQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challe",
+          "response_preview": "<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx</center>\r\n<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML=\"window.__CF$cv$params={r:'a6c700809cee5810',t:'MTc5NzY4OTU0Mw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challe",
           "retry_limit": 2,
           "original_host": "yzzy.tv",
           "final_host": "yzzy.tv",
