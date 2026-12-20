@@ -512,7 +512,6 @@ payload:
   - DOMAIN-SUFFIX,ffzy1.tv
   - DOMAIN-SUFFIX,ffzy5.tv
   - DOMAIN-SUFFIX,ffzyread2.com
-  - DOMAIN-SUFFIX,fhv2026.com
   - DOMAIN-SUFFIX,gsuus.com
   - DOMAIN-SUFFIX,hhmage.com
   - DOMAIN-SUFFIX,hhuus.com
@@ -557,7 +556,6 @@ payload:
   - DOMAIN-SUFFIX,lz-cdn9.com
   - DOMAIN-SUFFIX,lzcdn10.com
   - DOMAIN-SUFFIX,lzcdn23.com
-  - DOMAIN-SUFFIX,lzcdn24.com
   - DOMAIN-SUFFIX,lzcdn26.com
   - DOMAIN-SUFFIX,lzcdn27.com
   - DOMAIN-SUFFIX,lzcdn31.com
@@ -598,7 +596,6 @@ payload:
   - DOMAIN-SUFFIX,play-cdn7.com
   - DOMAIN-SUFFIX,play-cdn8.com
   - DOMAIN-SUFFIX,play-cdn9.com
-  - DOMAIN-SUFFIX,play22-cdn.com
   - DOMAIN-SUFFIX,playback-speed.com
   - DOMAIN-SUFFIX,ppqrrs.com
   - DOMAIN-SUFFIX,qpic.cn

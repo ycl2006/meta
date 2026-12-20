@@ -469,12 +469,12 @@ payload:
   - DOMAIN-SUFFIX,bvvvvvvv7f.com
   - DOMAIN-SUFFIX,bvvvvvvvvv1f.com
   - DOMAIN-SUFFIX,bxgbnet.com
+  - DOMAIN-SUFFIX,cdnlz12.com
   - DOMAIN-SUFFIX,cdnlz13.com
   - DOMAIN-SUFFIX,cdnlz14.com
   - DOMAIN-SUFFIX,cdnlz18.com
   - DOMAIN-SUFFIX,cdnlz21.com
   - DOMAIN-SUFFIX,cdnlz28.com
-  - DOMAIN-SUFFIX,cdnlz3.com
   - DOMAIN-SUFFIX,cdnlz30.com
   - DOMAIN-SUFFIX,cdnlz7.com
   - DOMAIN-SUFFIX,cdnlz9.com
@@ -562,6 +562,7 @@ payload:
   - DOMAIN-SUFFIX,lzcdn27.com
   - DOMAIN-SUFFIX,lzcdn31.com
   - DOMAIN-SUFFIX,lzcdn33v1.com
+  - DOMAIN-SUFFIX,lzcdn46.com
   - DOMAIN-SUFFIX,lzcdnv35.com
   - DOMAIN-SUFFIX,lzcdnv8.com
   - DOMAIN-SUFFIX,lzdown26.com
@@ -763,6 +764,7 @@ payload:
   - DOMAIN-KEYWORD,lzcdn27
   - DOMAIN-KEYWORD,lzcdn28
   - DOMAIN-KEYWORD,lzcdn31
+  - DOMAIN-KEYWORD,lzcdn46
   - DOMAIN-KEYWORD,lzcdnv35
   - DOMAIN-KEYWORD,lzcdnv8
   - DOMAIN-KEYWORD,lzfile26

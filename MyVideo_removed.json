@@ -3263,6 +3263,45 @@
       "reason": "dns_failed_5_independent_runs",
       "dns_fail_streak": 27,
       "last_run_id": "50635413755"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-20 20:02:55 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "fhv2026.com",
+        []
+      ],
+      "removed_at": "2026-12-20 20:02:55 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 28,
+      "last_run_id": "50671938358"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-20 20:02:55 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "lzcdn24.com",
+        []
+      ],
+      "removed_at": "2026-12-20 20:02:55 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 28,
+      "last_run_id": "50671938358"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-20 20:02:55 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "play22-cdn.com",
+        []
+      ],
+      "removed_at": "2026-12-20 20:02:55 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 5,
+      "last_run_id": "50671938358"
     }
   ]
 }
