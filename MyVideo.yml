@@ -469,14 +469,13 @@ payload:
   - DOMAIN-SUFFIX,bvvvvvvv7f.com
   - DOMAIN-SUFFIX,bvvvvvvvvv1f.com
   - DOMAIN-SUFFIX,bxgbnet.com
-  - DOMAIN-SUFFIX,cdnlz11.com
   - DOMAIN-SUFFIX,cdnlz13.com
   - DOMAIN-SUFFIX,cdnlz14.com
   - DOMAIN-SUFFIX,cdnlz18.com
   - DOMAIN-SUFFIX,cdnlz21.com
   - DOMAIN-SUFFIX,cdnlz28.com
   - DOMAIN-SUFFIX,cdnlz3.com
-  - DOMAIN-SUFFIX,cdnlz4.com
+  - DOMAIN-SUFFIX,cdnlz30.com
   - DOMAIN-SUFFIX,cdnlz7.com
   - DOMAIN-SUFFIX,cdnlz9.com
   - DOMAIN-SUFFIX,ddbbffcdn.com
@@ -492,8 +491,6 @@ payload:
   - DOMAIN-SUFFIX,dyttplay1.com
   - DOMAIN-SUFFIX,dyttzyv.com
   - DOMAIN-SUFFIX,feifei-kan.com
-  - DOMAIN-SUFFIX,feifei-play.com
-  - DOMAIN-SUFFIX,feifei-video.com
   - DOMAIN-SUFFIX,fengbao12.com
   - DOMAIN-SUFFIX,fengbao13.com
   - DOMAIN-SUFFIX,fengbao14.com
@@ -502,16 +499,12 @@ payload:
   - DOMAIN-SUFFIX,fentvoss.com
   - DOMAIN-SUFFIX,ffzy-bofang.com
   - DOMAIN-SUFFIX,ffzy-online1.com
-  - DOMAIN-SUFFIX,ffzy-online2.com
   - DOMAIN-SUFFIX,ffzy-online3.com
-  - DOMAIN-SUFFIX,ffzy-online4.com
   - DOMAIN-SUFFIX,ffzy-online5.com
   - DOMAIN-SUFFIX,ffzy-online6.com
-  - DOMAIN-SUFFIX,ffzy-play10.com
   - DOMAIN-SUFFIX,ffzy-play2.com
   - DOMAIN-SUFFIX,ffzy-play5.com
   - DOMAIN-SUFFIX,ffzy-play6.com
-  - DOMAIN-SUFFIX,ffzy-play8.com
   - DOMAIN-SUFFIX,ffzy-play9.com
   - DOMAIN-SUFFIX,ffzy-plays.com
   - DOMAIN-SUFFIX,ffzy-plays50.com
@@ -534,7 +527,6 @@ payload:
   - DOMAIN-SUFFIX,huyaapi.com
   - DOMAIN-SUFFIX,huyajs.com
   - DOMAIN-SUFFIX,huyall.com
-  - DOMAIN-SUFFIX,ijycnd.com
   - DOMAIN-SUFFIX,ikisfyigdaisasdad.com
   - DOMAIN-SUFFIX,ikunzyapi.com
   - DOMAIN-SUFFIX,imgdb.cn
@@ -543,7 +535,6 @@ payload:
   - DOMAIN-SUFFIX,jszyapi.com
   - DOMAIN-SUFFIX,jyzyapi.com
   - DOMAIN-SUFFIX,kczybf.com
-  - DOMAIN-SUFFIX,kuaichezym3u8.com
   - DOMAIN-SUFFIX,kuktxu.com
   - DOMAIN-SUFFIX,lajiao2026.com
   - DOMAIN-SUFFIX,lbapi9.com
@@ -556,7 +547,6 @@ payload:
   - DOMAIN-SUFFIX,lsbbf2.com
   - DOMAIN-SUFFIX,lsbbf5.com
   - DOMAIN-SUFFIX,lz-cdn.com
-  - DOMAIN-SUFFIX,lz-cdn10.com
   - DOMAIN-SUFFIX,lz-cdn11.com
   - DOMAIN-SUFFIX,lz-cdn12.com
   - DOMAIN-SUFFIX,lz-cdn13.com
@@ -570,7 +560,6 @@ payload:
   - DOMAIN-SUFFIX,lzcdn24.com
   - DOMAIN-SUFFIX,lzcdn26.com
   - DOMAIN-SUFFIX,lzcdn27.com
-  - DOMAIN-SUFFIX,lzcdn28.com
   - DOMAIN-SUFFIX,lzcdn31.com
   - DOMAIN-SUFFIX,lzcdn33v1.com
   - DOMAIN-SUFFIX,lzcdnv35.com
@@ -578,11 +567,9 @@ payload:
   - DOMAIN-SUFFIX,lzdown26.com
   - DOMAIN-SUFFIX,lzdown27.com
   - DOMAIN-SUFFIX,lzdw25.com
-  - DOMAIN-SUFFIX,lzfile26.com
   - DOMAIN-SUFFIX,lzv22.com
   - DOMAIN-SUFFIX,lzv34.com
   - DOMAIN-SUFFIX,lzv40.com
-  - DOMAIN-SUFFIX,lzv41.com
   - DOMAIN-SUFFIX,maowushi.com
   - DOMAIN-SUFFIX,mdzyapi.com
   - DOMAIN-SUFFIX,modujx10.com
@@ -596,7 +583,6 @@ payload:
   - DOMAIN-SUFFIX,moduzy.com
   - DOMAIN-SUFFIX,moduzytuuu.com
   - DOMAIN-SUFFIX,play-cdn10.com
-  - DOMAIN-SUFFIX,play-cdn11.com
   - DOMAIN-SUFFIX,play-cdn12.com
   - DOMAIN-SUFFIX,play-cdn13.com
   - DOMAIN-SUFFIX,play-cdn14.com
@@ -606,8 +592,6 @@ payload:
   - DOMAIN-SUFFIX,play-cdn18.com
   - DOMAIN-SUFFIX,play-cdn19.com
   - DOMAIN-SUFFIX,play-cdn2.com
-  - DOMAIN-SUFFIX,play-cdn20.com
-  - DOMAIN-SUFFIX,play-cdn3.com
   - DOMAIN-SUFFIX,play-cdn4.com
   - DOMAIN-SUFFIX,play-cdn6.com
   - DOMAIN-SUFFIX,play-cdn7.com
@@ -615,9 +599,7 @@ payload:
   - DOMAIN-SUFFIX,play-cdn9.com
   - DOMAIN-SUFFIX,play22-cdn.com
   - DOMAIN-SUFFIX,playback-speed.com
-  - DOMAIN-SUFFIX,power34play.vip
   - DOMAIN-SUFFIX,ppqrrs.com
-  - DOMAIN-SUFFIX,pptvoss.com
   - DOMAIN-SUFFIX,qpic.cn
   - DOMAIN-SUFFIX,qq.com
   - DOMAIN-SUFFIX,qqqrst.com
@@ -655,13 +637,11 @@ payload:
   - DOMAIN-SUFFIX,v155p.com
   - DOMAIN-SUFFIX,viptulz.com
   - DOMAIN-SUFFIX,voddadaizi7.com
-  - DOMAIN-SUFFIX,vvvip-plays33.cc
   - DOMAIN-SUFFIX,weimizy.com
   - DOMAIN-SUFFIX,wolongzyw.com
   - DOMAIN-SUFFIX,wsyzym3u8.com
   - DOMAIN-SUFFIX,xinlangtupian.com
   - DOMAIN-SUFFIX,xluuss.com
-  - DOMAIN-SUFFIX,yaaabc.com
   - DOMAIN-SUFFIX,ykimg.com
   - DOMAIN-SUFFIX,youkuoss.com
   - DOMAIN-SUFFIX,yzzy-play22.online
@@ -672,10 +652,8 @@ payload:
   - DOMAIN-SUFFIX,yzzy32-play.com
   - DOMAIN-SUFFIX,yzzy33-play.vip
   - DOMAIN-SUFFIX,yzzy37-play.vip
-  - DOMAIN-SUFFIX,yzzy38-play.vip
   - DOMAIN-SUFFIX,yzzy5-play.com
   - DOMAIN-SUFFIX,yzzyhd-play.com
-  - DOMAIN-SUFFIX,yzzyssvip-36.com
   - DOMAIN-SUFFIX,yzzyvip-29.com
   - DOMAIN-SUFFIX,yzzyvip-35.com
   - DOMAIN-SUFFIX,zuidazym3u8.com
