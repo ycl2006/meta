@@ -3250,6 +3250,19 @@
       "reason": "dns_failed_5_independent_runs",
       "dns_fail_streak": 26,
       "last_run_id": "50578562410"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-20 14:21:20 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "cdnlz3.com",
+        []
+      ],
+      "removed_at": "2026-12-20 14:21:20 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 27,
+      "last_run_id": "50635413755"
     }
   ]
 }
