@@ -3302,6 +3302,32 @@
       "reason": "dns_failed_5_independent_runs",
       "dns_fail_streak": 5,
       "last_run_id": "50671938358"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-21 04:46:54 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "lz-cdn.com",
+        []
+      ],
+      "removed_at": "2026-12-21 04:46:54 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 29,
+      "last_run_id": "50728997397"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-21 04:46:54 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "lz-cdn6.com",
+        []
+      ],
+      "removed_at": "2026-12-21 04:46:54 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 29,
+      "last_run_id": "50728997397"
     }
   ]
 }
