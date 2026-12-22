@@ -3640,6 +3640,19 @@
       "reason": "dns_failed_5_independent_runs",
       "dns_fail_streak": 30,
       "last_run_id": "50860345928"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-22 06:07:28 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "rrcdnbf2.com",
+        []
+      ],
+      "removed_at": "2026-12-22 06:07:28 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 31,
+      "last_run_id": "50985132986"
     }
   ]
 }
