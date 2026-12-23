@@ -4121,6 +4121,19 @@
       "reason": "dns_failed_5_independent_runs",
       "dns_fail_streak": 34,
       "last_run_id": "51253947306"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-23 15:48:41 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "ryplay1.com",
+        []
+      ],
+      "removed_at": "2026-12-23 15:48:41 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 35,
+      "last_run_id": "51370611567"
     }
   ]
 }
