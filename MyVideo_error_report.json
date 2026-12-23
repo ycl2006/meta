@@ -1,7 +1,7 @@
 {
   "version": "2.2",
-  "generated_at": "2026-12-23 15:49:00 UTC",
-  "error_count": 7,
+  "generated_at": "2026-12-23 21:21:07 UTC",
+  "error_count": 6,
   "errors": [
     {
       "url": "https://collect.wolongzyw.com/api.php/provide/vod?ac=detail&pg=1",
@@ -10,7 +10,7 @@
       "exception": "JSONDecodeError",
       "error": "Expecting value: line 1 column 1 (char 0)",
       "error_type": "html_instead_of_json",
-      "response_preview": "<!-- 905985290846 -->\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <meta name=\"robots\" content=\"noindex,noarchive,nofollow\">\n    <style>\n        body { font-family: system-ui, sans-serif; margin: 0; padding: 24px; }\n        .hidden { display: none !important; }\n        .card { max-width: 720px; margin: 0 auto; padding: 18px; border: 1px solid #ddd; border-radius: 12px; }\n        .muted { opacity: .",
+      "response_preview": "<!-- 954760673293 -->\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <meta name=\"robots\" content=\"noindex,noarchive,nofollow\">\n    <style>\n        body { font-family: system-ui, sans-serif; margin: 0; padding: 24px; }\n        .hidden { display: none !important; }\n        .card { max-width: 720px; margin: 0 auto; padding: 18px; border: 1px solid #ddd; border-radius: 12px; }\n        .muted { opacity: .",
       "retry_limit": 2,
       "original_host": "collect.wolongzyw.com",
       "final_host": "collect.wolongzyw.com",
@@ -19,13 +19,6 @@
       "redirect_count": 0,
       "site": "卧龙资源",
       "page": 1
-    },
-    {
-      "site": "如意资源",
-      "page": 15,
-      "url": "https://cj.rycjapi.com/api.php/provide/vod?ac=detail&pg=15",
-      "error_type": "invalid_list_shape",
-      "error": "JSON 中 list 字段不是数组"
     },
     {
       "url": "https://api.weimi11.xyz/api.php/provide/vod/?ac=detail&pg=1",
@@ -44,7 +37,7 @@
       "http_status": null,
       "final_url": null,
       "exception": "ConnectTimeout",
-      "error": "HTTPSConnectionPool(host='suapi.cc', port=443): Max retries exceeded with url: /api.php/provide/vod?ac=detail&pg=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='suapi.cc', port=443) at 0x7f6d6720eb40>, 'Connection to suapi.cc timed out. (connect timeout=8)'))",
+      "error": "HTTPSConnectionPool(host='suapi.cc', port=443): Max retries exceeded with url: /api.php/provide/vod?ac=detail&pg=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='suapi.cc', port=443) at 0x7f28a11184d0>, 'Connection to suapi.cc timed out. (connect timeout=8)'))",
       "error_type": "connection_timeout",
       "response_preview": "",
       "retry_limit": 2,
@@ -70,7 +63,7 @@
       "exception": null,
       "error": "HTTP 状态码为 404",
       "error_type": "http_404_not_found",
-      "response_preview": "<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx</center>\r\n<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML=\"window.__CF$cv$params={r:'a6e87f2da85fa162',t:'MTc5ODA0MDc2Mg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challe",
+      "response_preview": "<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx</center>\r\n<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML=\"window.__CF$cv$params={r:'a6ea65429d8cf42f',t:'MTc5ODA2MDY3Mg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challe",
       "retry_limit": 2,
       "original_host": "yzzy.tv",
       "final_host": "yzzy.tv",
