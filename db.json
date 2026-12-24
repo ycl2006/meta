@@ -45,7 +45,7 @@
     {
       "key": "jisu",
       "name": "极速资源",
-      "api": "https://jszyapi.com/api.php/provide/vod",
+      "api": "https://jszyapicj.com/api.php/provide/vod",
       "active": true
     },
     {
@@ -69,7 +69,7 @@
     {
       "key": "sanliuling",
       "name": "360资源",
-      "api": "https://360zy.com/api.php/provide/vod",
+      "api": "https://360zyzz.com/api.php/provide/vod",
       "active": true
     },
     {
@@ -195,7 +195,7 @@
     {
       "key": "fhzy",
       "name": "番号资源",
-      "api": "https://fhapi9.com/api.php/provide/vod",
+      "api": "http://fhapi9.com/api.php/provide/vod",
       "active": true
     },
     {
@@ -213,7 +213,7 @@
     {
       "key": "senlin",
       "name": "森林资源",
-      "api": "https://slapibf.com/api.php/provide/vod/",
+      "api": "https://beiyong.slapibf.com/api.php/provide/vod/",
       "active": true
     },
     {
