@@ -4329,6 +4329,45 @@
       "reason": "dns_failed_5_independent_runs",
       "dns_fail_streak": 39,
       "last_run_id": "51614998193"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-24 21:19:14 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "lz-cdn14.com",
+        []
+      ],
+      "removed_at": "2026-12-24 21:19:14 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 40,
+      "last_run_id": "51666977248"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-24 21:19:14 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "lz-cdn16.com",
+        []
+      ],
+      "removed_at": "2026-12-24 21:19:14 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 40,
+      "last_run_id": "51666977248"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-24 21:19:14 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "yzzyvip-32.com",
+        []
+      ],
+      "removed_at": "2026-12-24 21:19:14 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 40,
+      "last_run_id": "51666977248"
     }
   ]
 }

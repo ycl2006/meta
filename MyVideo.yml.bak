@@ -453,9 +453,10 @@ payload:
   - DOMAIN-SUFFIX,1080tg.com
   - DOMAIN-SUFFIX,48.138
   - DOMAIN-SUFFIX,a0887.icu
-  - DOMAIN-SUFFIX,b8bf.com
   - DOMAIN-SUFFIX,baofeng12.com
   - DOMAIN-SUFFIX,baofeng9.com
+  - DOMAIN-SUFFIX,bdzybf11.com
+  - DOMAIN-SUFFIX,bdzybf22.com
   - DOMAIN-SUFFIX,bfbfhao.com
   - DOMAIN-SUFFIX,bfeng10.com
   - DOMAIN-SUFFIX,bfeng11.com
@@ -491,7 +492,6 @@ payload:
   - DOMAIN-SUFFIX,dyttplay1.com
   - DOMAIN-SUFFIX,dyttzyv.com
   - DOMAIN-SUFFIX,feifei-kan.com
-  - DOMAIN-SUFFIX,feifei-video.com
   - DOMAIN-SUFFIX,fengbao12.com
   - DOMAIN-SUFFIX,fengbao13.com
   - DOMAIN-SUFFIX,fengbao14.com
@@ -501,7 +501,6 @@ payload:
   - DOMAIN-SUFFIX,ffzy-bofang.com
   - DOMAIN-SUFFIX,ffzy-online.com
   - DOMAIN-SUFFIX,ffzy-online1.com
-  - DOMAIN-SUFFIX,ffzy-online2.com
   - DOMAIN-SUFFIX,ffzy-online3.com
   - DOMAIN-SUFFIX,ffzy-online5.com
   - DOMAIN-SUFFIX,ffzy-online6.com
@@ -612,8 +611,6 @@ payload:
   - DOMAIN-SUFFIX,qpic.cn
   - DOMAIN-SUFFIX,qq.com
   - DOMAIN-SUFFIX,qqqrst.com
-  - DOMAIN-SUFFIX,rrcdnbf2.com
-  - DOMAIN-SUFFIX,rrcdnbf4.com
   - DOMAIN-SUFFIX,rrcdnbf5.com
   - DOMAIN-SUFFIX,rrcdnbf6.com
   - DOMAIN-SUFFIX,rstu6.com
