@@ -4186,6 +4186,84 @@
       "reason": "dns_failed_5_independent_runs",
       "dns_fail_streak": 37,
       "last_run_id": "51516390969"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-24 13:32:44 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "bdzybf11.com",
+        []
+      ],
+      "removed_at": "2026-12-24 13:32:44 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 38,
+      "last_run_id": "51593370610"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-24 13:32:44 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "bdzybf22.com",
+        []
+      ],
+      "removed_at": "2026-12-24 13:32:44 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 38,
+      "last_run_id": "51593370610"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-24 13:32:44 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "cdnlz3.com",
+        []
+      ],
+      "removed_at": "2026-12-24 13:32:44 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 38,
+      "last_run_id": "51593370610"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-24 13:32:44 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "cdnlz9.com",
+        []
+      ],
+      "removed_at": "2026-12-24 13:32:44 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 38,
+      "last_run_id": "51593370610"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-24 13:32:44 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "ryplay1.com",
+        []
+      ],
+      "removed_at": "2026-12-24 13:32:44 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 38,
+      "last_run_id": "51593370610"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-24 13:32:44 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "yyzy-play.vip",
+        []
+      ],
+      "removed_at": "2026-12-24 13:32:44 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 38,
+      "last_run_id": "51593370610"
     }
   ]
 }
