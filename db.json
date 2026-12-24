@@ -39,7 +39,7 @@
     {
       "key": "baofeng",
       "name": "暴风资源",
-      "api": "https://bfzyapi.com/api.php/provide/vod",
+      "api": "https://apibfzy.com/api.php/provide/vod/",
       "active": true
     },
     {
@@ -75,7 +75,7 @@
     {
       "key": "dytt",
       "name": "电影天堂",
-      "api": "http://caiji.dyttzyapi.com/api.php/provide/vod",
+      "api": "https://api.dyttcj.com/api.php/provide/vod/",
       "active": true
     },
     {
@@ -111,7 +111,7 @@
     {
       "key": "xinlang",
       "name": "新浪资源",
-      "api": "http://api.xinlangapi.com/xinlangapi.php/provide/vod",
+      "api": "https://api.xinlangapi.me/xinlangapi.php/provide/vod/josn",
       "active": true
     },
     {
@@ -127,7 +127,7 @@
       "active": true
     },
     {
-      "key": "yilingba",
+      "key": "1080",
       "name": "1080资源",
       "api": "https://api.1080zyku.com/inc/api_mac10.php",
       "active": true
@@ -163,9 +163,9 @@
       "active": true
     },
     {
-      "key": "weimi11",
-      "name": "维密资源站",
-      "api": "https://api.weimi11.xyz/api.php/provide/vod/",
+      "key": "jinyingzy.",
+      "name": "金鹰资源",
+      "api": "https://jinyingzy.com/api.php/provide/vod/",
       "active": true
     },
     {
@@ -175,9 +175,9 @@
       "active": true
     },
     {
-      "key": "subao",
-      "name": "速爆资源",
-      "api": "https://subaozy.net/api.php/provide/vod",
+      "key": "subocaiji",
+      "name": "速播资源",
+      "api": "https://subocaiji.com/api.php/provide/vod/",
       "active": true
     },
     {
