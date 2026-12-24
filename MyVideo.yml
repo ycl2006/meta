@@ -505,7 +505,6 @@ payload:
   - DOMAIN-SUFFIX,ffzy-online1.com
   - DOMAIN-SUFFIX,ffzy-online2.com
   - DOMAIN-SUFFIX,ffzy-online3.com
-  - DOMAIN-SUFFIX,ffzy-online4.com
   - DOMAIN-SUFFIX,ffzy-online5.com
   - DOMAIN-SUFFIX,ffzy-online6.com
   - DOMAIN-SUFFIX,ffzy-play2.com
@@ -561,7 +560,6 @@ payload:
   - DOMAIN-SUFFIX,lz-cdn14.com
   - DOMAIN-SUFFIX,lz-cdn16.com
   - DOMAIN-SUFFIX,lz-cdn5.com
-  - DOMAIN-SUFFIX,lz-cdn9.com
   - DOMAIN-SUFFIX,lzcdn10.com
   - DOMAIN-SUFFIX,lzcdn23.com
   - DOMAIN-SUFFIX,lzcdn27.com
@@ -600,8 +598,6 @@ payload:
   - DOMAIN-SUFFIX,play-cdn18.com
   - DOMAIN-SUFFIX,play-cdn19.com
   - DOMAIN-SUFFIX,play-cdn2.com
-  - DOMAIN-SUFFIX,play-cdn20.com
-  - DOMAIN-SUFFIX,play-cdn21.com
   - DOMAIN-SUFFIX,play-cdn3.com
   - DOMAIN-SUFFIX,play-cdn4.com
   - DOMAIN-SUFFIX,play-cdn6.com
@@ -611,6 +607,7 @@ payload:
   - DOMAIN-SUFFIX,playback-speed.com
   - DOMAIN-SUFFIX,power34play.vip
   - DOMAIN-SUFFIX,ppqrrs.com
+  - DOMAIN-SUFFIX,pptvoss.com
   - DOMAIN-SUFFIX,qpic.cn
   - DOMAIN-SUFFIX,qq.com
   - DOMAIN-SUFFIX,qqqrst.com
