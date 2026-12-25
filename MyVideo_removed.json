@@ -4368,6 +4368,19 @@
       "reason": "dns_failed_5_independent_runs",
       "dns_fail_streak": 40,
       "last_run_id": "51666977248"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-25 05:12:08 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "yzzy-online.com",
+        []
+      ],
+      "removed_at": "2026-12-25 05:12:08 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 41,
+      "last_run_id": "51728455372"
     }
   ]
 }

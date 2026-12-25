@@ -453,6 +453,7 @@ payload:
   - DOMAIN-SUFFIX,1080tg.com
   - DOMAIN-SUFFIX,48.138
   - DOMAIN-SUFFIX,a0887.icu
+  - DOMAIN-SUFFIX,b8bf.com
   - DOMAIN-SUFFIX,baofeng12.com
   - DOMAIN-SUFFIX,baofeng9.com
   - DOMAIN-SUFFIX,bdzybf11.com
@@ -557,8 +558,6 @@ payload:
   - DOMAIN-SUFFIX,lz-cdn11.com
   - DOMAIN-SUFFIX,lz-cdn12.com
   - DOMAIN-SUFFIX,lz-cdn13.com
-  - DOMAIN-SUFFIX,lz-cdn14.com
-  - DOMAIN-SUFFIX,lz-cdn16.com
   - DOMAIN-SUFFIX,lz-cdn5.com
   - DOMAIN-SUFFIX,lzcdn10.com
   - DOMAIN-SUFFIX,lzcdn23.com
@@ -611,6 +610,8 @@ payload:
   - DOMAIN-SUFFIX,qpic.cn
   - DOMAIN-SUFFIX,qq.com
   - DOMAIN-SUFFIX,qqqrst.com
+  - DOMAIN-SUFFIX,rrcdnbf2.com
+  - DOMAIN-SUFFIX,rrcdnbf4.com
   - DOMAIN-SUFFIX,rrcdnbf5.com
   - DOMAIN-SUFFIX,rrcdnbf6.com
   - DOMAIN-SUFFIX,rstu6.com
@@ -666,7 +667,6 @@ payload:
   - DOMAIN-SUFFIX,yzzyhd-play.com
   - DOMAIN-SUFFIX,yzzyssvip-36.com
   - DOMAIN-SUFFIX,yzzyvip-29.com
-  - DOMAIN-SUFFIX,yzzyvip-32.com
   - DOMAIN-SUFFIX,yzzyvip-35.com
   - DOMAIN-SUFFIX,zuidazym3u8.com
   - DOMAIN-SUFFIX,zycszy01.cc
@@ -722,6 +722,7 @@ payload:
   - DOMAIN-KEYWORD,fentvoss
   - DOMAIN-KEYWORD,ffzy
   - DOMAIN-KEYWORD,ffzy-bofang
+  - DOMAIN-KEYWORD,ffzy-online
   - DOMAIN-KEYWORD,ffzy-online1
   - DOMAIN-KEYWORD,ffzy-online2
   - DOMAIN-KEYWORD,ffzy-online3
@@ -858,6 +859,7 @@ payload:
   - DOMAIN-KEYWORD,yzzy-play22
   - DOMAIN-KEYWORD,yzzy27-play
   - DOMAIN-KEYWORD,yzzy28-play
+  - DOMAIN-KEYWORD,yzzy29-play
   - DOMAIN-KEYWORD,yzzy30-play
   - DOMAIN-KEYWORD,yzzy31-play
   - DOMAIN-KEYWORD,yzzy32-play
