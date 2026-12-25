@@ -4381,6 +4381,58 @@
       "reason": "dns_failed_5_independent_runs",
       "dns_fail_streak": 41,
       "last_run_id": "51728455372"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-25 21:24:05 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "cdnlz11.com",
+        []
+      ],
+      "removed_at": "2026-12-25 21:24:05 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 43,
+      "last_run_id": "51848417979"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-25 21:24:05 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "cdnlz12.com",
+        []
+      ],
+      "removed_at": "2026-12-25 21:24:05 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 43,
+      "last_run_id": "51848417979"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-25 21:24:05 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "cdnlz22.com",
+        []
+      ],
+      "removed_at": "2026-12-25 21:24:05 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 43,
+      "last_run_id": "51848417979"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-25 21:24:05 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "high22-playback.com",
+        []
+      ],
+      "removed_at": "2026-12-25 21:24:05 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 5,
+      "last_run_id": "51848417979"
     }
   ]
 }

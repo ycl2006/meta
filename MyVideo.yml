@@ -470,13 +470,10 @@ payload:
   - DOMAIN-SUFFIX,bvvvvvvv7f.com
   - DOMAIN-SUFFIX,bvvvvvvvvv1f.com
   - DOMAIN-SUFFIX,bxgbnet.com
-  - DOMAIN-SUFFIX,cdnlz11.com
-  - DOMAIN-SUFFIX,cdnlz12.com
   - DOMAIN-SUFFIX,cdnlz13.com
   - DOMAIN-SUFFIX,cdnlz14.com
   - DOMAIN-SUFFIX,cdnlz18.com
   - DOMAIN-SUFFIX,cdnlz21.com
-  - DOMAIN-SUFFIX,cdnlz22.com
   - DOMAIN-SUFFIX,cdnlz28.com
   - DOMAIN-SUFFIX,cdnlz3.com
   - DOMAIN-SUFFIX,cdnlz4.com
@@ -495,6 +492,7 @@ payload:
   - DOMAIN-SUFFIX,dyttplay1.com
   - DOMAIN-SUFFIX,dyttzyv.com
   - DOMAIN-SUFFIX,feifei-kan.com
+  - DOMAIN-SUFFIX,feifei-play.com
   - DOMAIN-SUFFIX,fengbao12.com
   - DOMAIN-SUFFIX,fengbao13.com
   - DOMAIN-SUFFIX,fengbao14.com
@@ -527,7 +525,6 @@ payload:
   - DOMAIN-SUFFIX,hhuus.com
   - DOMAIN-SUFFIX,hhzyapi.com
   - DOMAIN-SUFFIX,high20-playback.com
-  - DOMAIN-SUFFIX,high22-playback.com
   - DOMAIN-SUFFIX,high23-playback.com
   - DOMAIN-SUFFIX,high24-playback.com
   - DOMAIN-SUFFIX,high25-playback.com
@@ -569,6 +566,7 @@ payload:
   - DOMAIN-SUFFIX,lz-cdn9.com
   - DOMAIN-SUFFIX,lzcdn10.com
   - DOMAIN-SUFFIX,lzcdn23.com
+  - DOMAIN-SUFFIX,lzcdn24.com
   - DOMAIN-SUFFIX,lzcdn26.com
   - DOMAIN-SUFFIX,lzcdn27.com
   - DOMAIN-SUFFIX,lzcdn31.com

@@ -478,6 +478,7 @@ payload:
   - DOMAIN-SUFFIX,cdnlz21.com
   - DOMAIN-SUFFIX,cdnlz22.com
   - DOMAIN-SUFFIX,cdnlz28.com
+  - DOMAIN-SUFFIX,cdnlz3.com
   - DOMAIN-SUFFIX,cdnlz4.com
   - DOMAIN-SUFFIX,cdnlz7.com
   - DOMAIN-SUFFIX,cdnlz9.com
@@ -506,6 +507,7 @@ payload:
   - DOMAIN-SUFFIX,ffzy-online3.com
   - DOMAIN-SUFFIX,ffzy-online5.com
   - DOMAIN-SUFFIX,ffzy-online6.com
+  - DOMAIN-SUFFIX,ffzy-play10.com
   - DOMAIN-SUFFIX,ffzy-play2.com
   - DOMAIN-SUFFIX,ffzy-play5.com
   - DOMAIN-SUFFIX,ffzy-play6.com
@@ -519,6 +521,7 @@ payload:
   - DOMAIN-SUFFIX,ffzy5.tv
   - DOMAIN-SUFFIX,ffzyread2.com
   - DOMAIN-SUFFIX,fhv2026.com
+  - DOMAIN-SUFFIX,gghhij.com
   - DOMAIN-SUFFIX,gsuus.com
   - DOMAIN-SUFFIX,hhmage.com
   - DOMAIN-SUFFIX,hhuus.com
@@ -746,6 +749,7 @@ payload:
   - DOMAIN-KEYWORD,ffzyread1
   - DOMAIN-KEYWORD,ffzyread2
   - DOMAIN-KEYWORD,fhv2026
+  - DOMAIN-KEYWORD,gghhij
   - DOMAIN-KEYWORD,gsuus
   - DOMAIN-KEYWORD,hhuus
   - DOMAIN-KEYWORD,high20-playback
@@ -859,6 +863,7 @@ payload:
   - DOMAIN-KEYWORD,wsyzym3u8
   - DOMAIN-KEYWORD,xluuss
   - DOMAIN-KEYWORD,yaaabc
+  - DOMAIN-KEYWORD,youkuoss
   - DOMAIN-KEYWORD,yyzy-play
   - DOMAIN-KEYWORD,yzzy
   - DOMAIN-KEYWORD,yzzy-online
