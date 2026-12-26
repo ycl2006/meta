@@ -1,7 +1,7 @@
 {
   "version": "2.2",
-  "generated_at": "2026-12-25 21:24:24 UTC",
-  "error_count": 4,
+  "generated_at": "2026-12-26 05:11:20 UTC",
+  "error_count": 3,
   "errors": [
     {
       "url": "https://collect.wolongzyw.com/api.php/provide/vod?ac=detail&pg=1",
@@ -10,7 +10,7 @@
       "exception": "JSONDecodeError",
       "error": "Expecting value: line 1 column 1 (char 0)",
       "error_type": "html_instead_of_json",
-      "response_preview": "<!-- 866830386452 -->\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <meta name=\"robots\" content=\"noindex,noarchive,nofollow\">\n    <style>\n        body { font-family: system-ui, sans-serif; margin: 0; padding: 24px; }\n        .hidden { display: none !important; }\n        .card { max-width: 720px; margin: 0 auto; padding: 18px; border: 1px solid #ddd; border-radius: 12px; }\n        .muted { opacity: .",
+      "response_preview": "<!-- 349561739358 -->\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <meta name=\"robots\" content=\"noindex,noarchive,nofollow\">\n    <style>\n        body { font-family: system-ui, sans-serif; margin: 0; padding: 24px; }\n        .hidden { display: none !important; }\n        .card { max-width: 720px; margin: 0 auto; padding: 18px; border: 1px solid #ddd; border-radius: 12px; }\n        .muted { opacity: .",
       "retry_limit": 2,
       "original_host": "collect.wolongzyw.com",
       "final_host": "collect.wolongzyw.com",
@@ -21,28 +21,11 @@
       "page": 1
     },
     {
-      "url": "https://ikzy1.com/api.php/provide/vod?ac=detail&pg=8",
-      "http_status": 200,
-      "final_url": "https://ikzy1.com/api.php/provide/vod?ac=detail&pg=8",
-      "exception": "ConnectionError",
-      "error": "HTTPSConnectionPool(host='ikzy1.com', port=443): Read timed out.",
-      "error_type": "connection_timeout",
-      "response_preview": "",
-      "retry_limit": 2,
-      "original_host": "ikzy1.com",
-      "final_host": "ikzy1.com",
-      "redirected": false,
-      "redirect_domain_changed": false,
-      "redirect_count": 0,
-      "site": "iKun资源",
-      "page": 8
-    },
-    {
       "url": "https://suapi.cc/api.php/provide/vod?ac=detail&pg=1",
       "http_status": null,
       "final_url": null,
       "exception": "ConnectTimeout",
-      "error": "HTTPSConnectionPool(host='suapi.cc', port=443): Max retries exceeded with url: /api.php/provide/vod?ac=detail&pg=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='suapi.cc', port=443) at 0x7f0ba01beb40>, 'Connection to suapi.cc timed out. (connect timeout=8)'))",
+      "error": "HTTPSConnectionPool(host='suapi.cc', port=443): Max retries exceeded with url: /api.php/provide/vod?ac=detail&pg=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='suapi.cc', port=443) at 0x7f62f55f51c0>, 'Connection to suapi.cc timed out. (connect timeout=8)'))",
       "error_type": "connection_timeout",
       "response_preview": "",
       "retry_limit": 2,
@@ -56,7 +39,7 @@
       "exception": null,
       "error": "HTTP 状态码为 404",
       "error_type": "http_404_not_found",
-      "response_preview": "<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx</center>\r\n<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML=\"window.__CF$cv$params={r:'a6fae4e66ecd2851',t:'MTc5ODIzMzY3Mg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challe",
+      "response_preview": "<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx</center>\r\n<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML=\"window.__CF$cv$params={r:'a6fd91176bea5c1c',t:'MTc5ODI2MTY5Nw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challe",
       "retry_limit": 2,
       "original_host": "yzzy.tv",
       "final_host": "yzzy.tv",

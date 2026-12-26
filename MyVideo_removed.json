@@ -4433,6 +4433,19 @@
       "reason": "dns_failed_5_independent_runs",
       "dns_fail_streak": 5,
       "last_run_id": "51848417979"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-26 05:11:03 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "ffzy-video.com",
+        []
+      ],
+      "removed_at": "2026-12-26 05:11:03 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 44,
+      "last_run_id": "51899891998"
     }
   ]
 }
