@@ -4732,6 +4732,32 @@
       "reason": "dns_failed_5_independent_runs",
       "dns_fail_streak": 47,
       "last_run_id": "52058849325"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-27 15:22:22 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "cdnlz3.com",
+        []
+      ],
+      "removed_at": "2026-12-27 15:22:22 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 48,
+      "last_run_id": "52127807085"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-27 15:22:22 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "cdnlz4.com",
+        []
+      ],
+      "removed_at": "2026-12-27 15:22:22 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 48,
+      "last_run_id": "52127807085"
     }
   ]
 }
