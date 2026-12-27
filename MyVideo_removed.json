@@ -4719,6 +4719,19 @@
       "reason": "dns_failed_5_independent_runs",
       "dns_fail_streak": 46,
       "last_run_id": "52000571510"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-27 05:01:49 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "b8bf.com",
+        []
+      ],
+      "removed_at": "2026-12-27 05:01:49 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 47,
+      "last_run_id": "52058849325"
     }
   ]
 }
