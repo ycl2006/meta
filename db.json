@@ -19,9 +19,9 @@
       "active": true
     },
     {
-      "key": "wolong",
-      "name": "卧龙资源",
-      "api": "https://collect.wolongzyw.com/api.php/provide/vod",
+      "key": "changzhang",
+      "name": "厂长资源",
+      "api": "https://api.changzhang.tv/api.php/provide/vod/",
       "active": true
     },
     {
@@ -163,15 +163,15 @@
       "active": true
     },
     {
-      "key": "jinyingzy.",
+      "key": "jinyingzy",
       "name": "金鹰资源",
       "api": "https://jinyingzy.com/api.php/provide/vod/",
       "active": true
     },
     {
-      "key": "suapi",
-      "name": "速爱资源",
-      "api": "https://suapi.cc/api.php/provide/vod",
+      "key": "diyizy",
+      "name": "第一资源网",
+      "api": "https://caiji.diyizy.net/api.php/provide/vod/",
       "active": true
     },
     {
@@ -181,9 +181,9 @@
       "active": true
     },
     {
-      "key": "yjzy",
-      "name": "优质资源",
-      "api": "https://yzzy.tv/api.php/provide/vod",
+      "key": "tyyszy5",
+      "name": "天涯新线路",
+      "api": "https://ty.tyyszy5.com/api.php/provide/vod/",
       "active": true
     },
     {
@@ -235,7 +235,13 @@
       "active": true
     },
     {
-      "key": "JKUN",
+      "key": "jjzyapi",
+      "name": "吉吉资源",
+      "api": "https://caiji.jjzyapi.com/api.php/provide/vod",
+      "active": true
+    },
+    {
+      "key": "jkun",
       "name": "JKUN资源",
       "api": "https://jkunzyapi.com/api.php/provide/vod",
       "active": true
