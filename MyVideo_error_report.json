@@ -1,24 +1,12 @@
 {
   "version": "2.2",
-  "generated_at": "2026-12-29 13:11:53 UTC",
-  "error_count": 3,
+  "generated_at": "2026-12-29 16:32:19 UTC",
+  "error_count": 2,
   "errors": [
     {
-      "url": "https://api.apibdzy.com/api.php/provide/vod?ac=detail&pg=1",
-      "http_status": null,
-      "final_url": null,
-      "exception": "ConnectionError",
-      "error": "HTTPSConnectionPool(host='api.apibdzy.com', port=443): Max retries exceeded with url: /api.php/provide/vod?ac=detail&pg=1 (Caused by ReadTimeoutError(\"HTTPSConnectionPool(host='api.apibdzy.com', port=443): Read timed out. (read timeout=20)\"))",
-      "error_type": "connection_timeout",
-      "response_preview": "",
-      "retry_limit": 2,
-      "site": "百度云资源",
-      "page": 1
-    },
-    {
-      "url": "https://ikzy1.com/api.php/provide/vod?ac=detail&pg=4",
+      "url": "https://ikzy1.com/api.php/provide/vod?ac=detail&pg=2",
       "http_status": 200,
-      "final_url": "https://ikzy1.com/api.php/provide/vod?ac=detail&pg=4",
+      "final_url": "https://ikzy1.com/api.php/provide/vod?ac=detail&pg=2",
       "exception": "ConnectionError",
       "error": "HTTPSConnectionPool(host='ikzy1.com', port=443): Read timed out.",
       "error_type": "connection_timeout",
@@ -30,7 +18,7 @@
       "redirect_domain_changed": false,
       "redirect_count": 0,
       "site": "iKun资源",
-      "page": 4
+      "page": 2
     },
     {
       "url": "https://lovedan.net/api.php/provide/vod?ac=detail&pg=1",
