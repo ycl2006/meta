@@ -5096,6 +5096,71 @@
       "reason": "dns_failed_5_independent_runs",
       "dns_fail_streak": 50,
       "last_run_id": "52230073539"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-29 06:33:41 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "bvvvvvvv7f.com",
+        []
+      ],
+      "removed_at": "2026-12-29 06:33:41 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 52,
+      "last_run_id": "52463497063"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-29 06:33:41 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "bvvvvvvvvv1f.com",
+        []
+      ],
+      "removed_at": "2026-12-29 06:33:41 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 52,
+      "last_run_id": "52463497063"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-29 06:33:41 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "cdnlz30.com",
+        []
+      ],
+      "removed_at": "2026-12-29 06:33:41 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 52,
+      "last_run_id": "52463497063"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-29 06:33:41 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "ddbbffcdn.com",
+        []
+      ],
+      "removed_at": "2026-12-29 06:33:41 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 52,
+      "last_run_id": "52463497063"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-29 06:33:41 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "lz-cdn10.com",
+        []
+      ],
+      "removed_at": "2026-12-29 06:33:41 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 52,
+      "last_run_id": "52463497063"
     }
   ]
 }
