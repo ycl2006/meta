@@ -81,7 +81,7 @@
     {
       "key": "ruyi",
       "name": "如意资源",
-      "api": "https://cj.rycjapi.com/api.php/provide/vod",
+      "api": "https://bycj.rytvapi.com/api.php/provide/vod",
       "active": true
     },
     {
