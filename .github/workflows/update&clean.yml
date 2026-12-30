@@ -1,4 +1,5 @@
-name: Update MyVideo Rules (v2.2 Auto Cleanup)
+
+name: Update MyVideo Rules (v2.3 Auto Cleanup)
 
 on:
   schedule:
@@ -82,24 +83,36 @@ jobs:
           import re
 
           text = Path("MyVideo.yml").read_text(encoding="utf-8-sig")
+
           if not re.search(r"(?m)^payload:\s*$", text):
               raise SystemExit("MyVideo.yml has no payload: node")
 
           allowed = {"DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD"}
           count = 0
+
           for number, line in enumerate(text.splitlines(), 1):
               value = line.strip()
+
               if not value or value.startswith("#") or value == "payload:":
                   continue
+
               if not value.startswith("- "):
-                  raise SystemExit(f"Unexpected YAML line {number}: {line}")
+                  raise SystemExit(
+                      f"Unexpected YAML line {number}: {line}"
+                  )
+
               rule_type = value[2:].split(",", 1)[0]
+
               if rule_type not in allowed:
-                  raise SystemExit(f"Unsupported rule type at line {number}: {rule_type}")
+                  raise SystemExit(
+                      f"Unsupported rule type at line {number}: {rule_type}"
+                  )
+
               count += 1
 
           if count == 0:
               raise SystemExit("MyVideo.yml contains no rules")
+
           print(f"MyVideo.yml OK: {count} rules")
           PY
 
@@ -111,6 +124,8 @@ jobs:
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          branch="${BRANCH_NAME:-main}"
 
           files=(
             MyVideo.yml
@@ -133,17 +148,59 @@ jobs:
             exit 0
           fi
 
-          git commit -m "🤖 chore: MyVideo v2.2 auto domain cleanup"
-          branch="${BRANCH_NAME:-main}"
+          git commit -m "🤖 chore: MyVideo v2.3 auto domain cleanup"
 
-          for attempt in 1 2 3; do
+          for attempt in 1 2 3 4 5; do
             echo "Push attempt: $attempt"
+
             git fetch origin "$branch"
 
             if ! git rebase "origin/$branch"; then
-              git rebase --abort || true
-              echo "::error::Rebase conflict; refusing force push."
-              exit 1
+              echo "Rebase conflict detected. Checking generated files..."
+
+              while true; do
+                mapfile -d '' conflicts < <(
+                  git diff --name-only --diff-filter=U -z
+                )
+
+                if [ "${#conflicts[@]}" -eq 0 ]; then
+                  echo "::error::Rebase failed without resolvable conflicts."
+                  git rebase --abort || true
+                  exit 1
+                fi
+
+                for path in "${conflicts[@]}"; do
+                  allowed=false
+
+                  for f in "${files[@]}"; do
+                    if [ "$path" = "$f" ]; then
+                      allowed=true
+                      break
+                    fi
+                  done
+
+                  if [ "$allowed" != true ]; then
+                    echo "::error::Unexpected conflict in $path"
+                    git rebase --abort || true
+                    exit 1
+                  fi
+
+                  echo "Resolving generated file using current run: $path"
+                  git checkout --theirs -- "$path"
+                  git add -- "$path"
+                done
+
+                if GIT_EDITOR=true git rebase --continue; then
+                  echo "Rebase completed."
+                  break
+                fi
+
+                if ! git rev-parse -q --verify REBASE_HEAD >/dev/null; then
+                  echo "::error::Rebase could not continue."
+                  git rebase --abort || true
+                  exit 1
+                fi
+              done
             fi
 
             if git push origin "HEAD:$branch"; then
@@ -151,10 +208,11 @@ jobs:
               exit 0
             fi
 
-            sleep $((attempt * 2))
+            echo "Push failed; refreshing remote before retry."
+            sleep $((attempt * 3))
           done
 
-          echo "::error::Push failed after 3 attempts."
+          echo "::error::Push failed after 5 attempts."
           exit 1
 
       - name: Job summary
@@ -163,8 +221,9 @@ jobs:
           COLLECTOR_EXIT_CODE: ${{ steps.run.outputs.exit_code }}
         run: |
           set -euo pipefail
+
           {
-            echo "## MyVideo v2.2 Auto Cleanup"
+            echo "## MyVideo v2.3 Auto Cleanup"
             echo ""
             echo "- Collector exit code: ${COLLECTOR_EXIT_CODE:-not executed}"
             echo "- Auto-delete: 5 independent DNS-failure runs"
@@ -176,8 +235,13 @@ jobs:
             echo "- Audit history: MyVideo_removed.json"
             echo ""
             echo "### Generated files"
+
             for f in MyVideo.yml MyVideo_report.json MyVideo_error_report.json MyVideo_domain_health.json MyVideo_domain_health_report.json MyVideo_removed.json; do
-              if [ -s "$f" ]; then echo "- OK: $f"; else echo "- MISSING: $f"; fi
+              if [ -s "$f" ]; then
+                echo "- OK: $f"
+              else
+                echo "- MISSING: $f"
+              fi
             done
           } >> "$GITHUB_STEP_SUMMARY"
 
@@ -205,6 +269,7 @@ jobs:
           CURRENT_RUN: ${{ github.run_id }}
         run: |
           set -euo pipefail
+
           echo "Checking old MyVideo workflow runs..."
 
           run_ids=$(gh run list \
@@ -221,8 +286,12 @@ jobs:
 
           while read -r id; do
             [ -z "$id" ] && continue
+
             echo "Deleting old run: $id"
-            gh run delete "$id" --repo "$REPOSITORY" || echo "Could not delete run: $id"
+
+            gh run delete "$id" --repo "$REPOSITORY" || \
+              echo "Could not delete run: $id"
+
           done <<< "$run_ids"
 
           echo "Old MyVideo run cleanup completed."
