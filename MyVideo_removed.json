@@ -5408,6 +5408,32 @@
       "reason": "dns_failed_5_independent_runs",
       "dns_fail_streak": 53,
       "last_run_id": "52525363498"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-30 05:41:05 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "lzcdn26.com",
+        []
+      ],
+      "removed_at": "2026-12-30 05:41:05 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 55,
+      "last_run_id": "52686807928"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-30 05:41:05 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "ryplay5.com",
+        []
+      ],
+      "removed_at": "2026-12-30 05:41:05 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 55,
+      "last_run_id": "52686807928"
     }
   ]
 }

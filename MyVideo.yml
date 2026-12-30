@@ -544,6 +544,7 @@ payload:
   - DOMAIN-SUFFIX,jijiplay18.com
   - DOMAIN-SUFFIX,jijiplay19.com
   - DOMAIN-SUFFIX,jijiplay2.com
+  - DOMAIN-SUFFIX,jijiplay5.com
   - DOMAIN-SUFFIX,jijiplay6.com
   - DOMAIN-SUFFIX,jijiplay8.com
   - DOMAIN-SUFFIX,jijiplay9.com
@@ -572,7 +573,6 @@ payload:
   - DOMAIN-SUFFIX,lz-cdn9.com
   - DOMAIN-SUFFIX,lzcdn10.com
   - DOMAIN-SUFFIX,lzcdn23.com
-  - DOMAIN-SUFFIX,lzcdn26.com
   - DOMAIN-SUFFIX,lzcdn27.com
   - DOMAIN-SUFFIX,lzcdn28.com
   - DOMAIN-SUFFIX,lzcdn31.com
@@ -638,7 +638,6 @@ payload:
   - DOMAIN-SUFFIX,ryplay16.com
   - DOMAIN-SUFFIX,ryplay17.com
   - DOMAIN-SUFFIX,ryplay4.com
-  - DOMAIN-SUFFIX,ryplay5.com
   - DOMAIN-SUFFIX,ryplay7.com
   - DOMAIN-SUFFIX,senlin2026.com
   - DOMAIN-SUFFIX,shayubf.com
