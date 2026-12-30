@@ -574,7 +574,6 @@ payload:
   - DOMAIN-SUFFIX,lzcdn10.com
   - DOMAIN-SUFFIX,lzcdn23.com
   - DOMAIN-SUFFIX,lzcdn27.com
-  - DOMAIN-SUFFIX,lzcdn28.com
   - DOMAIN-SUFFIX,lzcdn31.com
   - DOMAIN-SUFFIX,lzcdn33v1.com
   - DOMAIN-SUFFIX,lzcdn46.com
@@ -630,6 +629,7 @@ payload:
   - DOMAIN-SUFFIX,ryiplay19.com
   - DOMAIN-SUFFIX,ryiplay20.com
   - DOMAIN-SUFFIX,ryiplay21.com
+  - DOMAIN-SUFFIX,ryiplay22.com
   - DOMAIN-SUFFIX,ryplay1.com
   - DOMAIN-SUFFIX,ryplay10.com
   - DOMAIN-SUFFIX,ryplay11.com
@@ -651,6 +651,10 @@ payload:
   - DOMAIN-SUFFIX,tyyszywvod.com
   - DOMAIN-SUFFIX,tyyszywvod1.com
   - DOMAIN-SUFFIX,tyyszywvod2.com
+  - DOMAIN-SUFFIX,ukubf3.com
+  - DOMAIN-SUFFIX,ukubf4.com
+  - DOMAIN-SUFFIX,ukubf5.com
+  - DOMAIN-SUFFIX,ukubf8.com
   - DOMAIN-SUFFIX,v155p.com
   - DOMAIN-SUFFIX,viptulz.com
   - DOMAIN-SUFFIX,voddadaizi7.com
@@ -853,6 +857,7 @@ payload:
   - DOMAIN-KEYWORD,ryiplay18
   - DOMAIN-KEYWORD,ryiplay20
   - DOMAIN-KEYWORD,ryiplay21
+  - DOMAIN-KEYWORD,ryiplay22
   - DOMAIN-KEYWORD,ryplay10
   - DOMAIN-KEYWORD,ryplay11
   - DOMAIN-KEYWORD,ryplay12
@@ -868,6 +873,10 @@ payload:
   - DOMAIN-KEYWORD,tyyszywvod
   - DOMAIN-KEYWORD,tyyszywvod1
   - DOMAIN-KEYWORD,tyyszywvod2
+  - DOMAIN-KEYWORD,ukubf3
+  - DOMAIN-KEYWORD,ukubf4
+  - DOMAIN-KEYWORD,ukubf5
+  - DOMAIN-KEYWORD,ukubf8
   - DOMAIN-KEYWORD,v155p
   - DOMAIN-KEYWORD,voddadaizi7
   - DOMAIN-KEYWORD,vvvip-plays33
