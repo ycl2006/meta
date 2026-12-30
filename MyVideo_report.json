@@ -1,21 +1,21 @@
 {
   "version": "2.2",
-  "generated_at": "2026-12-30 15:54:33 UTC",
+  "generated_at": "2026-12-30 16:31:16 UTC",
   "statistics": {
     "configured_sites": 42,
     "active_sites": 42,
     "disabled_sites": 0,
     "total_sites": 42,
     "successful_sites": 42,
-    "partial_sites": 1,
+    "partial_sites": 0,
     "failed_sites": 0,
-    "successful_pages": 827,
-    "vod_records": 16940,
+    "successful_pages": 840,
+    "vod_records": 17200,
     "discovered_domains": 420,
     "discovered_keywords": 173,
-    "historical_rules": 904,
-    "health_checked_domains": 850,
-    "health_suspected_stale": 11,
+    "historical_rules": 906,
+    "health_checked_domains": 851,
+    "health_suspected_stale": 1,
     "new_domain_rules": 317,
     "new_exact_rules": 1,
     "new_suffix_rules": 174,
@@ -42,6 +42,10 @@
     [
       "xluuss.com",
       1200
+    ],
+    [
+      "bfikuncdn.com",
+      800
     ],
     [
       "hd.kuktxu.com",
@@ -225,7 +229,7 @@
     ],
     [
       "v15.rstuuv.com",
-      372
+      371
     ],
     [
       "v15.rstu6.com",
@@ -242,10 +246,6 @@
     [
       "jijiplay17.com",
       335
-    ],
-    [
-      "bfikuncdn.com",
-      280
     ],
     [
       "tyyszywvod1.com",
@@ -273,19 +273,19 @@
     ],
     [
       "play.dyttzyv.com",
-      229
+      226
     ],
     [
       "dyttzyv.com",
-      229
+      226
     ],
     [
       "s3.bfllvip.com",
-      223
+      222
     ],
     [
       "bfllvip.com",
-      223
+      222
     ],
     [
       "svip.dyttplay1.com",
@@ -305,27 +305,27 @@
     ],
     [
       "setup.ffzy-ting.com",
-      187
+      185
     ],
     [
       "ffzy-ting.com",
-      187
+      185
     ],
     [
       "v.fengbao15.com",
-      181
+      182
     ],
     [
       "fengbao15.com",
-      181
+      182
     ],
     [
       "svip.dyttai.com",
-      180
+      179
     ],
     [
       "dyttai.com",
-      180
+      179
     ],
     [
       "v4.gghhij.com",
@@ -401,7 +401,7 @@
     ],
     [
       "v16.rstu6.com",
-      126
+      125
     ],
     [
       "svip.ryiplay20.com",
@@ -425,7 +425,7 @@
     ],
     [
       "v13.rstuuv.com",
-      119
+      118
     ]
   ],
   "top_keywords": [
@@ -479,6 +479,10 @@
     ],
     [
       "gsuus",
+      400
+    ],
+    [
+      "bfikuncdn",
       400
     ],
     [
@@ -555,11 +559,11 @@
     ],
     [
       "dyttzyv",
-      229
+      226
     ],
     [
       "bfllvip",
-      223
+      222
     ],
     [
       "lsbbf12",
@@ -575,18 +579,18 @@
     ],
     [
       "ffzy-ting",
-      187
+      185
     ],
     [
       "fengbao15",
-      181
-    ],
-    [
-      "dyttai",
-      180
+      182
     ],
     [
       "lzv34",
+      179
+    ],
+    [
+      "dyttai",
       179
     ],
     [
@@ -596,10 +600,6 @@
     [
       "play-cdn2",
       147
-    ],
-    [
-      "bfikuncdn",
-      140
     ],
     [
       "tyyszywvod1",
@@ -631,7 +631,7 @@
     ],
     [
       "fengbao14",
-      97
+      98
     ],
     [
       "jijiplay18",
@@ -643,7 +643,7 @@
     ],
     [
       "ffzy-plays",
-      86
+      85
     ],
     [
       "jijiplay2",
@@ -654,20 +654,24 @@
       82
     ],
     [
+      "dytt-cinema",
+      80
+    ],
+    [
       "ryiplay21",
       80
     ],
     [
-      "dytt-cinema",
-      79
-    ],
-    [
       "dytt-cine",
-      76
+      77
     ],
     [
       "cdnlz28",
       62
+    ],
+    [
+      "dytt-hot",
+      61
     ],
     [
       "jijiplay14",
@@ -678,16 +682,8 @@
       60
     ],
     [
-      "dytt-hot",
-      60
-    ],
-    [
       "ryplay16",
       59
-    ],
-    [
-      "diyizybf1",
-      58
     ],
     [
       "lzcdn46",
@@ -699,6 +695,10 @@
     ],
     [
       "ryplay12",
+      57
+    ],
+    [
+      "diyizybf1",
       57
     ],
     [
@@ -723,7 +723,7 @@
     ],
     [
       "ffzy-online5",
-      38
+      39
     ],
     [
       "ryplay17",
@@ -742,11 +742,11 @@
       35
     ],
     [
-      "fengbao8",
-      32
+      "baofeng9",
+      33
     ],
     [
-      "baofeng9",
+      "fengbao8",
       32
     ],
     [
@@ -774,16 +774,16 @@
       28
     ],
     [
+      "dytt-network",
+      28
+    ],
+    [
       "ryplay11",
       27
     ],
     [
       "cdnlz21",
       26
-    ],
-    [
-      "dytt-network",
-      25
     ],
     [
       "modujx14",
@@ -806,6 +806,10 @@
       20
     ],
     [
+      "baofeng12",
+      20
+    ],
+    [
       "lzcdn23",
       19
     ],
@@ -815,10 +819,6 @@
     ],
     [
       "rrcdnbf5",
-      19
-    ],
-    [
-      "baofeng12",
       19
     ],
     [
@@ -2363,29 +2363,11 @@
     },
     {
       "name": "iKun资源",
-      "status": "partial",
-      "pages": 7,
-      "vod_records": 140,
+      "status": "success",
+      "pages": 20,
+      "vod_records": 400,
       "domains": 1,
-      "errors": [
-        {
-          "url": "https://ikzy1.com/api.php/provide/vod?ac=detail&pg=8",
-          "http_status": 200,
-          "final_url": "https://ikzy1.com/api.php/provide/vod?ac=detail&pg=8",
-          "exception": "ConnectionError",
-          "error": "HTTPSConnectionPool(host='ikzy1.com', port=443): Read timed out.",
-          "error_type": "connection_timeout",
-          "response_preview": "",
-          "retry_limit": 2,
-          "original_host": "ikzy1.com",
-          "final_host": "ikzy1.com",
-          "redirected": false,
-          "redirect_domain_changed": false,
-          "redirect_count": 0,
-          "site": "iKun资源",
-          "page": 8
-        }
-      ],
+      "errors": [],
       "page_details": [
         {
           "page": 1,
@@ -2413,6 +2395,58 @@
         },
         {
           "page": 7,
+          "records": 20
+        },
+        {
+          "page": 8,
+          "records": 20
+        },
+        {
+          "page": 9,
+          "records": 20
+        },
+        {
+          "page": 10,
+          "records": 20
+        },
+        {
+          "page": 11,
+          "records": 20
+        },
+        {
+          "page": 12,
+          "records": 20
+        },
+        {
+          "page": 13,
+          "records": 20
+        },
+        {
+          "page": 14,
+          "records": 20
+        },
+        {
+          "page": 15,
+          "records": 20
+        },
+        {
+          "page": 16,
+          "records": 20
+        },
+        {
+          "page": 17,
+          "records": 20
+        },
+        {
+          "page": 18,
+          "records": 20
+        },
+        {
+          "page": 19,
+          "records": 20
+        },
+        {
+          "page": 20,
           "records": 20
         }
       ]
