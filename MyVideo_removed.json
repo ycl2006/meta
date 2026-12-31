@@ -5447,6 +5447,19 @@
       "reason": "dns_failed_5_independent_runs",
       "dns_fail_streak": 56,
       "last_run_id": "52775340771"
+    },
+    {
+      "action": "deleted",
+      "at": "2026-12-31 04:25:33 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "lz-cdn9.com",
+        []
+      ],
+      "removed_at": "2026-12-31 04:25:33 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 60,
+      "last_run_id": "52899015584"
     }
   ]
 }
