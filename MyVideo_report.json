@@ -1,6 +1,6 @@
 {
   "version": "2.2",
-  "generated_at": "2026-12-31 04:25:52 UTC",
+  "generated_at": "2026-12-31 05:43:02 UTC",
   "statistics": {
     "configured_sites": 42,
     "active_sites": 42,
@@ -13,15 +13,15 @@
     "vod_records": 17200,
     "discovered_domains": 420,
     "discovered_keywords": 172,
-    "historical_rules": 908,
+    "historical_rules": 907,
     "health_checked_domains": 853,
-    "health_suspected_stale": 1,
+    "health_suspected_stale": 0,
     "new_domain_rules": 313,
     "new_exact_rules": 1,
     "new_suffix_rules": 173,
     "new_keyword_rules": 139,
     "final_rules": 907,
-    "auto_deleted_rules": 1,
+    "auto_deleted_rules": 0,
     "auto_restored_rules": 0,
     "health_dns_anomaly_guard": false
   },
@@ -70,6 +70,10 @@
     [
       "gghhij.com",
       401
+    ],
+    [
+      "lzv34.com",
+      400
     ],
     [
       "qqqrst.com",
@@ -224,28 +228,24 @@
       366
     ],
     [
-      "v15.zuidazym3u8.com",
-      366
-    ],
-    [
       "v15.rstuuv.com",
       364
     ],
     [
-      "lzv34.com",
+      "v15.zuidazym3u8.com",
       360
     ],
     [
       "v15.rstu6.com",
-      346
+      348
     ],
     [
       "svip.jijiplay17.com",
-      338
+      340
     ],
     [
       "jijiplay17.com",
-      338
+      340
     ],
     [
       "yzzy.play-cdn17.com",
@@ -257,11 +257,11 @@
     ],
     [
       "svip.jijiplay6.com",
-      246
+      245
     ],
     [
       "jijiplay6.com",
-      246
+      245
     ],
     [
       "tyyszywvod1.com",
@@ -273,11 +273,19 @@
     ],
     [
       "play.dyttzyv.com",
-      220
+      218
     ],
     [
       "dyttzyv.com",
-      220
+      218
+    ],
+    [
+      "v.fengbao15.com",
+      209
+    ],
+    [
+      "fengbao15.com",
+      209
     ],
     [
       "ukzyvod3.ukubf5.com",
@@ -288,56 +296,52 @@
       206
     ],
     [
-      "v.fengbao15.com",
-      205
-    ],
-    [
-      "fengbao15.com",
-      205
-    ],
-    [
-      "bfllvip.com",
-      200
-    ],
-    [
-      "s3.bfllvip.com",
-      199
-    ],
-    [
       "svip.dyttplay1.com",
-      199
+      197
     ],
     [
       "dyttplay1.com",
-      199
+      197
+    ],
+    [
+      "bfllvip.com",
+      196
+    ],
+    [
+      "s3.bfllvip.com",
+      195
     ],
     [
       "setup.ffzy-ting.com",
-      188
+      184
     ],
     [
       "ffzy-ting.com",
-      188
+      184
     ],
     [
       "svip.dyttai.com",
-      174
+      176
     ],
     [
       "dyttai.com",
-      174
-    ],
-    [
-      "v4.gghhij.com",
-      151
+      176
     ],
     [
       "super.ffzy-online6.com",
-      149
+      150
     ],
     [
       "ffzy-online6.com",
-      149
+      150
+    ],
+    [
+      "v4.gghhij.com",
+      150
+    ],
+    [
+      "v16.rstu6.com",
+      150
     ],
     [
       "yzzy.play-cdn2.com",
@@ -349,42 +353,38 @@
     ],
     [
       "v8.gghhij.com",
-      145
-    ],
-    [
-      "v16.rstu6.com",
-      145
-    ],
-    [
-      "v6.gghhij.com",
-      139
+      144
     ],
     [
       "v13.wsyzym3u8.com",
       139
     ],
     [
+      "v6.gghhij.com",
+      137
+    ],
+    [
       "v9.gghhij.com",
-      136
+      134
     ],
     [
       "v10.gghhij.com",
-      135
+      134
     ],
     [
       "v2.gghhij.com",
       133
     ],
     [
-      "v5.gghhij.com",
-      132
+      "v7.gghhij.com",
+      131
     ],
     [
       "v12.gghhij.com",
-      132
+      131
     ],
     [
-      "v7.gghhij.com",
+      "v5.gghhij.com",
       130
     ],
     [
@@ -393,23 +393,23 @@
     ],
     [
       "v3.gghhij.com",
-      128
+      129
     ],
     [
       "v11.gghhij.com",
       127
     ],
     [
-      "v1.gghhij.com",
-      123
-    ],
-    [
       "v16.rstuuv.com",
-      120
+      124
     ],
     [
       "v16.qqqrst.com",
-      118
+      121
+    ],
+    [
+      "v1.gghhij.com",
+      121
     ],
     [
       "v16.zuidazym3u8.com",
@@ -417,14 +417,14 @@
     ],
     [
       "vod.ffzy-bofang.com",
-      115
+      116
     ],
     [
       "ffzy-bofang.com",
-      115
+      116
     ],
     [
-      "svip.ryiplay20.com",
+      "svip.ryiplay18.com",
       112
     ]
   ],
@@ -547,7 +547,7 @@
     ],
     [
       "jijiplay17",
-      338
+      340
     ],
     [
       "play-cdn17",
@@ -555,22 +555,22 @@
     ],
     [
       "jijiplay6",
-      246
+      245
     ],
     [
       "dyttzyv",
-      220
+      218
+    ],
+    [
+      "fengbao15",
+      209
     ],
     [
       "ukubf5",
       206
     ],
     [
-      "fengbao15",
-      205
-    ],
-    [
-      "bfllvip",
+      "lzv34",
       200
     ],
     [
@@ -579,23 +579,23 @@
     ],
     [
       "dyttplay1",
-      199
+      197
+    ],
+    [
+      "bfllvip",
+      196
     ],
     [
       "ffzy-ting",
-      188
-    ],
-    [
-      "lzv34",
-      180
+      184
     ],
     [
       "dyttai",
-      174
+      176
     ],
     [
       "ffzy-online6",
-      149
+      150
     ],
     [
       "play-cdn2",
@@ -606,20 +606,20 @@
       120
     ],
     [
+      "ffzy-bofang",
+      116
+    ],
+    [
       "tyyszywvod",
       116
     ],
     [
-      "ffzy-bofang",
-      115
-    ],
-    [
-      "ryiplay20",
+      "ryiplay18",
       112
     ],
     [
-      "ryiplay18",
-      110
+      "ryiplay20",
+      109
     ],
     [
       "ukubf3",
@@ -627,11 +627,11 @@
     ],
     [
       "fengbao14",
-      105
+      106
     ],
     [
       "jijiplay18",
-      96
+      95
     ],
     [
       "ukubf8",
@@ -639,42 +639,38 @@
     ],
     [
       "jijiplay9",
-      87
-    ],
-    [
-      "jijiplay2",
-      84
-    ],
-    [
-      "ffzy-plays",
-      83
+      85
     ],
     [
       "ryiplay21",
-      83
+      84
     ],
     [
-      "jijiplay19",
-      80
+      "jijiplay2",
+      83
     ],
     [
       "dytt-cinema",
       79
     ],
     [
+      "jijiplay19",
+      79
+    ],
+    [
+      "ffzy-plays",
+      75
+    ],
+    [
       "dytt-cine",
-      73
+      72
     ],
     [
       "ryplay12",
-      64
-    ],
-    [
-      "cdnlz28",
       63
     ],
     [
-      "modujx11",
+      "cdnlz28",
       62
     ],
     [
@@ -682,12 +678,12 @@
       60
     ],
     [
-      "jijiplay14",
+      "modujx11",
       60
     ],
     [
-      "lzcdn46",
-      57
+      "jijiplay14",
+      60
     ],
     [
       "dytt-hot",
@@ -695,19 +691,19 @@
     ],
     [
       "ryplay16",
-      57
+      56
     ],
     [
       "diyizybf1",
-      55
+      56
     ],
     [
       "lzcdn27",
-      53
+      55
     ],
     [
       "lzcdn31",
-      53
+      52
     ],
     [
       "ffzy-plays50",
@@ -715,34 +711,34 @@
     ],
     [
       "lzv40",
-      46
+      45
     ],
     [
       "feifei-kan",
-      43
+      41
     ],
     [
       "fengbao13",
       41
     ],
     [
+      "lzcdn46",
+      37
+    ],
+    [
       "ffzy-online5",
-      38
+      37
     ],
     [
       "ryplay17",
-      36
-    ],
-    [
-      "ffzy-play5",
       35
     ],
     [
-      "baofeng9",
-      33
+      "ffzy-play5",
+      34
     ],
     [
-      "modujx16",
+      "baofeng9",
       33
     ],
     [
@@ -754,15 +750,15 @@
       32
     ],
     [
-      "modujx13",
+      "modujx16",
       31
     ],
     [
       "modujx15",
-      31
+      29
     ],
     [
-      "modujx12",
+      "modujx13",
       29
     ],
     [
@@ -770,20 +766,24 @@
       29
     ],
     [
-      "ryplay14",
+      "modujx12",
       27
     ],
     [
-      "dytt-see",
-      26
+      "ryplay14",
+      27
     ],
     [
       "dytt-play",
       26
     ],
     [
-      "cdnlz21",
+      "dytt-see",
       25
+    ],
+    [
+      "cdnlz21",
+      24
     ],
     [
       "modujx14",
@@ -794,11 +794,11 @@
       24
     ],
     [
-      "bfedge3eu261208",
+      "rrcdnbf6",
       22
     ],
     [
-      "rrcdnbf6",
+      "bfedge3eu261208",
       22
     ],
     [
@@ -818,16 +818,16 @@
       19
     ],
     [
-      "lzcdn23",
+      "bfeng11",
       18
     ],
     [
       "cdnlz18",
-      18
+      17
     ],
     [
-      "bfeng11",
-      18
+      "lzcdn23",
+      17
     ]
   ],
   "sites": [
