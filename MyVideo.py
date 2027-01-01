@@ -31,8 +31,8 @@ DOMAIN_HEALTH_REPORT_FILE = os.path.join(BASE_PATH, "MyVideo_domain_health_repor
 REMOVED_AUDIT_FILE = os.path.join(BASE_PATH, "MyVideo_removed.json")
 BACKUP_FILE = os.path.join(BASE_PATH, "MyVideo.yml.bak")
 
-MAX_PAGES = 20
-REQUEST_TIMEOUT = (8, 20)       # connect, read
+MAX_PAGES = 30
+REQUEST_TIMEOUT = (8, 30)       # connect, read
 MAX_RESPONSE_SIZE = 8 * 1024 * 1024
 PAGE_DELAY = (0.3, 0.8)
 SITE_DELAY = (0.5, 1.2)
