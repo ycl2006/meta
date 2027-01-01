@@ -1,33 +1,31 @@
 {
   "version": "2.2",
-  "generated_at": "2027-01-01 13:28:03 UTC",
+  "generated_at": "2027-01-01 16:49:18 UTC",
   "statistics": {
     "configured_sites": 42,
     "active_sites": 42,
     "disabled_sites": 0,
     "total_sites": 42,
-    "successful_sites": 41,
+    "successful_sites": 42,
     "partial_sites": 0,
-    "failed_sites": 1,
-    "successful_pages": 1230,
-    "vod_records": 25200,
-    "discovered_domains": 436,
-    "discovered_keywords": 175,
-    "historical_rules": 911,
+    "failed_sites": 0,
+    "successful_pages": 1260,
+    "vod_records": 25800,
+    "discovered_domains": 443,
+    "discovered_keywords": 178,
+    "historical_rules": 887,
     "health_checked_domains": 854,
-    "health_suspected_stale": 0,
-    "new_domain_rules": 324,
+    "health_suspected_stale": 1,
+    "new_domain_rules": 329,
     "new_exact_rules": 1,
-    "new_suffix_rules": 176,
-    "new_keyword_rules": 147,
-    "final_rules": 887,
-    "auto_deleted_rules": 26,
-    "auto_restored_rules": 0,
+    "new_suffix_rules": 179,
+    "new_keyword_rules": 149,
+    "final_rules": 891,
+    "auto_deleted_rules": 0,
+    "auto_restored_rules": 1,
     "health_dns_anomaly_guard": false
   },
-  "failed_sites": [
-    "百度云资源"
-  ],
+  "failed_sites": [],
   "top_domains": [
     [
       "vostrely.com",
@@ -86,6 +84,14 @@
       600
     ],
     [
+      "b3.bdzybf22.com",
+      600
+    ],
+    [
+      "bdzybf22.com",
+      600
+    ],
+    [
       "vv.jisuzyv.com",
       600
     ],
@@ -99,14 +105,6 @@
     ],
     [
       "modujx17.com",
-      600
-    ],
-    [
-      "vod1.maowushi.com",
-      600
-    ],
-    [
-      "maowushi.com",
       600
     ],
     [
@@ -178,6 +176,14 @@
       599
     ],
     [
+      "vod1.maowushi.com",
+      599
+    ],
+    [
+      "maowushi.com",
+      599
+    ],
+    [
       "rstu6.com",
       599
     ],
@@ -211,15 +217,11 @@
     ],
     [
       "v15.wsyzym3u8.com",
-      558
+      557
     ],
     [
       "v15.qqqrst.com",
-      553
-    ],
-    [
-      "v15.rstuuv.com",
-      543
+      547
     ],
     [
       "lzv34.com",
@@ -227,7 +229,11 @@
     ],
     [
       "v15.zuidazym3u8.com",
-      542
+      538
+    ],
+    [
+      "v15.rstuuv.com",
+      537
     ],
     [
       "svip.jijiplay17.com",
@@ -239,7 +245,7 @@
     ],
     [
       "v15.rstu6.com",
-      503
+      507
     ],
     [
       "yzzy.play-cdn17.com",
@@ -251,19 +257,27 @@
     ],
     [
       "play.dyttzyv.com",
-      372
+      370
     ],
     [
       "dyttzyv.com",
-      372
+      370
     ],
     [
       "bfllvip.com",
-      360
+      357
     ],
     [
       "s3.bfllvip.com",
-      359
+      356
+    ],
+    [
+      "ukzyvod3.ukubf5.com",
+      333
+    ],
+    [
+      "ukubf5.com",
+      333
     ],
     [
       "svip.jijiplay6.com",
@@ -274,16 +288,8 @@
       328
     ],
     [
-      "ukzyvod3.ukubf5.com",
-      327
-    ],
-    [
-      "ukubf5.com",
-      327
-    ],
-    [
       "tyyszywvod1.com",
-      288
+      284
     ],
     [
       "setup.ffzy-ting.com",
@@ -295,7 +301,7 @@
     ],
     [
       "tyyszywvod.com",
-      272
+      268
     ],
     [
       "svip.dyttplay1.com",
@@ -307,47 +313,47 @@
     ],
     [
       "svip.dyttai.com",
-      237
+      236
     ],
     [
       "dyttai.com",
-      237
+      236
     ],
     [
       "v16.rstu6.com",
-      212
-    ],
-    [
-      "super.ffzy-online6.com",
-      210
-    ],
-    [
-      "ffzy-online6.com",
-      210
+      220
     ],
     [
       "v.fengbao15.com",
-      208
+      210
     ],
     [
       "fengbao15.com",
+      210
+    ],
+    [
+      "super.ffzy-online6.com",
+      208
+    ],
+    [
+      "ffzy-online6.com",
       208
     ],
     [
       "v4.gghhij.com",
-      203
+      204
     ],
     [
       "v8.gghhij.com",
-      199
+      202
     ],
     [
       "v6.gghhij.com",
-      190
+      194
     ],
     [
       "v9.gghhij.com",
-      187
+      192
     ],
     [
       "v7.gghhij.com",
@@ -355,51 +361,55 @@
     ],
     [
       "v3.gghhij.com",
-      184
+      185
+    ],
+    [
+      "v16.rstuuv.com",
+      185
     ],
     [
       "v5.gghhij.com",
-      183
+      184
     ],
     [
-      "v13.wsyzym3u8.com",
+      "v16.zuidazym3u8.com",
       183
     ],
     [
       "v12.gghhij.com",
-      181
+      183
     ],
     [
       "v11.gghhij.com",
-      180
+      183
     ],
     [
       "v2.gghhij.com",
+      182
+    ],
+    [
+      "v13.wsyzym3u8.com",
       180
     ],
     [
-      "v14.wsyzym3u8.com",
-      176
-    ],
-    [
       "v10.gghhij.com",
-      174
+      177
     ],
     [
-      "v16.rstuuv.com",
-      169
+      "v14.wsyzym3u8.com",
+      175
+    ],
+    [
+      "v16.qqqrst.com",
+      171
     ],
     [
       "v1.gghhij.com",
+      167
+    ],
+    [
+      "v16.wsyzym3u8.com",
       165
-    ],
-    [
-      "v16.zuidazym3u8.com",
-      164
-    ],
-    [
-      "v13.zuidazym3u8.com",
-      160
     ],
     [
       "svip.ryiplay20.com",
@@ -410,24 +420,12 @@
       160
     ],
     [
-      "v13.rstuuv.com",
+      "v13.zuidazym3u8.com",
       159
     ],
     [
-      "v14.zuidazym3u8.com",
+      "v13.rstuuv.com",
       157
-    ],
-    [
-      "v16.qqqrst.com",
-      155
-    ],
-    [
-      "yzzy.play-cdn2.com",
-      154
-    ],
-    [
-      "play-cdn2.com",
-      154
     ]
   ],
   "top_keywords": [
@@ -464,15 +462,15 @@
       600
     ],
     [
+      "bdzybf22",
+      600
+    ],
+    [
       "jisuzyv",
       600
     ],
     [
       "modujx17",
-      600
-    ],
-    [
-      "maowushi",
       600
     ],
     [
@@ -528,6 +526,10 @@
       599
     ],
     [
+      "maowushi",
+      599
+    ],
+    [
       "rstu6",
       599
     ],
@@ -553,19 +555,19 @@
     ],
     [
       "dyttzyv",
-      372
+      370
     ],
     [
       "bfllvip",
-      360
+      357
+    ],
+    [
+      "ukubf5",
+      333
     ],
     [
       "jijiplay6",
       328
-    ],
-    [
-      "ukubf5",
-      327
     ],
     [
       "lsbbf12",
@@ -585,14 +587,14 @@
     ],
     [
       "dyttai",
-      237
-    ],
-    [
-      "ffzy-online6",
-      210
+      236
     ],
     [
       "fengbao15",
+      210
+    ],
+    [
+      "ffzy-online6",
       208
     ],
     [
@@ -605,43 +607,43 @@
     ],
     [
       "ffzy-bofang",
-      153
-    ],
-    [
-      "tyyszywvod1",
-      144
-    ],
-    [
-      "ukubf8",
-      144
-    ],
-    [
-      "ryiplay18",
-      138
+      152
     ],
     [
       "fengbao16",
-      136
+      144
+    ],
+    [
+      "tyyszywvod1",
+      142
+    ],
+    [
+      "ryiplay18",
+      139
+    ],
+    [
+      "ukubf8",
+      137
     ],
     [
       "tyyszywvod",
-      136
+      134
     ],
     [
       "ukubf3",
-      131
+      132
     ],
     [
       "ryiplay21",
-      126
-    ],
-    [
-      "ryplay12",
-      119
+      128
     ],
     [
       "jijiplay9",
       116
+    ],
+    [
+      "ryplay12",
+      112
     ],
     [
       "jijiplay18",
@@ -653,7 +655,7 @@
     ],
     [
       "fengbao14",
-      106
+      109
     ],
     [
       "dytt-cinema",
@@ -676,12 +678,8 @@
       90
     ],
     [
-      "lzcdn46",
-      86
-    ],
-    [
       "modujx11",
-      85
+      86
     ],
     [
       "lzcdn27",
@@ -692,20 +690,24 @@
       79
     ],
     [
-      "lzcdn31",
+      "lzcdn46",
       78
     ],
     [
       "ffzy-plays50",
-      76
+      78
+    ],
+    [
+      "lzcdn31",
+      77
+    ],
+    [
+      "lzv40",
+      71
     ],
     [
       "dytt-hot",
       71
-    ],
-    [
-      "lzv40",
-      70
     ],
     [
       "diyizybf1",
@@ -714,6 +716,10 @@
     [
       "jijiplay14",
       70
+    ],
+    [
+      "bdzybf11",
+      66
     ],
     [
       "feifei-kan",
@@ -733,19 +739,19 @@
     ],
     [
       "ryplay14",
-      43
+      46
     ],
     [
       "ffzy-online5",
       42
     ],
     [
-      "fengbao13",
+      "modujx13",
       41
     ],
     [
-      "modujx13",
-      41
+      "lzv41",
+      40
     ],
     [
       "modujx15",
@@ -753,6 +759,10 @@
     ],
     [
       "ffzy-play5",
+      39
+    ],
+    [
+      "fengbao13",
       39
     ],
     [
@@ -768,12 +778,8 @@
       37
     ],
     [
-      "lzv41",
-      35
-    ],
-    [
       "dytt-see",
-      35
+      36
     ],
     [
       "cdnlz21",
@@ -785,51 +791,43 @@
     ],
     [
       "baofeng9",
-      33
+      34
     ],
     [
       "ryplay11",
       33
     ],
     [
+      "ryiplay22",
+      31
+    ],
+    [
+      "lfthirtytwo",
+      30
+    ],
+    [
       "modujx14",
       30
     ],
     [
-      "lfthirtytwo",
-      28
-    ],
-    [
       "ffzy-play9",
-      28
+      29
     ],
     [
       "bfedge3eu261208",
       26
     ],
     [
-      "ryiplay22",
-      26
-    ],
-    [
-      "cdnlz18",
+      "rrcdnbf6",
       24
     ],
     [
-      "rrcdnbf6",
+      "cdnlz18",
       23
     ],
     [
       "lzcdn23",
       22
-    ],
-    [
-      "cdnlz13",
-      21
-    ],
-    [
-      "cdnlz7",
-      21
     ]
   ],
   "sites": [
@@ -1615,22 +1613,131 @@
     },
     {
       "name": "百度云资源",
-      "status": "failed",
-      "pages": 0,
-      "vod_records": 0,
-      "domains": 0,
-      "errors": [
+      "status": "success",
+      "pages": 30,
+      "vod_records": 600,
+      "domains": 5,
+      "errors": [],
+      "page_details": [
         {
-          "url": "https://api.apibdzy.com/api.php/provide/vod?ac=detail&pg=1",
-          "http_status": null,
-          "final_url": null,
-          "exception": "ConnectionError",
-          "error": "HTTPSConnectionPool(host='api.apibdzy.com', port=443): Max retries exceeded with url: /api.php/provide/vod?ac=detail&pg=1 (Caused by ReadTimeoutError(\"HTTPSConnectionPool(host='api.apibdzy.com', port=443): Read timed out. (read timeout=30)\"))",
-          "error_type": "connection_timeout",
-          "response_preview": "",
-          "retry_limit": 2,
-          "site": "百度云资源",
-          "page": 1
+          "page": 1,
+          "records": 20
+        },
+        {
+          "page": 2,
+          "records": 20
+        },
+        {
+          "page": 3,
+          "records": 20
+        },
+        {
+          "page": 4,
+          "records": 20
+        },
+        {
+          "page": 5,
+          "records": 20
+        },
+        {
+          "page": 6,
+          "records": 20
+        },
+        {
+          "page": 7,
+          "records": 20
+        },
+        {
+          "page": 8,
+          "records": 20
+        },
+        {
+          "page": 9,
+          "records": 20
+        },
+        {
+          "page": 10,
+          "records": 20
+        },
+        {
+          "page": 11,
+          "records": 20
+        },
+        {
+          "page": 12,
+          "records": 20
+        },
+        {
+          "page": 13,
+          "records": 20
+        },
+        {
+          "page": 14,
+          "records": 20
+        },
+        {
+          "page": 15,
+          "records": 20
+        },
+        {
+          "page": 16,
+          "records": 20
+        },
+        {
+          "page": 17,
+          "records": 20
+        },
+        {
+          "page": 18,
+          "records": 20
+        },
+        {
+          "page": 19,
+          "records": 20
+        },
+        {
+          "page": 20,
+          "records": 20
+        },
+        {
+          "page": 21,
+          "records": 20
+        },
+        {
+          "page": 22,
+          "records": 20
+        },
+        {
+          "page": 23,
+          "records": 20
+        },
+        {
+          "page": 24,
+          "records": 20
+        },
+        {
+          "page": 25,
+          "records": 20
+        },
+        {
+          "page": 26,
+          "records": 20
+        },
+        {
+          "page": 27,
+          "records": 20
+        },
+        {
+          "page": 28,
+          "records": 20
+        },
+        {
+          "page": 29,
+          "records": 20
+        },
+        {
+          "page": 30,
+          "records": 20
         }
       ]
     },
@@ -2419,7 +2526,7 @@
       "status": "success",
       "pages": 30,
       "vod_records": 600,
-      "domains": 22,
+      "domains": 24,
       "errors": [],
       "page_details": [
         {
@@ -4889,7 +4996,7 @@
       "status": "success",
       "pages": 30,
       "vod_records": 600,
-      "domains": 26,
+      "domains": 27,
       "errors": [],
       "page_details": [
         {

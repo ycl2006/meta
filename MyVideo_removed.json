@@ -5811,6 +5811,18 @@
       "reason": "dns_failed_5_independent_runs",
       "dns_fail_streak": 5,
       "last_run_id": "53142613308"
+    },
+    {
+      "action": "restored",
+      "at": "2027-01-01 16:48:59 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "longshengtea.com",
+        []
+      ],
+      "restored_at": "2027-01-01 16:48:59 UTC",
+      "reason": "dns_resolved_again",
+      "previous_removed_at": "2027-01-01 13:27:45 UTC"
     }
   ]
 }
