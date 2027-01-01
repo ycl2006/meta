@@ -5473,6 +5473,344 @@
       "reason": "dns_failed_5_independent_runs",
       "dns_fail_streak": 63,
       "last_run_id": "53096743240"
+    },
+    {
+      "action": "deleted",
+      "at": "2027-01-01 13:27:45 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "bdzybf11.com",
+        []
+      ],
+      "removed_at": "2027-01-01 13:27:45 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 64,
+      "last_run_id": "53142613308"
+    },
+    {
+      "action": "deleted",
+      "at": "2027-01-01 13:27:45 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "bdzybf22.com",
+        []
+      ],
+      "removed_at": "2027-01-01 13:27:45 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 64,
+      "last_run_id": "53142613308"
+    },
+    {
+      "action": "deleted",
+      "at": "2027-01-01 13:27:45 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "bxgbnet.com",
+        []
+      ],
+      "removed_at": "2027-01-01 13:27:45 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 5,
+      "last_run_id": "53142613308"
+    },
+    {
+      "action": "deleted",
+      "at": "2027-01-01 13:27:45 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "longshengtea.com",
+        []
+      ],
+      "removed_at": "2027-01-01 13:27:45 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 5,
+      "last_run_id": "53142613308"
+    },
+    {
+      "action": "deleted",
+      "at": "2027-01-01 13:27:45 UTC",
+      "rule": [
+        "DOMAIN",
+        "v10.bxgbnet.com",
+        []
+      ],
+      "removed_at": "2027-01-01 13:27:45 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 5,
+      "last_run_id": "53142613308"
+    },
+    {
+      "action": "deleted",
+      "at": "2027-01-01 13:27:45 UTC",
+      "rule": [
+        "DOMAIN",
+        "v10.longshengtea.com",
+        []
+      ],
+      "removed_at": "2027-01-01 13:27:45 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 5,
+      "last_run_id": "53142613308"
+    },
+    {
+      "action": "deleted",
+      "at": "2027-01-01 13:27:45 UTC",
+      "rule": [
+        "DOMAIN",
+        "v11.bxgbnet.com",
+        []
+      ],
+      "removed_at": "2027-01-01 13:27:45 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 5,
+      "last_run_id": "53142613308"
+    },
+    {
+      "action": "deleted",
+      "at": "2027-01-01 13:27:45 UTC",
+      "rule": [
+        "DOMAIN",
+        "v11.longshengtea.com",
+        []
+      ],
+      "removed_at": "2027-01-01 13:27:45 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 5,
+      "last_run_id": "53142613308"
+    },
+    {
+      "action": "deleted",
+      "at": "2027-01-01 13:27:45 UTC",
+      "rule": [
+        "DOMAIN",
+        "v12.bxgbnet.com",
+        []
+      ],
+      "removed_at": "2027-01-01 13:27:45 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 5,
+      "last_run_id": "53142613308"
+    },
+    {
+      "action": "deleted",
+      "at": "2027-01-01 13:27:45 UTC",
+      "rule": [
+        "DOMAIN",
+        "v12.longshengtea.com",
+        []
+      ],
+      "removed_at": "2027-01-01 13:27:45 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 5,
+      "last_run_id": "53142613308"
+    },
+    {
+      "action": "deleted",
+      "at": "2027-01-01 13:27:45 UTC",
+      "rule": [
+        "DOMAIN",
+        "v2.bxgbnet.com",
+        []
+      ],
+      "removed_at": "2027-01-01 13:27:45 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 5,
+      "last_run_id": "53142613308"
+    },
+    {
+      "action": "deleted",
+      "at": "2027-01-01 13:27:45 UTC",
+      "rule": [
+        "DOMAIN",
+        "v2.longshengtea.com",
+        []
+      ],
+      "removed_at": "2027-01-01 13:27:45 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 5,
+      "last_run_id": "53142613308"
+    },
+    {
+      "action": "deleted",
+      "at": "2027-01-01 13:27:45 UTC",
+      "rule": [
+        "DOMAIN",
+        "v3.bxgbnet.com",
+        []
+      ],
+      "removed_at": "2027-01-01 13:27:45 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 5,
+      "last_run_id": "53142613308"
+    },
+    {
+      "action": "deleted",
+      "at": "2027-01-01 13:27:45 UTC",
+      "rule": [
+        "DOMAIN",
+        "v3.longshengtea.com",
+        []
+      ],
+      "removed_at": "2027-01-01 13:27:45 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 5,
+      "last_run_id": "53142613308"
+    },
+    {
+      "action": "deleted",
+      "at": "2027-01-01 13:27:45 UTC",
+      "rule": [
+        "DOMAIN",
+        "v4.bxgbnet.com",
+        []
+      ],
+      "removed_at": "2027-01-01 13:27:45 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 5,
+      "last_run_id": "53142613308"
+    },
+    {
+      "action": "deleted",
+      "at": "2027-01-01 13:27:45 UTC",
+      "rule": [
+        "DOMAIN",
+        "v4.longshengtea.com",
+        []
+      ],
+      "removed_at": "2027-01-01 13:27:45 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 5,
+      "last_run_id": "53142613308"
+    },
+    {
+      "action": "deleted",
+      "at": "2027-01-01 13:27:45 UTC",
+      "rule": [
+        "DOMAIN",
+        "v5.bxgbnet.com",
+        []
+      ],
+      "removed_at": "2027-01-01 13:27:45 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 5,
+      "last_run_id": "53142613308"
+    },
+    {
+      "action": "deleted",
+      "at": "2027-01-01 13:27:45 UTC",
+      "rule": [
+        "DOMAIN",
+        "v5.longshengtea.com",
+        []
+      ],
+      "removed_at": "2027-01-01 13:27:45 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 5,
+      "last_run_id": "53142613308"
+    },
+    {
+      "action": "deleted",
+      "at": "2027-01-01 13:27:45 UTC",
+      "rule": [
+        "DOMAIN",
+        "v6.bxgbnet.com",
+        []
+      ],
+      "removed_at": "2027-01-01 13:27:45 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 5,
+      "last_run_id": "53142613308"
+    },
+    {
+      "action": "deleted",
+      "at": "2027-01-01 13:27:45 UTC",
+      "rule": [
+        "DOMAIN",
+        "v6.longshengtea.com",
+        []
+      ],
+      "removed_at": "2027-01-01 13:27:45 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 5,
+      "last_run_id": "53142613308"
+    },
+    {
+      "action": "deleted",
+      "at": "2027-01-01 13:27:45 UTC",
+      "rule": [
+        "DOMAIN",
+        "v7.bxgbnet.com",
+        []
+      ],
+      "removed_at": "2027-01-01 13:27:45 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 5,
+      "last_run_id": "53142613308"
+    },
+    {
+      "action": "deleted",
+      "at": "2027-01-01 13:27:45 UTC",
+      "rule": [
+        "DOMAIN",
+        "v7.longshengtea.com",
+        []
+      ],
+      "removed_at": "2027-01-01 13:27:45 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 5,
+      "last_run_id": "53142613308"
+    },
+    {
+      "action": "deleted",
+      "at": "2027-01-01 13:27:45 UTC",
+      "rule": [
+        "DOMAIN",
+        "v8.bxgbnet.com",
+        []
+      ],
+      "removed_at": "2027-01-01 13:27:45 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 5,
+      "last_run_id": "53142613308"
+    },
+    {
+      "action": "deleted",
+      "at": "2027-01-01 13:27:45 UTC",
+      "rule": [
+        "DOMAIN",
+        "v8.longshengtea.com",
+        []
+      ],
+      "removed_at": "2027-01-01 13:27:45 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 5,
+      "last_run_id": "53142613308"
+    },
+    {
+      "action": "deleted",
+      "at": "2027-01-01 13:27:45 UTC",
+      "rule": [
+        "DOMAIN",
+        "v9.bxgbnet.com",
+        []
+      ],
+      "removed_at": "2027-01-01 13:27:45 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 5,
+      "last_run_id": "53142613308"
+    },
+    {
+      "action": "deleted",
+      "at": "2027-01-01 13:27:45 UTC",
+      "rule": [
+        "DOMAIN",
+        "v9.longshengtea.com",
+        []
+      ],
+      "removed_at": "2027-01-01 13:27:45 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 5,
+      "last_run_id": "53142613308"
     }
   ]
 }
