@@ -569,6 +569,7 @@ payload:
   - DOMAIN-SUFFIX,lzv40.com
   - DOMAIN-SUFFIX,lzv41.com
   - DOMAIN-SUFFIX,maowushi.com
+  - DOMAIN-SUFFIX,maoyanplay.top
   - DOMAIN-SUFFIX,mdzyapi.com
   - DOMAIN-SUFFIX,modujx10.com
   - DOMAIN-SUFFIX,modujx11.com
@@ -802,6 +803,7 @@ payload:
   - DOMAIN-KEYWORD,lzzy
   - DOMAIN-KEYWORD,m3u8
   - DOMAIN-KEYWORD,maowushi
+  - DOMAIN-KEYWORD,maoyanplay
   - DOMAIN-KEYWORD,modujx10
   - DOMAIN-KEYWORD,modujx11
   - DOMAIN-KEYWORD,modujx12

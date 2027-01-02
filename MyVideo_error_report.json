@@ -1,19 +1,6 @@
 {
   "version": "2.2",
-  "generated_at": "2027-01-02 13:48:30 UTC",
-  "error_count": 1,
-  "errors": [
-    {
-      "url": "https://api.apibdzy.com/api.php/provide/vod?ac=detail&pg=1",
-      "http_status": null,
-      "final_url": null,
-      "exception": "ConnectionError",
-      "error": "HTTPSConnectionPool(host='api.apibdzy.com', port=443): Max retries exceeded with url: /api.php/provide/vod?ac=detail&pg=1 (Caused by ReadTimeoutError(\"HTTPSConnectionPool(host='api.apibdzy.com', port=443): Read timed out. (read timeout=30)\"))",
-      "error_type": "connection_timeout",
-      "response_preview": "",
-      "retry_limit": 2,
-      "site": "百度云资源",
-      "page": 1
-    }
-  ]
+  "generated_at": "2027-01-02 15:34:09 UTC",
+  "error_count": 0,
+  "errors": []
 }
