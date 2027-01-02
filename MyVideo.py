@@ -381,6 +381,7 @@ def fetch_domains(api, domain_counter, keyword_counter, site_name):
             print(f" [P{page}格式异常]", end="")
             break
         if not vod_list:
+            print(f" [P{page}结束]", end="", flush=True)
             break
 
         success_pages += 1
@@ -404,6 +405,7 @@ def fetch_domains(api, domain_counter, keyword_counter, site_name):
                 if keyword:
                     keyword_counter[keyword] += 1
         page_results.append({"page": page, "records": page_vod})
+        print(f" [P{page}✓:{page_vod}条]", end="", flush=True)
         time.sleep(random.uniform(*PAGE_DELAY))
 
     return success_pages > 0, found_domains, total_vod, success_pages, errors, page_results
@@ -604,9 +606,51 @@ def check_historical_domain_health(rules, additional_rules=None, allow_mutation=
             continue
 
     domains = sorted(set(active_domain_rules) | set(retired_by_domain))
-    print(f"\n🔎 历史域名健康检测：{len(domains)} 个活动/待恢复域名")
-    with concurrent.futures.ThreadPoolExecutor(max_workers=HEALTH_WORKERS) as pool:
-        results = list(pool.map(probe_domain, domains))
+    total_domains = len(domains)
+    print(f"\n🔎 历史域名健康检测：{total_domains} 个活动/待恢复域名")
+    print(f"   并发线程：{HEALTH_WORKERS} | 检测项目：系统 DNS + TCP 443/80")
+    results_by_domain = {}
+    completed = 0
+
+    if total_domains:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=HEALTH_WORKERS) as pool:
+            future_to_domain = {
+                pool.submit(probe_domain, domain): domain
+                for domain in domains
+            }
+
+            for future in concurrent.futures.as_completed(future_to_domain):
+                domain = future_to_domain[future]
+                try:
+                    probe = future.result()
+                except Exception as exc:
+                    probe = {
+                        "status": "probe_error",
+                        "ips": [],
+                        "open_ports": [],
+                        "detail": f"{type(exc).__name__}: {str(exc)[:300]}"
+                    }
+
+                results_by_domain[domain] = probe
+                completed += 1
+
+                status = probe.get("status", "probe_error")
+                if status == "reachable":
+                    result_text = f"DNS正常 | TCP可达:{','.join(str(p) for p in probe.get('open_ports', []))}"
+                elif status == "tcp_unreachable":
+                    result_text = "DNS正常 | TCP 443/80不可达"
+                elif status == "dns_failed":
+                    result_text = "DNS失败"
+                else:
+                    result_text = f"检测异常:{status}"
+
+                print(
+                    f"   [{completed:04d}/{total_domains:04d}] {domain:<45} {result_text}",
+                    flush=True
+                )
+
+    # 按原始域名排序恢复结果顺序，保持后续状态处理与报告顺序稳定。
+    results = [results_by_domain[domain] for domain in domains]
 
     dns_failures = sum(1 for result in results if result.get("status") == "dns_failed")
     anomaly = (len(domains) >= DNS_ANOMALY_MIN_DOMAINS and
@@ -685,6 +729,11 @@ def check_historical_domain_health(rules, additional_rules=None, allow_mutation=
                         audit["events"].append(event)
                         deleted_rules.append(record["rule"])
                         state_changed = True
+                        print(
+                            f"   🗑️ 自动删除规则：{rule[0]},{rule[1]} "
+                            f"(连续 DNS 失败 {streak} 次)",
+                            flush=True
+                        )
 
         if mutation_allowed and status in ("reachable", "tcp_unreachable"):
             # DNS 已恢复即可恢复原规则；TCP 不通不影响 DNS 恢复判定。
@@ -703,6 +752,10 @@ def check_historical_domain_health(rules, additional_rules=None, allow_mutation=
                 audit["events"].append({"action": "restored", "at": checked_at, **restored_record})
                 restored_rules.append(restored_record["rule"])
                 state_changed = True
+                print(
+                    f"   ♻️ 恢复规则：{rule[0]},{rule[1]} (DNS 已恢复)",
+                    flush=True
+                )
 
         state_domains[domain] = {
             **previous,
@@ -798,7 +851,7 @@ def generate():
             site_results.append({"name": name, "status": "disabled", "pages": 0, "vod_records": 0, "domains": 0, "errors": []})
             continue
 
-        print(f"[{index:03d}/{len(configured_sites):03d}] {name:<18}", end="")
+        print(f"[{index:03d}/{len(configured_sites):03d}] {name:<18}", end="", flush=True)
         ok, domains, vod_count, pages, errors, page_results = fetch_domains(
             api, domain_counter, keyword_counter, name
         )
@@ -809,12 +862,12 @@ def generate():
             total_vod += vod_count
             all_new_domains.update(domains)
             status = "partial" if errors else "success"
-            print(f" {'⚠️ 部分成功' if errors else '✅'} {pages}页 | {vod_count}条记录 | {len(domains)}个域名")
+            print(f" {'⚠️ 部分成功' if errors else '✅'} {pages}页 | {vod_count}条记录 | {len(domains)}个域名", flush=True)
             site_results.append({"name": name, "status": status, "pages": pages,
                                  "vod_records": vod_count, "domains": len(domains),
                                  "errors": errors, "page_details": page_results})
         else:
-            print(" ❌ 采集失败")
+            print(" ❌ 采集失败", flush=True)
             failed_sites.append(name)
             site_results.append({"name": name, "status": "failed", "pages": 0,
                                  "vod_records": 0, "domains": 0, "errors": errors})
