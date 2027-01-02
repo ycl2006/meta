@@ -1,27 +1,27 @@
 {
   "version": "2.2",
-  "generated_at": "2027-01-02 13:23:34 UTC",
+  "generated_at": "2027-01-02 13:48:30 UTC",
   "statistics": {
-    "configured_sites": 42,
-    "active_sites": 42,
+    "configured_sites": 43,
+    "active_sites": 43,
     "disabled_sites": 0,
-    "total_sites": 42,
-    "successful_sites": 41,
+    "total_sites": 43,
+    "successful_sites": 42,
     "partial_sites": 0,
     "failed_sites": 1,
-    "successful_pages": 1230,
-    "vod_records": 25200,
-    "discovered_domains": 440,
-    "discovered_keywords": 177,
-    "historical_rules": 892,
+    "successful_pages": 1260,
+    "vod_records": 26100,
+    "discovered_domains": 442,
+    "discovered_keywords": 178,
+    "historical_rules": 890,
     "health_checked_domains": 854,
     "health_suspected_stale": 0,
-    "new_domain_rules": 326,
+    "new_domain_rules": 328,
     "new_exact_rules": 1,
-    "new_suffix_rules": 178,
-    "new_keyword_rules": 147,
-    "final_rules": 890,
-    "auto_deleted_rules": 2,
+    "new_suffix_rules": 179,
+    "new_keyword_rules": 148,
+    "final_rules": 892,
+    "auto_deleted_rules": 0,
     "auto_restored_rules": 0,
     "health_dns_anomaly_guard": false
   },
@@ -68,6 +68,14 @@
     [
       "sryndbsfvd.com",
       1200
+    ],
+    [
+      "play.maoyanplay.top",
+      900
+    ],
+    [
+      "maoyanplay.top",
+      900
     ],
     [
       "2612.senlin2026.com",
@@ -366,20 +374,20 @@
       184
     ],
     [
+      "v.fengbao16.com",
+      182
+    ],
+    [
+      "fengbao16.com",
+      182
+    ],
+    [
       "v2.gghhij.com",
       182
     ],
     [
       "v11.gghhij.com",
       181
-    ],
-    [
-      "v.fengbao16.com",
-      180
-    ],
-    [
-      "fengbao16.com",
-      180
     ],
     [
       "v3.gghhij.com",
@@ -403,11 +411,11 @@
     ],
     [
       "v.fengbao15.com",
-      168
+      167
     ],
     [
       "fengbao15.com",
-      168
+      167
     ],
     [
       "v14.wsyzym3u8.com",
@@ -420,14 +428,6 @@
     [
       "vod.ffzy-bofang.com",
       158
-    ],
-    [
-      "ffzy-bofang.com",
-      158
-    ],
-    [
-      "yzzy.play-cdn2.com",
-      154
     ]
   ],
   "top_keywords": [
@@ -446,6 +446,10 @@
     [
       "kuktxu",
       1200
+    ],
+    [
+      "maoyanplay",
+      900
     ],
     [
       "senlin2026",
@@ -593,11 +597,11 @@
     ],
     [
       "fengbao16",
-      180
+      182
     ],
     [
       "fengbao15",
-      168
+      167
     ],
     [
       "ffzy-bofang",
@@ -624,20 +628,20 @@
       132
     ],
     [
-      "ryiplay18",
-      132
-    ],
-    [
       "ryiplay20",
-      125
-    ],
-    [
-      "ryplay12",
-      116
+      122
     ],
     [
       "jijiplay9",
       116
+    ],
+    [
+      "ryplay12",
+      115
+    ],
+    [
+      "ryiplay18",
+      113
     ],
     [
       "ryiplay21",
@@ -653,23 +657,23 @@
     ],
     [
       "ryplay16",
-      104
+      107
     ],
     [
       "lzcdn46",
-      102
+      106
     ],
     [
       "dytt-cinema",
       100
     ],
     [
-      "cdnlz28",
+      "fengbao14",
       99
     ],
     [
-      "fengbao14",
-      99
+      "cdnlz28",
+      98
     ],
     [
       "jijiplay2",
@@ -708,16 +712,16 @@
       70
     ],
     [
+      "diyizybf1",
+      70
+    ],
+    [
       "jijiplay14",
       70
     ],
     [
-      "diyizybf1",
-      69
-    ],
-    [
       "lzv41",
-      66
+      63
     ],
     [
       "ryiplay22",
@@ -760,11 +764,11 @@
       39
     ],
     [
-      "ryplay14",
-      39
+      "modujx12",
+      36
     ],
     [
-      "modujx12",
+      "ryplay14",
       36
     ],
     [
@@ -772,11 +776,11 @@
       35
     ],
     [
-      "lfthirtytwo",
-      34
+      "cdnlz21",
+      33
     ],
     [
-      "cdnlz21",
+      "lfthirtytwo",
       33
     ],
     [
@@ -820,16 +824,12 @@
       25
     ],
     [
-      "lzcdn23",
-      22
-    ],
-    [
       "cdnlz18",
       22
     ],
     [
-      "ffzy-online3",
-      21
+      "lzcdn23",
+      22
     ]
   ],
   "sites": [
@@ -1090,6 +1090,136 @@
         {
           "page": 30,
           "records": 50
+        }
+      ]
+    },
+    {
+      "name": "猫眼资源",
+      "status": "success",
+      "pages": 30,
+      "vod_records": 900,
+      "domains": 2,
+      "errors": [],
+      "page_details": [
+        {
+          "page": 1,
+          "records": 30
+        },
+        {
+          "page": 2,
+          "records": 30
+        },
+        {
+          "page": 3,
+          "records": 30
+        },
+        {
+          "page": 4,
+          "records": 30
+        },
+        {
+          "page": 5,
+          "records": 30
+        },
+        {
+          "page": 6,
+          "records": 30
+        },
+        {
+          "page": 7,
+          "records": 30
+        },
+        {
+          "page": 8,
+          "records": 30
+        },
+        {
+          "page": 9,
+          "records": 30
+        },
+        {
+          "page": 10,
+          "records": 30
+        },
+        {
+          "page": 11,
+          "records": 30
+        },
+        {
+          "page": 12,
+          "records": 30
+        },
+        {
+          "page": 13,
+          "records": 30
+        },
+        {
+          "page": 14,
+          "records": 30
+        },
+        {
+          "page": 15,
+          "records": 30
+        },
+        {
+          "page": 16,
+          "records": 30
+        },
+        {
+          "page": 17,
+          "records": 30
+        },
+        {
+          "page": 18,
+          "records": 30
+        },
+        {
+          "page": 19,
+          "records": 30
+        },
+        {
+          "page": 20,
+          "records": 30
+        },
+        {
+          "page": 21,
+          "records": 30
+        },
+        {
+          "page": 22,
+          "records": 30
+        },
+        {
+          "page": 23,
+          "records": 30
+        },
+        {
+          "page": 24,
+          "records": 30
+        },
+        {
+          "page": 25,
+          "records": 30
+        },
+        {
+          "page": 26,
+          "records": 30
+        },
+        {
+          "page": 27,
+          "records": 30
+        },
+        {
+          "page": 28,
+          "records": 30
+        },
+        {
+          "page": 29,
+          "records": 30
+        },
+        {
+          "page": 30,
+          "records": 30
         }
       ]
     },
