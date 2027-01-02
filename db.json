@@ -13,6 +13,12 @@
       "active": true
     },
     {
+      "key": "maoyan",
+      "name": "猫眼资源",
+      "api": "https://api.maoyanapi.top/api.php/provide/vod",
+      "active": true
+    },
+    {
       "key": "sdzy",
       "name": "闪电资源",
       "api": "https://sdzyapi.com/api.php/provide/vod/",
