@@ -5823,6 +5823,32 @@
       "restored_at": "2027-01-01 16:48:59 UTC",
       "reason": "dns_resolved_again",
       "previous_removed_at": "2027-01-01 13:27:45 UTC"
+    },
+    {
+      "action": "deleted",
+      "at": "2027-01-02 13:23:16 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "bdzybf11.com",
+        []
+      ],
+      "removed_at": "2027-01-02 13:23:16 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 67,
+      "last_run_id": "53300865423"
+    },
+    {
+      "action": "deleted",
+      "at": "2027-01-02 13:23:16 UTC",
+      "rule": [
+        "DOMAIN-SUFFIX",
+        "bdzybf22.com",
+        []
+      ],
+      "removed_at": "2027-01-02 13:23:16 UTC",
+      "reason": "dns_failed_5_independent_runs",
+      "dns_fail_streak": 67,
+      "last_run_id": "53300865423"
     }
   ]
 }
