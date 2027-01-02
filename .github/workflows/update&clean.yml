@@ -42,17 +42,20 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt
 
-      - name: Run MyVideo v2.2 Auto Cleanup
+      - name: Run MyVideo v2.3 Auto Cleanup
         id: run
+        env:
+          PYTHONUNBUFFERED: "1"
         run: |
           set +e
-          python MyVideo.py
+          python -u MyVideo.py
           code=$?
           echo "exit_code=$code" >> "$GITHUB_OUTPUT"
           echo "MyVideo exit code: $code"
           exit 0
 
       - name: Validate generated files
+        id: validate
         run: |
           set -euo pipefail
 
@@ -69,6 +72,7 @@ jobs:
               echo "::error::Missing or empty JSON file: $f"
               exit 1
             fi
+
             python -m json.tool "$f" >/dev/null
             echo "JSON OK: $f"
           done
@@ -81,6 +85,7 @@ jobs:
           python - <<'PY'
           from pathlib import Path
           import re
+          import os
 
           text = Path("MyVideo.yml").read_text(encoding="utf-8-sig")
 
@@ -114,11 +119,15 @@ jobs:
               raise SystemExit("MyVideo.yml contains no rules")
 
           print(f"MyVideo.yml OK: {count} rules")
+
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"rules_count={count}\n")
           PY
 
       - name: Commit reports and rules safely
         env:
           BRANCH_NAME: ${{ github.ref_name }}
+          RULE_COUNT: ${{ steps.validate.outputs.rules_count }}
         run: |
           set -euo pipefail
 
@@ -148,7 +157,7 @@ jobs:
             exit 0
           fi
 
-          git commit -m "🤖 chore: MyVideo v2.3 auto domain cleanup"
+          git commit -m "🤖 chore: MyVideo v2.3 (${RULE_COUNT} rules)"
 
           for attempt in 1 2 3 4 5; do
             echo "Push attempt: $attempt"
@@ -219,6 +228,7 @@ jobs:
         if: always()
         env:
           COLLECTOR_EXIT_CODE: ${{ steps.run.outputs.exit_code }}
+          RULE_COUNT: ${{ steps.validate.outputs.rules_count }}
         run: |
           set -euo pipefail
 
@@ -226,6 +236,7 @@ jobs:
             echo "## MyVideo v2.3 Auto Cleanup"
             echo ""
             echo "- Collector exit code: ${COLLECTOR_EXIT_CODE:-not executed}"
+            echo "- Final rules: ${RULE_COUNT:-not available}"
             echo "- Auto-delete: 5 independent DNS-failure runs"
             echo "- Suspected stale: 3 independent DNS-failure runs"
             echo "- DNS recovery: restore original rule"
