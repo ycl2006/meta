@@ -436,6 +436,8 @@ payload:
   - DOMAIN-SUFFIX,b8bf.com
   - DOMAIN-SUFFIX,baofeng12.com
   - DOMAIN-SUFFIX,baofeng9.com
+  - DOMAIN-SUFFIX,bdzybf11.com
+  - DOMAIN-SUFFIX,bdzybf22.com
   - DOMAIN-SUFFIX,bfbfhao.com
   - DOMAIN-SUFFIX,bfedge1eu261208.com
   - DOMAIN-SUFFIX,bfedge3eu261208.com
@@ -462,6 +464,7 @@ payload:
   - DOMAIN-SUFFIX,czzyplay.com
   - DOMAIN-SUFFIX,diyizybf1.com
   - DOMAIN-SUFFIX,diyizybf2.com
+  - DOMAIN-SUFFIX,dytt-broadcast.com
   - DOMAIN-SUFFIX,dytt-cine.com
   - DOMAIN-SUFFIX,dytt-cinema.com
   - DOMAIN-SUFFIX,dytt-hot.com
@@ -538,6 +541,7 @@ payload:
   - DOMAIN-SUFFIX,lbpl26.com
   - DOMAIN-SUFFIX,lbsl2026.com
   - DOMAIN-SUFFIX,lfthirtytwo.com
+  - DOMAIN-SUFFIX,longshengtea.com
   - DOMAIN-SUFFIX,lovedan.net
   - DOMAIN-SUFFIX,lsbbf12.com
   - DOMAIN-SUFFIX,lsbbf2.com
